@@ -218,6 +218,62 @@ function anthropicToolsToGemini(tools = []) {
   }];
 }
 
+// ─── SMART MODEL ROUTER ───
+// Priority: explicit model in request → keyword detection → default
+
+const ROUTE_TABLE = {
+  // Google direct (no OpenRouter markup)
+  default:      'gemini-3.5-flash',
+  fast:         'gemini-3.5-flash',
+  pro:          'gemini-3.5-pro',
+  // Via OpenRouter
+  code:         'anthropic/claude-sonnet-4-6',
+  writing:      'anthropic/claude-sonnet-4-6',
+  bestReason:   'anthropic/claude-opus-4-7',
+};
+
+function smartRoute(body) {
+  const requested = (body.model || '').trim();
+
+  // 1. Explicit model from frontend (agent.model field) — honor it
+  if (requested && requested !== 'auto') return requested;
+
+  // 2. Keyword detection on latest user message
+  const lastUser = [...(body.messages || [])].reverse().find(m => m.role === 'user');
+  const userText = typeof lastUser?.content === 'string'
+    ? lastUser.content
+    : Array.isArray(lastUser?.content)
+      ? lastUser.content.filter(p => p.type === 'text').map(p => p.text).join(' ')
+      : '';
+  const sys = (body.system || '').toLowerCase();
+  const msg = userText.toLowerCase();
+
+  // Long context (>4000 chars total) → Pro for bigger window
+  const totalLen = (body.messages || []).reduce((n, m) => {
+    const t = typeof m.content === 'string' ? m.content : JSON.stringify(m.content);
+    return n + t.length;
+  }, 0);
+  if (totalLen > 8000) return ROUTE_TABLE.pro;
+
+  // Code / web development
+  if (/\b(html|css|javascript|typescript|python|sql|código|programar|función|componente|bug|api endpoint|script)\b/.test(msg) ||
+      /diseñador web|automatizaciones|código/.test(sys))
+    return ROUTE_TABLE.code;
+
+  // Deep analysis / finance / SEO
+  if (/\b(análisis|analiza|estrategia|auditoría|finanzas|p&l|roi|métricas|kpi|seo técnico|reporte detallado)\b/.test(msg) ||
+      /cfo|seo specialist|deep learning/.test(sys))
+    return ROUTE_TABLE.pro;
+
+  // Writing / copy — Claude wins on nuanced writing
+  if (/\b(propuesta|presentación|email de|carta|copy|copywriting|storytelling|discurso|redacta)\b/.test(msg) ||
+      /copywriter/.test(sys))
+    return ROUTE_TABLE.writing;
+
+  // 3. Default: Gemini 3.5 Flash — fast, free, great for most tasks
+  return ROUTE_TABLE.default;
+}
+
 // ─── MAIN HANDLER ───
 
 export default async function handler(req, res) {
@@ -242,7 +298,7 @@ export default async function handler(req, res) {
   }
 
   const body = req.body;
-  const modelRaw = body.model || 'gemini-3.5-flash';
+  const modelRaw = smartRoute(body);
 
   // ─── GEMINI DIRECT PATH ───
   const isGemini = /^gemini-/.test(modelRaw);

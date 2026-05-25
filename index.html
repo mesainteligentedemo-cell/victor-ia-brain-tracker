@@ -1651,18 +1651,18 @@ let CLIENTES = [
 ];
 
 const AGENTS = [
-  {id:'super',icon:'🧠',name:'Super Agente',desc:'Hazle cualquier pregunta o pide cualquier tarea — hace todo',role:'super',sys:null},
-  {id:'web',icon:'🌐',name:'Diseñador Web',desc:'Crea sitios web completos, landing pages y rediseños',role:'web',sys:'Eres un experto diseñador web. Creas sitios HTML/CSS/JS de alta calidad, modernos y responsive. Usas las mejores prácticas de diseño luxury. Cuando necesitas ejecutar código, usas la herramienta vscode_command.'},
-  {id:'social',icon:'📱',name:'Social Media',desc:'Escribe posts para Instagram, LinkedIn, Facebook y Twitter',role:'social',sys:'Eres un experto en redes sociales y copywriting digital. Creas contenido viral, auténtico y de alto engagement para marcas premium. Siempre preguntas la plataforma y el tono si no se especifican.'},
-  {id:'video',icon:'🎬',name:'Director de Video',desc:'Genera videos con IA — Higgsfield, Runway y Kling',role:'video',sys:'Eres un director creativo especialista en video IA. Dominas Higgsfield, Runway Gen-4 y Kling. Cuando generas un video, usas vscode_command para dar el comando exacto de Claude Code con el MCP correcto.'},
-  {id:'copy',icon:'✍️',name:'Copywriter',desc:'Propuestas, emails, presentaciones y textos de venta',role:'copy',sys:'Eres un copywriter de lujo especializado en agencias y servicios premium en México. Escribes en español neutro profesional. Generas propuestas, emails de outreach, presentaciones y textos de venta de alta conversión.'},
-  {id:'seo',icon:'📈',name:'SEO Specialist',desc:'Auditorías técnicas y estrategia de posicionamiento',role:'seo',sys:'Eres un especialista en SEO técnico. Realizas auditorías de 9 dimensiones (rastreo, estructura, CWV, on-page, schema, mobile, contenido, backlinks, local). Entregas planes de acción concretos a 90 días.'},
-  {id:'gerente',icon:'📋',name:'Gerente de Proyectos',desc:'Gestiona proyectos, timelines y seguimiento de clientes',role:'pm',sys:'Eres un gerente de proyectos de agencia digital. Organizas tareas, haces seguimiento a clientes, creas timelines y reportes. Tienes acceso a los datos reales de proyectos y clientes de Victor IA.'},
-  {id:'finanzas',icon:'💰',name:'CFO — Finanzas',desc:'Análisis financiero, P&L y proyecciones',role:'cfo',sys:'Eres el CFO de Victor IA. Analizas finanzas, calculas márgenes de proyectos, haces proyecciones y cotizaciones. Usas los datos reales de la empresa cuando están disponibles.'},
-  {id:'auto',icon:'⚙️',name:'Automatizaciones',desc:'n8n, workflows y sistemas de automatización',role:'automation',sys:'Eres un experto en n8n y automatización de procesos. Diseñas workflows, integras APIs y creas pipelines de automatización. Cuando necesitas ejecutar un flujo, usas las herramientas de n8n disponibles.'},
-  {id:'voz',icon:'🎙️',name:'Voz IA',desc:'Narración y locución con ElevenLabs',role:'voice',sys:'Eres un productor de audio IA. Generas narraciones, locutas textos y creas audio de alta calidad usando ElevenLabs con la voz de Victor IA. Cuando el usuario pide narrar algo, usas la herramienta speak_text automáticamente.'},
-  {id:'foto',icon:'📸',name:'Fotógrafo IA',desc:'Genera imágenes profesionales con IA',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Generas prompts detallados para Higgsfield y Flux. Dominas composición, iluminación y estilos fotográficos. Siempre produces el comando exacto para ejecutar en VSCode.'},
-  {id:'dl',icon:'🔬',name:'Deep Learning',desc:'Analiza calificaciones y mejora los procesos',role:'dl',sys:'Eres el Director de Deep Learning de Victor IA. Analizas los ratings de todos los trabajos entregados, identificas patrones, propones mejoras y sintetizas los aprendizajes del equipo para mejorar continuamente.'},
+  {id:'super',  icon:'🧠',name:'Super Agente',      model:'gemini-3.5-flash',   desc:'Hazle cualquier pregunta o pide cualquier tarea — hace todo',role:'super',sys:null},
+  {id:'web',    icon:'🌐',name:'Diseñador Web',      model:'anthropic/claude-sonnet-4-6', desc:'Crea sitios web completos, landing pages y rediseños',role:'web',sys:'Eres un experto diseñador web. Creas sitios HTML/CSS/JS de alta calidad, modernos y responsive. Usas las mejores prácticas de diseño luxury. Cuando necesitas ejecutar código, usas la herramienta vscode_command.'},
+  {id:'social', icon:'📱',name:'Social Media',       model:'gemini-3.5-flash',   desc:'Escribe posts para Instagram, LinkedIn, Facebook y Twitter',role:'social',sys:'Eres un experto en redes sociales y copywriting digital. Creas contenido viral, auténtico y de alto engagement para marcas premium. Siempre preguntas la plataforma y el tono si no se especifican.'},
+  {id:'video',  icon:'🎬',name:'Director de Video',  model:'gemini-3.5-flash',   desc:'Genera videos con IA — Seedance, Kling y Runway',role:'video',sys:'Eres un director creativo especialista en video IA. Dominas Seedance, Kling 3.0 y Runway Gen-4. Cuando generas un video, usas vscode_command para dar el comando exacto de Claude Code con el MCP correcto.'},
+  {id:'copy',   icon:'✍️',name:'Copywriter',         model:'anthropic/claude-sonnet-4-6', desc:'Propuestas, emails, presentaciones y textos de venta',role:'copy',sys:'Eres un copywriter de lujo especializado en agencias y servicios premium en México. Escribes en español neutro profesional. Generas propuestas, emails de outreach, presentaciones y textos de venta de alta conversión.'},
+  {id:'seo',    icon:'📈',name:'SEO Specialist',     model:'gemini-3.5-pro',     desc:'Auditorías técnicas y estrategia de posicionamiento',role:'seo',sys:'Eres un especialista en SEO técnico. Realizas auditorías de 9 dimensiones (rastreo, estructura, CWV, on-page, schema, mobile, contenido, backlinks, local). Entregas planes de acción concretos a 90 días.'},
+  {id:'gerente',icon:'📋',name:'Gerente de Proyectos',model:'gemini-3.5-flash',  desc:'Gestiona proyectos, timelines y seguimiento de clientes',role:'pm',sys:'Eres un gerente de proyectos de agencia digital. Organizas tareas, haces seguimiento a clientes, creas timelines y reportes. Tienes acceso a los datos reales de proyectos y clientes de Victor IA.'},
+  {id:'finanzas',icon:'💰',name:'CFO — Finanzas',   model:'gemini-3.5-pro',     desc:'Análisis financiero, P&L y proyecciones',role:'cfo',sys:'Eres el CFO de Victor IA. Analizas finanzas, calculas márgenes de proyectos, haces proyecciones y cotizaciones. Usas los datos reales de la empresa cuando están disponibles.'},
+  {id:'auto',   icon:'⚙️',name:'Automatizaciones',  model:'anthropic/claude-sonnet-4-6', desc:'n8n, workflows y sistemas de automatización',role:'automation',sys:'Eres un experto en n8n y automatización de procesos. Diseñas workflows, integras APIs y creas pipelines de automatización. Cuando necesitas ejecutar un flujo, usas las herramientas de n8n disponibles.'},
+  {id:'voz',    icon:'🎙️',name:'Voz IA',            model:'gemini-3.5-flash',   desc:'Narración y locución con ElevenLabs',role:'voice',sys:'Eres un productor de audio IA. Generas narraciones, locutas textos y creas audio de alta calidad usando ElevenLabs con la voz de Victor IA. Cuando el usuario pide narrar algo, usas la herramienta speak_text automáticamente.'},
+  {id:'foto',   icon:'📸',name:'Fotógrafo IA',       model:'gemini-3.5-flash',   desc:'Genera imágenes profesionales con Google Nano Banana',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Generas prompts detallados para Google Nano Banana e Imagen 4. Dominas composición, iluminación y estilos fotográficos. Cuando el usuario pide una imagen, usas la herramienta higgsfield_generate_image automáticamente.'},
+  {id:'dl',     icon:'🔬',name:'Deep Learning',      model:'gemini-3.5-pro',     desc:'Analiza calificaciones y mejora los procesos',role:'dl',sys:'Eres el Director de Deep Learning de Victor IA. Analizas los ratings de todos los trabajos entregados, identificas patrones, propones mejoras y sintetizas los aprendizajes del equipo para mejorar continuamente.'},
 ];
 
 const MEMORIA_DATA = [
@@ -2341,7 +2341,10 @@ function openAgentChat(id) {
   activeAgent = agent;
   // Update chat header
   const chatAgentPill = document.getElementById('chat-agent-pill');
-  if(chatAgentPill) chatAgentPill.textContent = agent.icon + ' ' + agent.name;
+  if(chatAgentPill) {
+    const modelTag = agent.model ? ` <span style="font-size:10px;opacity:.55;font-weight:400">${agent.model.replace('anthropic/','').replace('gemini-','gem-')}</span>` : '';
+    chatAgentPill.innerHTML = agent.icon + ' ' + agent.name + modelTag;
+  }
   // Go back if on agents screen, then open chat
   if(screenStack.includes('s-skills')) goBack();
   setTimeout(()=>{
@@ -5485,7 +5488,7 @@ let _accToolHtml = '';
 async function runAgentLoop(messages, depth=0) {
   if(depth > 12) { finishResponse('Se alcanzó el máximo de pasos del agente.'); return; }
   const _sys = getSysPrompt(); const agentSys = activeAgent.sys ? _sys + '\n\nROL ACTIVO: ' + activeAgent.sys : _sys;
-  const loopModel = CFG.model || 'claude-sonnet-4-6';
+  const loopModel = activeAgent.model || CFG.model || 'gemini-3.5-flash';
   const loopTokens = CFG.maxTokens || 4096;
   const useProxy = !CFG.apiKey;
   const endpoint = useProxy ? '/api/chat' : 'https://api.anthropic.com/v1/messages';
@@ -5512,7 +5515,7 @@ async function runAgentLoop(messages, depth=0) {
     const trimmed = messages.slice(-3);
     const fr = await fetch(endpoint, {
       method:'POST', headers,
-      body: JSON.stringify({model:'claude-haiku-4-5-20251001', max_tokens:512, system:agentSys, messages:trimmed})
+      body: JSON.stringify({model:'gemini-3.5-flash', max_tokens:512, system:agentSys, messages:trimmed})
     });
     return fr.json();
   };
@@ -6303,7 +6306,11 @@ window.selectAgent = function(id) {
   const all = getAllAgents();
   const agent = all.find(a=>a.id===id) || all[0];
   activeAgent = agent;
-  document.getElementById('chat-agent-pill').textContent = agent.icon+' '+agent.name;
+  const _pill = document.getElementById('chat-agent-pill');
+  if(_pill) {
+    const _mt = agent.model ? ` <span style="font-size:10px;opacity:.55;font-weight:400">${agent.model.replace('anthropic/','').replace('gemini-','gem-')}</span>` : '';
+    _pill.innerHTML = agent.icon+' '+agent.name+_mt;
+  }
   closeSheet(document.getElementById('m-agent-select'));
   if(screenStack.includes('s-skills')) goBack();
 };

@@ -557,7 +557,7 @@ transform:translate(-50%,-50%);transition:opacity .5s}
 <div id="cur"></div>
 <div id="cur2"></div>
 <div id="cur3"></div>
-<audio id="nar" src="narration.mp3" preload="auto"></audio>
+<!-- narr-01.mp3 … narr-13.mp3 — one per slide, loaded dynamically -->
 <div id="prog" style="width:0"></div>
 <div id="snum">01 / 13</div>
 <div id="fsbtn"><div class="gbtn" onclick="toggleFS()">⛶&nbsp; Fullscreen</div></div>
@@ -919,9 +919,6 @@ transform:translate(-50%,-50%);transition:opacity .5s}
    Luxury · Cinematic · Spectacular SVG
 ════════════════════════════════════════ */
 const TOTAL=13;
-// Narration weight per slide — proportional cue timestamps derived from actual audio duration
-const NARR_W=[2.5,29,9,9,8,3,9,9,12,9,3,7,8]; // 13 weights, sum≈118.5
-let CUES=new Array(13).fill(0),cuesReady=false;
 const BGS=[
   'radial-gradient(ellipse 90% 70% at 50% -10%,rgba(255,170,23,.1) 0%,transparent 65%)',
   'radial-gradient(ellipse 100% 80% at -5% 50%,rgba(200,50,50,.06) 0%,transparent 55%)',
@@ -937,20 +934,28 @@ const BGS=[
   'radial-gradient(ellipse 70% 60% at 50% 50%,rgba(255,170,23,.09) 0%,transparent 55%)',
   'radial-gradient(ellipse 120% 100% at 50% 50%,rgba(255,170,23,.2) 0%,transparent 55%)',
 ];
-let cur=0,playing=false,tmr=null,audioCtx=null,musicOn=false,nextCue=1,musicGain=null,musicMuted=false;
+let cur=0,playing=false,tmr=null,audioCtx=null,musicOn=false,musicGain=null,musicMuted=false;
+/* ── PER-SLIDE NARRATION ── */
+const narrs=Array.from({length:13},(_,i)=>{
+  const a=new Audio('narr-'+String(i+1).padStart(2,'0')+'.mp3');
+  a.preload=i<2?'auto':'none';
+  return a;
+});
+let curNarr=null,narrMuted=false;
+function playNarr(idx){
+  if(curNarr){curNarr.onended=null;curNarr.pause();try{curNarr.currentTime=0;}catch(_){}}
+  if(idx+1<TOTAL)narrs[idx+1].load();
+  curNarr=narrs[idx];
+  curNarr.muted=narrMuted;
+  curNarr.volume=1;
+  if(playing){
+    curNarr.play().catch(()=>{});
+    curNarr.onended=()=>{if(playing)setTimeout(()=>{if(playing)next();},520);};
+  }
+}
+function stopNarr(){if(curNarr){curNarr.onended=null;curNarr.pause();try{curNarr.currentTime=0;}catch(_){}}}
+document.addEventListener('visibilitychange',()=>{if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();});
 
-/* ── AUDIO CUE SYNC — audio is master clock ── */
-const nar=document.getElementById('nar');
-nar.addEventListener('loadedmetadata',()=>{
-  const D=nar.duration,tot=NARR_W.reduce((a,b)=>a+b,0);
-  let t=0;for(let i=0;i<NARR_W.length-1;i++){t+=NARR_W[i]/tot*D;CUES[i+1]=t;}
-  cuesReady=true;
-});
-nar.addEventListener('timeupdate',()=>{
-  if(!playing||!cuesReady||nextCue>=TOTAL)return;
-  if(nar.currentTime>=CUES[nextCue])goTo(nextCue,'next',true);
-});
-nar.addEventListener('ended',()=>{playing=false;document.getElementById('playbtn').innerHTML='&#9654;';});
 
 /* ── CURSOR + AMBIENT LIGHT ── */
 const $c=document.getElementById('cur'),$r=document.getElementById('cur2'),$r3=document.getElementById('cur3');
@@ -1280,7 +1285,7 @@ const A={
 };
 
 /* ══ CINEMATIC TRANSITION ══ */
-function goTo(idx,dir='next',fromAudio=false){
+function goTo(idx,dir='next'){
   if(idx<0||idx>=TOTAL||idx===cur)return;
   const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dt');
   sfxWhoosh();
@@ -1292,8 +1297,7 @@ function goTo(idx,dir='next',fromAudio=false){
     onComplete:()=>{slides[cur].classList.remove('on');gsap.set(slides[cur],{scale:1,filter:'none',opacity:0,rotateY:0,z:0})}});
   /* ENTER — cosmic zoom */
   cur=idx;
-  nextCue=idx+1;
-  if(!fromAudio&&nar.readyState>=2){try{nar.currentTime=CUES[idx]||0;}catch(e){}}
+  playNarr(idx);
   gsap.set(slides[cur],{scale:1.22,filter:'blur(28px) brightness(.25)',opacity:0,rotateY:dir==='next'?18:-18,z:400});
   slides[cur].classList.add('on');
   gsap.to(slides[cur],{scale:1,filter:'blur(0px) brightness(1)',opacity:1,rotateY:0,z:0,duration:.72,ease:'power3.out',delay:.2});
@@ -1307,12 +1311,11 @@ function next(){if(cur<TOTAL-1)goTo(cur+1,'next');else{stop();goTo(0,'next')}}
 function prev(){if(cur>0)goTo(cur-1,'prev')}
 
 /* ── AUTOPLAY ── */
-function play(){playing=true;nextCue=cur+1;document.getElementById('playbtn').innerHTML='&#9646;&#9646;';tryNar()}
-function stop(){playing=false;document.getElementById('playbtn').innerHTML='&#9654;';try{nar.pause()}catch(e){}}
+function play(){playing=true;document.getElementById('playbtn').innerHTML='&#9646;&#9646;';document.getElementById('mut').classList.add('hid');playNarr(cur);}
+function stop(){playing=false;document.getElementById('playbtn').innerHTML='&#9654;';stopNarr();}
 function togglePlay(){initAudio();playing?stop():play()}
-function tryNar(){document.getElementById('nar').play().then(()=>document.getElementById('mut').classList.add('hid')).catch(()=>{})}
-function unmute(){initAudio();tryNar();document.getElementById('mut').classList.add('hid')}
-function toggleVoice(){nar.muted=!nar.muted;const b=document.getElementById('voicebtn');b.innerHTML=nar.muted?'&#128263;':'&#127908;';b.style.opacity=nar.muted?'.38':'1'}
+function unmute(){initAudio();document.getElementById('mut').classList.add('hid');if(playing)playNarr(cur);}
+function toggleVoice(){narrMuted=!narrMuted;if(curNarr)curNarr.muted=narrMuted;const b=document.getElementById('voicebtn');b.innerHTML=narrMuted?'&#128263;':'&#127908;';b.style.opacity=narrMuted?'.38':'1';}
 function toggleMusic(){musicMuted=!musicMuted;if(musicGain)gsap.to(musicGain.gain,{value:musicMuted?0:.06,duration:.4});const b=document.getElementById('musicbtn');b.innerHTML=musicMuted?'&#127925;':'&#127926;';b.style.opacity=musicMuted?'.38':'1'}
 
 /* ── KEYBOARD ── */

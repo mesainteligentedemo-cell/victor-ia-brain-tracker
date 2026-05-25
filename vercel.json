@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/studio",      "destination": "/studio.html" },
+    { "source": "/cms",         "destination": "/cms.html" },
+    { "source": "/image-lab",   "destination": "/image-lab.html" },
+    { "source": "/video-studio","destination": "/video-studio.html" },
+    { "source": "/admin",       "destination": "/admin.html" },
+    { "source": "/plan",        "destination": "/plan.html" },
+    { "source": "/pricing",     "destination": "/pricing.html" }
+  ]
+}

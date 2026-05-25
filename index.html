@@ -8,7 +8,10 @@
 <meta name="apple-mobile-web-app-title" content="Brain Tracker">
 <title>Victor IA Brain Tracker</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#07070F">
+<meta name="theme-color" content="#F8F7F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0A0A0A;--bg1:#0A0A0A;--bg2:#111111;--bg3:#1A1A1A;
@@ -20,58 +23,57 @@
   --r:14px;--r2:20px;--nav-h:68px;
 }
 body.light-mode{
-  --bg:#F8F8F8;--bg1:#FFFFFF;--bg2:#F3F3F3;--bg3:#E8E8E8;
-  --b:rgba(0,0,0,.07);--b2:rgba(0,0,0,.12);
-  --p:#0E0E0E;--p2:#1C1C1E;--pd:rgba(0,0,0,.04);
-  --g:rgba(0,0,0,.4);--gd:rgba(0,0,0,.03);
-  --t1:#0E0E0E;--t2:rgba(0,0,0,.5);--t3:rgba(0,0,0,.3);--t4:rgba(0,0,0,.07);
-  --green:#0E0E0E;--red:#0E0E0E;--blue:#0E0E0E;--orange:#0E0E0E;--gold:#996B00;
-  --shadow-card:0 1px 4px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.05);
+  --bg:#F8F7F5;--bg1:#F8F7F5;--bg2:#FFFFFF;--bg3:#F2EEE5;
+  --b:rgba(14,15,18,.08);--b2:rgba(14,15,18,.15);
+  --p:#0E0F12;--p2:#1a1b1f;--pd:rgba(14,15,18,.04);
+  --g:rgba(14,15,18,.42);--gd:rgba(255,170,23,.06);
+  --t1:#0E0F12;--t2:rgba(14,15,18,.52);--t3:rgba(14,15,18,.30);--t4:rgba(14,15,18,.08);
+  --green:#16a34a;--red:#dc2626;--blue:#2563eb;--orange:#ea580c;--gold:#FFAA17;
+  --shadow-card:0 1px 3px rgba(14,15,18,.06),0 0 0 1px rgba(14,15,18,.04);
 }
-body.light-mode #app{background:#F8F8F8}
-body.light-mode #splash{background:#F8F8F8}
-body.light-mode .sp-title{color:#0A0A0A}
-body.light-mode .sp-sub{color:#555}
-body.light-mode .sp-dots span{background:#0A0A0A}
-body.light-mode #bnav{background:rgba(245,245,247,.96);border-top-color:rgba(0,0,0,.1)}
-body.light-mode .fab{background:#0A0A0A;box-shadow:0 4px 20px rgba(0,0,0,.18)}
-body.light-mode .fab svg path{stroke:#fff}
-body.light-mode .model-pill{background:rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.12)}
-body.light-mode .sheet{background:#FFFFFF}
-body.light-mode .ibar{background:#F2F2F5;border-color:rgba(0,0,0,.1)}
-body.light-mode textarea,body.light-mode input[type=text]{background:transparent;color:#0A0A0A}
-body.light-mode .mu .bub{background:#0A0A0A;color:#fff}
-body.light-mode .ma .bub{background:#F2F2F5;color:#0A0A0A}
-body.light-mode .atag{background:rgba(0,0,0,.08);color:rgba(0,0,0,.55)}
-body.light-mode .ntab.on svg{color:#0E0E0E!important}
-body.light-mode .ntab.on span{color:#0E0E0E;font-weight:600}
-body.light-mode .pill.on{background:#0E0E0E;color:#fff;border-color:#0E0E0E}
+body.light-mode #app{background:#F8F7F5}
+body.light-mode #splash{background:#F8F7F5}
+body.light-mode .sp-title{color:#0E0F12}
+body.light-mode .sp-sub{color:rgba(14,15,18,.45)}
+body.light-mode .sp-dots span{background:#FFAA17}
+body.light-mode #bnav{background:rgba(248,247,245,.96);border-top-color:rgba(14,15,18,.08);box-shadow:0 -1px 0 rgba(14,15,18,.06)}
+body.light-mode .fab{background:#0E0F12;box-shadow:0 4px 20px rgba(14,15,18,.18)}
+body.light-mode .fab svg path{stroke:#F8F7F5}
+body.light-mode .model-pill{background:#fff;border:1px solid rgba(14,15,18,.12);box-shadow:0 1px 3px rgba(14,15,18,.06)}
+body.light-mode .sheet{background:#FFFFFF;box-shadow:0 -4px 40px rgba(14,15,18,.08)}
+body.light-mode .ibar{background:#fff;border-color:rgba(14,15,18,.11);box-shadow:0 1px 6px rgba(14,15,18,.05)}
+body.light-mode textarea,body.light-mode input[type=text]{background:transparent;color:#0E0F12}
+body.light-mode .mu .bub{background:#0E0F12;color:#F8F7F5}
+body.light-mode .ma .bub{background:#F2EEE5;color:#0E0F12}
+body.light-mode .atag{background:rgba(14,15,18,.07);color:rgba(14,15,18,.55)}
+body.light-mode .ntab.on svg{color:#0E0F12!important}
+body.light-mode .ntab.on span{color:#0E0F12;font-weight:600}
+body.light-mode .pill.on{background:#0E0F12;color:#F8F7F5;border-color:#0E0F12}
 body.light-mode #theme-btn-icon{filter:invert(1)}
-/* Manus-style component overrides */
-body.light-mode .card{box-shadow:var(--shadow-card);border-color:rgba(0,0,0,.06)}
-body.light-mode .crow{box-shadow:0 1px 3px rgba(0,0,0,.05);border-color:rgba(0,0,0,.06)}
-body.light-mode .proj-card{box-shadow:0 1px 4px rgba(0,0,0,.06);border-color:rgba(0,0,0,.07)}
-body.light-mode .scard{box-shadow:0 1px 3px rgba(0,0,0,.05);border-color:rgba(0,0,0,.06)}
-body.light-mode .send{background:#0E0E0E}
-body.light-mode .send svg path{stroke:#fff}
-body.light-mode .send.stop{background:#0E0E0E}
-body.light-mode .model-pill{background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.06)}
-body.light-mode .credits{background:#fff;border:1px solid rgba(0,0,0,.1);color:rgba(0,0,0,.55)}
-body.light-mode .nb{background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 3px rgba(0,0,0,.05)}
-body.light-mode .ibar{background:#fff;border-color:rgba(0,0,0,.1);box-shadow:0 1px 6px rgba(0,0,0,.06)}
-body.light-mode .gh-title{font-size:30px;font-weight:700;letter-spacing:-.8px}
+/* Brain Tracker brand overrides */
+body.light-mode .card{box-shadow:var(--shadow-card);border-color:rgba(14,15,18,.07)}
+body.light-mode .crow{box-shadow:0 1px 3px rgba(14,15,18,.05);border-color:rgba(14,15,18,.07)}
+body.light-mode .proj-card{box-shadow:0 1px 4px rgba(14,15,18,.05);border-color:rgba(14,15,18,.07)}
+body.light-mode .scard{box-shadow:0 1px 3px rgba(14,15,18,.05);border-color:rgba(14,15,18,.07)}
+body.light-mode .send{background:#0E0F12}
+body.light-mode .send svg path{stroke:#F8F7F5}
+body.light-mode .send.stop{background:#0E0F12}
+body.light-mode .credits{background:#fff;border:1px solid rgba(14,15,18,.1);color:rgba(14,15,18,.55)}
+body.light-mode .nb{background:#fff;border:1px solid rgba(14,15,18,.1);box-shadow:0 1px 3px rgba(14,15,18,.05)}
+body.light-mode .gh-title{font-family:'Instrument Serif',Georgia,serif;font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
 body.light-mode .ntab{position:relative}
-body.light-mode .ntab.on::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:22px;height:2.5px;background:#0E0E0E;border-radius:2px}
-body.light-mode #bnav{background:rgba(255,255,255,.97);border-top-color:rgba(0,0,0,.08);box-shadow:0 -1px 0 rgba(0,0,0,.06)}
-body.light-mode .sheet{background:#FFFFFF;box-shadow:0 -4px 32px rgba(0,0,0,.1)}
-body.light-mode .qchip{background:#fff;border-color:rgba(0,0,0,.1);color:rgba(0,0,0,.55);box-shadow:0 1px 3px rgba(0,0,0,.05)}
-body.light-mode .chip{background:#fff;border-color:rgba(0,0,0,.1);box-shadow:0 1px 3px rgba(0,0,0,.04)}
-body.light-mode .pill{border-color:rgba(0,0,0,.1);color:rgba(0,0,0,.5)}
-body.light-mode .step{background:#fff;border-color:rgba(0,0,0,.06);box-shadow:0 1px 3px rgba(0,0,0,.04)}
-body.light-mode .screen{background:#F8F8F8}
-body.light-mode .tab-pane{background:#F8F8F8}
+body.light-mode .ntab.on::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:22px;height:2.5px;background:#FFAA17;border-radius:2px}
+body.light-mode .qchip{background:#fff;border-color:rgba(14,15,18,.1);color:rgba(14,15,18,.55);box-shadow:0 1px 3px rgba(14,15,18,.04)}
+body.light-mode .chip{background:#fff;border-color:rgba(14,15,18,.1);box-shadow:0 1px 3px rgba(14,15,18,.04)}
+body.light-mode .pill{border-color:rgba(14,15,18,.1);color:rgba(14,15,18,.5)}
+body.light-mode .step{background:#fff;border-color:rgba(14,15,18,.06);box-shadow:0 1px 3px rgba(14,15,18,.04)}
+body.light-mode .screen{background:#F8F7F5}
+body.light-mode .tab-pane{background:#F8F7F5}
+body.light-mode .sec{color:#FFAA17}
+body.light-mode .gh-sub{color:#FFAA17;letter-spacing:.06em}
+body.light-mode .scard-n{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px;letter-spacing:-.02em}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 #app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg1);isolation:isolate;contain:layout}
 @media(min-width:860px){
   #app{max-width:none;width:var(--split-app-w,430px);min-width:280px;margin:0;flex-shrink:0}
@@ -80,18 +82,18 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-
 #split-handle{position:fixed;top:0;bottom:0;left:calc(var(--split-app-w,430px) - 3px);width:7px;cursor:col-resize;z-index:1001;display:none;align-items:center;justify-content:center}
 #split-handle::before{content:'';position:absolute;inset:0;background:transparent;transition:background .15s}
 #split-handle::after{content:'';width:3px;height:48px;border-radius:3px;background:rgba(255,255,255,.18);transition:background .15s,height .15s}
-#split-handle:hover::before,#split-handle.dragging::before{background:rgba(0,255,136,.12)}
-#split-handle:hover::after,#split-handle.dragging::after{background:rgba(0,255,136,.7);height:64px}
+#split-handle:hover::before,#split-handle.dragging::before{background:rgba(255,170,23,.12)}
+#split-handle:hover::after,#split-handle.dragging::after{background:rgba(255,170,23,.8);height:64px}
 
 /* SPLASH */
-#splash{position:fixed;inset:0;z-index:200;background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s .1s}
+#splash{position:fixed;inset:0;z-index:200;background:#F8F7F5;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s .1s}
 #splash.out{opacity:0;pointer-events:none}
 .sp-brain{margin-bottom:28px;animation:spFloat 3s ease-in-out infinite}
 @keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.sp-title{font-size:28px;font-weight:700;letter-spacing:-.8px;color:#FFFFFF}
-.sp-sub{font-size:12px;color:#ABABAB;margin-top:8px;letter-spacing:1.5px;text-transform:uppercase}
+.sp-title{font-family:'Instrument Serif',Georgia,serif;font-size:32px;font-weight:400;letter-spacing:-.02em;color:#0E0F12}
+.sp-sub{font-size:11px;color:#FFAA17;margin-top:8px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .sp-dots{display:flex;gap:6px;margin-top:36px}
-.sp-dots span{width:6px;height:6px;border-radius:50%;background:#FFFFFF;animation:sdot 1.4s infinite}
+.sp-dots span{width:6px;height:6px;border-radius:50%;background:#FFAA17;animation:sdot 1.4s infinite}
 .sp-dots span:nth-child(2){animation-delay:.2s}.sp-dots span:nth-child(3){animation-delay:.4s}
 @keyframes sdot{0%,80%,100%{opacity:.15;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
 
@@ -159,44 +161,44 @@ body.light-mode .send.stop{background:#0E0E0E;color:#FFFFFF}
 .stream-cursor{display:inline-block;width:2px;height:.9em;background:currentColor;margin-left:2px;vertical-align:text-bottom;animation:blink .55s step-end infinite}
 
 /* LASER REVEAL OVERLAY — non-blocking side panel */
-#laser-overlay{position:fixed;z-index:999;background:#07070F;display:flex;flex-direction:column;pointer-events:all;opacity:0;transition:opacity .3s,transform .3s}
+#laser-overlay{position:fixed;z-index:999;background:#0E0F12;display:flex;flex-direction:column;pointer-events:all;opacity:0;transition:opacity .3s,transform .3s}
 #laser-overlay.visible{opacity:1}
 #laser-overlay.hidden{opacity:0;pointer-events:none;transform:translateY(100%)}
 /* Desktop: panel to the right of the app, follows drag handle */
 @media(min-width:860px){
-  #laser-overlay{left:calc(var(--split-app-w,430px) + 4px);top:0;bottom:0;right:0;min-width:260px;border-left:1px solid rgba(0,255,136,.18);box-shadow:-4px 0 40px rgba(0,255,136,.06);transform:none}
+  #laser-overlay{left:calc(var(--split-app-w,430px) + 4px);top:0;bottom:0;right:0;min-width:260px;border-left:1px solid rgba(255,170,23,.2);box-shadow:-4px 0 40px rgba(255,170,23,.06);transform:none}
   #laser-overlay.hidden{opacity:0;pointer-events:none;transform:translateX(20px)}
   #laser-overlay.visible{transform:translateX(0)}
 }
 /* Mobile/tablet: bottom sheet — shows top 35% of chat */
 @media(max-width:859px){
-  #laser-overlay{left:0;right:0;bottom:0;height:65vh;border-radius:20px 20px 0 0;border-top:1px solid rgba(0,255,136,.25);transform:translateY(100%)}
+  #laser-overlay{left:0;right:0;bottom:0;height:65vh;border-radius:20px 20px 0 0;border-top:1px solid rgba(255,170,23,.28);transform:translateY(100%)}
   #laser-overlay.visible{transform:translateY(0)}
 }
 .laser-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
 .laser-title{font-size:13px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
-.laser-dot{width:8px;height:8px;border-radius:50%;background:#00FF88;animation:laserpulse .6s ease-in-out infinite alternate}
+.laser-dot{width:8px;height:8px;border-radius:50%;background:#FFAA17;animation:laserpulse .6s ease-in-out infinite alternate}
 @keyframes laserpulse{from{opacity:.5;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
 .laser-close{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:none;cursor:pointer;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
 .laser-stage{flex:1;position:relative;overflow:hidden}
 .laser-iframe-wrap{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:none}
 #laser-iframe{width:100%;height:100%;border:none;background:#fff}
-.laser-beam{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#00FF88,#00FFD4,#00FF88,transparent);box-shadow:0 0 12px #00FF88,0 0 30px rgba(0,255,136,.5);pointer-events:none;top:0;z-index:10;opacity:0}
+.laser-beam{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#FFAA17,#FFD166,#FFAA17,transparent);box-shadow:0 0 12px #FFAA17,0 0 30px rgba(255,170,23,.4);pointer-events:none;top:0;z-index:10;opacity:0}
 /* Narrative typewriter layer */
-.laser-narrative{position:absolute;inset:0;background:#07070F;padding:28px 24px;font-family:'SF Mono','Fira Code',ui-monospace,monospace;font-size:13px;line-height:1.9;color:#00FF88;z-index:6;overflow:hidden;opacity:1;transition:opacity .5s}
+.laser-narrative{position:absolute;inset:0;background:#0E0F12;padding:28px 24px;font-family:'Space Grotesk','SF Mono',ui-monospace,monospace;font-size:13px;line-height:1.9;color:#FFAA17;z-index:6;overflow:hidden;opacity:1;transition:opacity .5s}
 .laser-narrative.fading{opacity:0;pointer-events:none}
-.laser-narrative .ln-cur{display:inline-block;width:8px;height:14px;background:#00FF88;vertical-align:text-bottom;margin-left:2px;animation:blink .5s step-end infinite}
-.laser-narrative .ln-done{color:rgba(0,255,136,.45)}
+.laser-narrative .ln-cur{display:inline-block;width:8px;height:14px;background:#FFAA17;vertical-align:text-bottom;margin-left:2px;animation:blink .5s step-end infinite}
+.laser-narrative .ln-done{color:rgba(255,170,23,.45)}
 .laser-narrative .ln-err{color:#FF6B6B}
-.laser-status{padding:8px 16px;font-size:11px;color:#00FF88;font-weight:500;letter-spacing:.4px;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.laser-status{padding:8px 16px;font-size:11px;color:#FFAA17;font-weight:500;letter-spacing:.4px;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px;flex-shrink:0}
 .laser-footer{padding:8px 16px 16px;display:flex;gap:8px;flex-shrink:0}
 .laser-btn{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;padding:9px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;display:none}
 .laser-btn.show{display:block}
-.laser-btn-primary{background:#00FF88;color:#07070F;border-color:#00FF88}
+.laser-btn-primary{background:#FFAA17;color:#0E0F12;border-color:#FFAA17}
 /* Quick action chips */
-.lqa-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid rgba(0,255,136,.3);color:#00FF88;background:rgba(0,255,136,.07);cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
-.lqa-chip:hover{background:rgba(0,255,136,.15);border-color:rgba(0,255,136,.6)}
-.lqa-chip.selected{background:rgba(0,255,136,.25);border-color:#00FF88}
+.lqa-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid rgba(255,170,23,.3);color:#FFAA17;background:rgba(255,170,23,.08);cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.lqa-chip:hover{background:rgba(255,170,23,.18);border-color:rgba(255,170,23,.6)}
+.lqa-chip.selected{background:rgba(255,170,23,.28);border-color:#FFAA17}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .iba.mic-on{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.5);color:#ef4444;animation:micPulse .9s ease-in-out infinite;width:44px!important;border-radius:14px!important;font-size:10px!important;font-weight:700;gap:3px;flex-direction:row}
 @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
@@ -458,7 +460,7 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
 .proj-card,.crow{animation:fadeUp .2s var(--ease) both}
 
 /* Premium chat bubbles */
-.mu .bub{background:#FFFFFF;color:#0A0A0A;box-shadow:0 2px 8px rgba(255,255,255,.08)}
+.mu .bub{background:#FFFFFF;color:#0A0A0A;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .ma .bub{box-shadow:var(--shadow-card)}
 .star{transition:transform .1s,color .1s}
 .star:active{transform:scale(1.35)}
@@ -521,7 +523,7 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
   }
   .dk-item:hover{background:var(--bg2);color:var(--t1)}
   .dk-item.on{background:var(--bg2);color:var(--t1);font-weight:600}
-  .dk-item .dk-ico{font-size:16px;width:22px;text-align:center}
+  .dk-item .dk-ico{display:flex;align-items:center;justify-content:center;width:22px;height:22px}
   .dk-sep{height:1px;background:var(--b);margin:8px 10px}
   .dk-footer{
     padding:14px 20px;border-top:1px solid var(--b);
@@ -642,6 +644,69 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
 .prog-btns{display:flex;gap:4px}
 .prog-btn{font-size:11px;padding:3px 7px;border-radius:6px;background:var(--bg3);border:1px solid var(--b);color:var(--t2);cursor:pointer;font-family:inherit;font-weight:500;transition:background .12s}
 .prog-btn:hover,.prog-btn.on{background:var(--t1);color:var(--bg);border-color:transparent}
+
+/* ── CRM PIPELINE HYBRID ── */
+.crm-kpis{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--b)}
+.crm-kpi{flex:0 0 auto;background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:10px 14px;text-align:center}
+.ck-v{font-size:22px;font-weight:700;line-height:1}
+.ck-l{font-size:9px;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.crm-sub-nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--b)}
+.crm-sub-btn{flex:0 0 auto;padding:5px 12px;border-radius:20px;border:1px solid var(--b);background:transparent;color:var(--t2);font-size:11px;cursor:pointer;font-family:inherit}
+.crm-sub-btn.active{background:var(--bg3);color:var(--t1);border-color:var(--b2)}
+.crm-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;align-items:center}
+.crm-search{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--b);border-radius:8px;padding:7px 12px;color:var(--t1);font-family:inherit;font-size:12px}
+.crm-filter-btn{padding:4px 10px;border-radius:14px;border:1px solid var(--b);background:transparent;color:var(--t3);font-size:10px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.crm-filter-btn.active{background:#FFAA17;color:#0A0A0A;border-color:#FFAA17;font-weight:600}
+.crm-add-btn{padding:6px 14px;border-radius:20px;background:#FFAA17;color:#0A0A0A;border:none;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.crm-table{width:100%;border-collapse:collapse;font-size:12px}
+.crm-table th{padding:8px 10px;text-align:left;font-size:9px;font-weight:600;letter-spacing:.18em;color:var(--t3);text-transform:uppercase;border-bottom:1px solid var(--b)}
+.crm-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.crm-table tr:hover td{background:var(--bg2)}
+.c-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.c-tag,.c-status{font-size:10px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.act-row{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.04)}
+.act-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.act-body{flex:1}
+.act-title{font-size:12px;color:var(--t1);margin-bottom:2px}
+.act-meta{font-size:10px;color:var(--t3)}
+.kanban-wrap{display:flex;gap:10px;overflow-x:auto;padding:12px 16px;padding-bottom:20px}
+.k-col{flex:0 0 200px;background:var(--bg2);border-radius:10px;overflow:hidden}
+.k-col-head{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b);font-size:11px;font-weight:600}
+.k-col-body{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:100px}
+.k-card{background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:10px;cursor:pointer;transition:border-color .15s}
+.k-card:hover{border-color:rgba(255,170,23,.4)}
+.kc-name{font-size:12px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.kc-co{font-size:10px;color:var(--t3);margin-bottom:6px}
+.kc-val{font-size:13px;font-weight:700;color:#FFAA17}
+.kc-dt{font-size:9px;color:var(--t3);margin-top:2px}
+.kc-prob{font-size:9px;padding:2px 7px;border-radius:10px;margin-top:6px;display:inline-block}
+.k-add{width:100%;padding:6px;background:transparent;border:1px dashed var(--b);border-radius:6px;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit;margin-top:4px}
+.crm-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;display:none;align-items:center;justify-content:center}
+.crm-modal-overlay.open{display:flex}
+.crm-modal{background:var(--bg2);border-radius:16px;padding:20px;width:min(480px,92vw);max-height:80vh;overflow-y:auto}
+.crm-modal h3{font-size:16px;margin-bottom:16px;color:var(--t1);font-weight:600}
+.crm-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.crm-field label{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.crm-field input,.crm-field select,.crm-field textarea{background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:8px 12px;color:var(--t1);font-family:inherit;font-size:13px}
+.crm-field textarea{min-height:80px;resize:vertical}
+.crm-modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.crm-modal-cancel{padding:8px 16px;background:transparent;border:1px solid var(--b);border-radius:8px;color:var(--t2);cursor:pointer;font-family:inherit}
+.crm-modal-save{padding:8px 16px;background:#FFAA17;border:none;border-radius:8px;color:#0A0A0A;font-weight:600;cursor:pointer;font-family:inherit}
+.sw-grid-bt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 16px}
+.sw-card-bt{background:var(--bg2);border:1px solid var(--b);border-radius:10px;padding:14px;transition:border-color .18s}
+.sw-card-bt:hover{border-color:rgba(255,170,23,.4)}
+.sw-name-bt{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:3px}
+.sw-cat-bt{font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.sw-cost-bt{font-size:18px;font-weight:700;color:#FFAA17}
+.sw-type-bt{font-size:9px;color:var(--t3);margin-top:2px}
+.kpi-grid-bt{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 16px}
+.kpi-card-bt{background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.kpi-card-bt.hero{border-color:rgba(255,170,23,.35);background:linear-gradient(135deg,rgba(255,170,23,.08),var(--bg2))}
+.kpi-card-bt.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#b87834,#FFAA17 50%,#c9a870)}
+.kpi-lbl-bt{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.18em;margin-bottom:6px}
+.kpi-v-bt{font-size:2rem;font-weight:700;color:#FFAA17;line-height:1;letter-spacing:-.02em}
+.kpi-sub-bt{font-size:10px;color:var(--t3);margin-top:4px}
+.kpi-trend-bt{position:absolute;top:14px;right:14px;font-size:18px}
 </style>
 </head>
 <body>
@@ -678,21 +743,21 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
 <!-- APP -->
 <!-- ═══════════ DESKTOP SIDEBAR ═══════════ -->
 <nav id="deskbar">
-  <div class="dk-logo"><span>🧠</span>Victor IA Brain</div>
+  <div class="dk-logo"><span><svg width="22" height="22" fill="none" viewBox="0 0 22 22"><path d="M6.5 11.5C4.2 10.6 3 9 3 7.2 3 5 5 3.5 7.5 3.5c.9 0 1.8.3 2.5.8.7-.5 1.6-.8 2.5-.8C15 3.5 17 5 17 7.2c0 1.8-1.2 3.4-3.5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 11.5c-.8 1.1-.8 2.5 0 3.6C7.5 16.5 9 17 11 17s3.5-.5 4.5-1.9c.8-1.1.8-2.5 0-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 6v9" stroke="currentColor" stroke-width=".8" stroke-linecap="round" opacity=".18"/><circle cx="11" cy="10.5" r="2" fill="#FFAA17"/></svg></span>Victor IA Brain</div>
   <div class="dk-items">
-    <div class="dk-item on" id="dk-home" onclick="dkSwitch('home',this)"><span class="dk-ico">🏠</span>Inicio</div>
-    <div class="dk-item" id="dk-chat" onclick="dkChat()"><span class="dk-ico">💬</span>Chat</div>
+    <div class="dk-item on" id="dk-home" onclick="dkSwitch('home',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M1.5 7.5L8 2l6.5 5.5V14H10.5V10.5h-5V14H1.5V7.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="6" y="10.5" width="4" height="3.5" rx=".5" fill="#FFAA17" opacity=".35"/></svg></span>Inicio</div>
+    <div class="dk-item" id="dk-chat" onclick="dkChat()"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 2h12v9.5H9.5L7 14v-2.5H2V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 6.5l2 1.5 2-1.5" stroke="#FFAA17" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></span>Chat</div>
     <div class="dk-sep"></div>
-    <div class="dk-item" id="dk-proyectos" onclick="dkSwitch('proyectos',this)"><span class="dk-ico">📁</span>Proyectos</div>
-    <div class="dk-item" id="dk-clientes" onclick="dkSwitch('clientes',this)"><span class="dk-ico">👥</span>Clientes</div>
-    <div class="dk-item" id="dk-tracker" onclick="dkSwitch('tracker',this)"><span class="dk-ico">⏱️</span>Tracker</div>
+    <div class="dk-item" id="dk-proyectos" onclick="dkSwitch('proyectos',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M1.5 5h4.5l1.5 2H14.5V14H1.5V5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 7.5h13" stroke="#FFAA17" stroke-width="1" stroke-linecap="round" opacity=".45"/></svg></span>Proyectos</div>
+    <div class="dk-item" id="dk-clientes" onclick="dkSwitch('clientes',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 14c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="5.5" r="1.8" stroke="currentColor" stroke-width="1.1" opacity=".6"/><circle cx="12" cy="5.5" r=".8" fill="#FFAA17" opacity=".8"/><path d="M12 10.5c1.9 0 3.5 1.6 3.5 3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".6"/></svg></span>Clientes</div>
+    <div class="dk-item" id="dk-tracker" onclick="dkSwitch('tracker',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 6.5v2.5l2 1.2" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 2h5M8 2v1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>Tracker</div>
     <div class="dk-sep"></div>
-    <div class="dk-item" id="dk-studio" onclick="dkGoStudio()"><span class="dk-ico">🎬</span>Estudio</div>
-    <div class="dk-item" id="dk-agents" onclick="dkGoAgents()"><span class="dk-ico">🤖</span>Agentes</div>
-    <div class="dk-item" id="dk-memoria" onclick="dkGoScreen('s-memoria')"><span class="dk-ico">📓</span>Memoria</div>
-    <div class="dk-item" id="dk-finanzas" onclick="dkGoScreen('s-finanzas')"><span class="dk-ico">💰</span>Finanzas</div>
+    <div class="dk-item" id="dk-studio" onclick="dkGoStudio()"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><rect x="1.5" y="6" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 3.5L3.5 6M8 3.5L7 6M11.5 3.5L10.5 6" stroke="#FFAA17" stroke-width="1.2" stroke-linecap="round"/><path d="M6.5 10l4.5 2-4.5 2v-4z" fill="#FFAA17" opacity=".85"/></svg></span>Estudio</div>
+    <div class="dk-item" id="dk-agents" onclick="dkGoAgents()"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2" fill="#FFAA17"/><circle cx="2.5" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="13.5" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="2.5" cy="12.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="13.5" cy="12.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.3L6.2 6.5M11.8 6.5L10 4.3M4 11.7L6.2 9.5M11.8 9.5L10 11.7" stroke="currentColor" stroke-width="1" opacity=".4"/></svg></span>Agentes</div>
+    <div class="dk-item" id="dk-memoria" onclick="dkGoScreen('s-memoria')"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M3 2h7l3.5 3V14H3V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 2v3h3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5.5 7.5h5M5.5 10h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/><rect x="5.5" y="5" width="2" height="1.5" rx=".5" fill="#FFAA17" opacity=".75"/></svg></span>Memoria</div>
+    <div class="dk-item" id="dk-finanzas" onclick="dkGoScreen('s-finanzas')"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 13.5h12M2 13.5V2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="3.5" y="10" width="2.5" height="3.5" rx=".5" fill="currentColor" opacity=".25"/><rect x="7" y="7" width="2.5" height="6.5" rx=".5" fill="currentColor" opacity=".35"/><rect x="10.5" y="4" width="2.5" height="9.5" rx=".5" fill="#FFAA17" opacity=".75"/></svg></span>Finanzas</div>
     <div class="dk-sep"></div>
-    <div class="dk-item" id="dk-mas" onclick="dkSwitch('mas',this)"><span class="dk-ico">⚙️</span>Más</div>
+    <div class="dk-item" id="dk-mas" onclick="dkSwitch('mas',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1" fill="#FFAA17"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg></span>Más</div>
   </div>
   <div class="dk-footer">
     <span id="dk-clock">9:41</span>
@@ -726,27 +791,27 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <!-- ─── CREATIVE SUITE CTAs — Manus grid ─── -->
     <div style="padding:4px 16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0">
       <a href="/studio" class="cs-tile" style="text-decoration:none">
-        <div class="cs-icon">✏️</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M13 2l5 5-9 9-5 1 1-5L13 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 4l5 5" stroke="currentColor" stroke-width="1.3" opacity=".5"/><circle cx="4.5" cy="15.5" r="1.2" fill="#FFAA17"/></svg></div>
         <div class="cs-label">Studio</div>
       </a>
       <a href="/image-lab" class="cs-tile" style="text-decoration:none">
-        <div class="cs-icon">🎨</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="7.5" r="2" stroke="currentColor" stroke-width="1.2"/><path d="M2 14l4-4 4 4 2.5-2.5L18 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="2" width="5" height="5" rx="1" fill="#FFAA17" opacity=".85"/></svg></div>
         <div class="cs-label">Image Lab</div>
       </a>
       <a href="/video-studio" class="cs-tile" style="text-decoration:none">
-        <div class="cs-icon">🎬</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 7.5l6 2.5-6 2.5V7.5z" fill="#FFAA17"/></svg></div>
         <div class="cs-label">Video</div>
       </a>
       <a href="/cms" class="cs-tile" style="text-decoration:none">
-        <div class="cs-icon">🌐</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 2c-2.2 3.5-2.2 12.5 0 16M10 2c2.2 3.5 2.2 12.5 0 16" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M2 10h16" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round"/></svg></div>
         <div class="cs-label">Web / CMS</div>
       </a>
       <div class="cs-tile" onclick="showScreen('s-studio')">
-        <div class="cs-icon">⚡</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M12 2l-7 9h6l-3 7 9-10h-7l2-6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 9l1.5 3" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round"/></svg></div>
         <div class="cs-label">Estudio IA</div>
       </div>
       <div class="cs-tile" onclick="switchTab('clientes',document.getElementById('nt-clientes'))">
-        <div class="cs-icon">👥</div>
+        <div class="cs-icon"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 18c0-3.3 2.7-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="9" r="1" fill="#FFAA17"/><path d="M11 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
         <div class="cs-label">CRM</div>
       </div>
     </div>
@@ -784,16 +849,20 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <div class="sb-body">
       <div class="stats" id="mas-stats"></div>
       <div class="mgrid">
-        <div class="mtile" onclick="showScreen('s-skills')"><div class="mt-icon">🤖</div><div class="mt-title">Agentes IA</div><div class="mt-sub">12 agentes activos</div></div>
-        <div class="mtile" onclick="showScreen('s-memoria')"><div class="mt-icon">📓</div><div class="mt-title">Memoria</div><div class="mt-sub">Diarios por tema</div></div>
-        <div class="mtile" onclick="showScreen('s-finanzas')"><div class="mt-icon">💰</div><div class="mt-title">Finanzas</div><div class="mt-sub">P&L y por cobrar</div></div>
-        <div class="mtile" onclick="window.open('https://tracker.victor-ia.xyz','_blank')"><div class="mt-icon">⏱️</div><div class="mt-title">Tracker</div><div class="mt-sub">tracker.victor-ia.xyz</div></div>
-        <div class="mtile" onclick="showScreen('s-tareas')"><div class="mt-icon">📅</div><div class="mt-title">Programadas</div><div class="mt-sub">Tareas automáticas</div></div>
-        <div class="mtile" onclick="showScreen('s-config')"><div class="mt-icon">⚙️</div><div class="mt-title">Configuración</div><div class="mt-sub">APIs, modelo, tema</div></div>
-        <div class="mtile" onclick="showScreen('s-studio')" style="border-color:var(--b2);background:var(--bg2)"><div class="mt-icon">🎬</div><div class="mt-title">Estudio</div><div class="mt-sub">Video · Social · Slides · Web</div></div>
-        <div class="mtile" onclick="showScreen('s-deeplearn')"><div class="mt-icon">📊</div><div class="mt-title">Deep Learning</div><div class="mt-sub">Buenos y malos ejemplos</div></div>
-        <div class="mtile" onclick="showScreen('s-planes')"><div class="mt-icon">💎</div><div class="mt-title">Planes & Billing</div><div class="mt-sub">Uso · Costos · Suscripciones</div></div>
-        <div class="mtile" onclick="showSheet('m-voice-studio')"><div class="mt-icon">🎙️</div><div class="mt-title">Voice Studio</div><div class="mt-sub">TTS · Música · Voces</div></div>
+        <div class="mtile" onclick="showScreen('s-skills')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M14 4C10.7 4 8 6.7 8 10c0 .8.2 1.5.4 2.2-1 .7-1.7 1.8-1.7 3.1 0 1.4.8 2.6 2 3.3-.1.5-.2 1-.2 1.5C8.5 22.3 11.1 24 14 24c1 0 2-.3 2.8-.8.8.5 1.8.8 2.8.8 2.9 0 5.4-1.7 5.4-3.9 0-.5-.1-1-.2-1.5 1.2-.7 2-1.9 2-3.3 0-1.3-.7-2.4-1.7-3.1C25.3 11.5 25.5 10.8 25.5 10c0-3.3-2.7-6-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="14" r="2.5" fill="#FFAA17"/><path d="M11 14H9M17 14h2M14 11v-2M14 19v-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/></svg></div><div class="mt-title">Agentes IA</div><div class="mt-sub">12 agentes activos</div></div>
+        <div class="mtile" onclick="showScreen('s-memoria')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M7 4h11a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.5"/><path d="M20 4h1a2 2 0 012 2v16a2 2 0 01-2 2h-1" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="14" r="3.5" stroke="#FFAA17" stroke-width="1.3"/><circle cx="13" cy="14" r="1.2" fill="#FFAA17"/></svg></div><div class="mt-title">Memoria</div><div class="mt-sub">Diarios por tema</div></div>
+        <div class="mtile" onclick="showScreen('s-finanzas')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M4 23h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="15" width="4" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="10" width="4" height="13" rx="1" fill="#FFAA17"/><rect x="18" y="6" width="4" height="17" rx="1" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="mt-title">Finanzas</div><div class="mt-sub">P&L y por cobrar</div></div>
+        <div class="mtile" onclick="window.open('https://tracker.victor-ia.xyz','_blank')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="16" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M14 9V7M11 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 12v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 16l3.5 2" stroke="#FFAA17" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="16" r="1.5" fill="#FFAA17"/></svg></div><div class="mt-title">Tracker</div><div class="mt-sub">tracker.victor-ia.xyz</div></div>
+        <div class="mtile" onclick="showScreen('s-tareas')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 11h20" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v5M19 3v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 17.5l3 3L19 14" stroke="#FFAA17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mt-title">Programadas</div><div class="mt-sub">Tareas automáticas</div></div>
+        <div class="mtile" onclick="showScreen('s-config')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M14 9a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="2" fill="#FFAA17"/><path d="M14 4v2M14 22v2M4 14H2M26 14h-2M6.3 6.3l1.4 1.4M20.3 20.3l1.4 1.4M6.3 21.7l1.4-1.4M20.3 7.7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="mt-title">Configuración</div><div class="mt-sub">APIs, modelo, tema</div></div>
+        <div class="mtile" onclick="showScreen('s-studio')" style="border-color:var(--b2);background:var(--bg2)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="4" y="11" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 15h20" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8M12 11V8M16 11V8M20 11V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 20l-4 2v-4l4 2z" fill="#FFAA17"/></svg></div><div class="mt-title">Estudio</div><div class="mt-sub">Video · Social · Slides · Web</div></div>
+        <div class="mtile" onclick="showScreen('s-deeplearn')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="7" cy="9" r="2" fill="currentColor" opacity=".4"/><circle cx="7" cy="19" r="2" fill="currentColor" opacity=".4"/><circle cx="14" cy="7" r="2" stroke="#FFAA17" stroke-width="1.4"/><circle cx="14" cy="14" r="2.5" fill="#FFAA17"/><circle cx="14" cy="21" r="2" stroke="#FFAA17" stroke-width="1.4"/><circle cx="21" cy="14" r="2" fill="currentColor" opacity=".4"/><path d="M9 9l3.5 5M9 19l3.5-5M16.5 12l3 2M16.5 16l3-2" stroke="currentColor" stroke-width="1.1" opacity=".4"/></svg></div><div class="mt-title">Deep Learning</div><div class="mt-sub">Buenos y malos ejemplos</div></div>
+        <div class="mtile" onclick="showScreen('s-planes')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M14 3l9 7-9 15L5 10l9-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 10h18" stroke="currentColor" stroke-width="1.5"/><path d="M10 3.5l-5 6.5M18 3.5l5 6.5M14 10l-4-6.5M14 10l4-6.5" stroke="currentColor" stroke-width="1" opacity=".3"/><circle cx="14" cy="10" r="2.2" fill="#FFAA17"/></svg></div><div class="mt-title">Planes & Billing</div><div class="mt-sub">Uso · Costos · Suscripciones</div></div>
+        <div class="mtile" onclick="showSheet('m-voice-studio')"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="11" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="9" r="2" fill="#FFAA17"/><path d="M6 15a8 8 0 0016 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 23v3M11 26h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 14s1.5 3 5 3 5-3 5-3" stroke="#FFAA17" stroke-width="1.1" stroke-linecap="round" opacity=".6"/></svg></div><div class="mt-title">Voice Studio</div><div class="mt-sub">TTS · Música · Voces</div></div>
+        <div class="mtile" onclick="showScreen('s-crm');setTimeout(renderCrm,50)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M5 10h18M5 14h12M5 18h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="5" width="22" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="22" cy="22" r="4" fill="#FFAA17" opacity=".9"/><path d="M20.5 22h3M22 20.5v3" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="mt-title">CRM Pipeline</div><div class="mt-sub">Contactos · Deals · Kanban</div></div>
+        <div class="mtile" onclick="showScreen('s-kpis');setTimeout(renderKpisBt,50)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M4 24h20M4 24V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="17" width="4" height="7" rx="1" fill="currentColor" opacity=".2"/><rect x="12" y="12" width="4" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="18" y="6" width="4" height="18" rx="1" fill="#FFAA17" opacity=".75"/></svg></div><div class="mt-title">KPIs Avanzados</div><div class="mt-sub">Velocidad · Revenue · Focus</div></div>
+        <div class="mtile" onclick="showScreen('s-software');setTimeout(renderSoftwareBt,50)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.2" opacity=".25"/><circle cx="7" cy="8.5" r="1" fill="currentColor" opacity=".4"/><circle cx="11" cy="8.5" r="1" fill="currentColor" opacity=".4"/><circle cx="15" cy="8.5" r="1" fill="#FFAA17" opacity=".85"/></svg></div><div class="mt-title">Software & APIs</div><div class="mt-sub">19 herramientas · costos MXN</div></div>
+        <div class="mtile" onclick="showScreen('s-organigrama');setTimeout(renderOrganigrama,50)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="5" r="3" stroke="#FFAA17" stroke-width="1.5"/><circle cx="6" cy="20" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="20" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="22" cy="20" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M14 8v5M14 13H6M14 13h8M6 17.5V13M14 17.5V13M22 17.5V13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="mt-title">Organigrama IA</div><div class="mt-sub">12 agentes · CEO → Compras</div></div>
       </div>
     </div>
   </div>
@@ -803,16 +872,16 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r">···</div></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="model-pill" onclick="showSheet('m-agent-select')"><div class="mpd"></div><span id="chat-agent-pill">🧠 Super Agente</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="model-pill" onclick="showSheet('m-agent-select')"><div class="mpd"></div><span id="chat-agent-pill"><svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M4.2 8C2.8 7.3 2 6.3 2 5.2 2 3.7 3.4 2.5 5 2.5c.6 0 1.2.2 1.7.5.5-.3 1.1-.5 1.7-.5C10 2.5 11.5 3.7 11.5 5.2c0 1.1-.8 2.1-2.2 2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4.2 8c-.5.8-.5 1.7 0 2.4C4.9 11.4 6 11.5 7 11.5s2.1-.1 2.8-1.1c.5-.7.5-1.6 0-2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="7" r="1.3" fill="#FFAA17"/></svg>Super Agente</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
       <div class="nb" onclick="clearChat()"><svg width="16" height="16" fill="none"><path d="M3 6h10M8 6V3M5 6l.5 8h5l.5-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="msgs" id="chat-msgs"></div>
     <div class="quick-chips" id="quick-chips">
-      <div class="qchip" onclick="qchipSend('¿Cuál es mi pipeline de clientes hoy?')">📋 Pipeline</div>
-      <div class="qchip" onclick="qchipSend('Dame un resumen ejecutivo del día')">📊 Resumen</div>
-      <div class="qchip" onclick="qchipSend('¿Qué proyectos tengo activos?')">🚀 Proyectos</div>
-      <div class="qchip" onclick="qchipSend('¿Cuánto tiempo trabajé esta semana?')">⏱️ Tracker</div>
-      <div class="qchip" onclick="qchipSend('Genera un post de LinkedIn sobre IA y negocios')">✍️ Post IA</div>
+      <div class="qchip" onclick="qchipSend('¿Cuál es mi pipeline de clientes hoy?')">Pipeline</div>
+      <div class="qchip" onclick="qchipSend('Dame un resumen ejecutivo del día')">Resumen</div>
+      <div class="qchip" onclick="qchipSend('¿Qué proyectos tengo activos?')">Proyectos</div>
+      <div class="qchip" onclick="qchipSend('¿Cuánto tiempo trabajé esta semana?')">Tracker</div>
+      <div class="qchip" onclick="qchipSend('Genera un post de LinkedIn sobre IA y negocios')">Post IA</div>
     </div>
     <div class="img-preview-bar" id="img-preview-bar">
       <div class="img-preview-inner">
@@ -944,54 +1013,54 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
       <div style="width:36px"></div>
     </div>
     <div class="sb-body">
-      <div class="studio-sec">📝 Contenido con IA</div>
+      <div class="studio-sec">Contenido con IA</div>
       <div class="studio-grid">
-        <div class="stile" onclick="showSheet('m-social')"><div class="st-icon">📱</div><div class="st-title">Social Post</div><div class="st-sub">Instagram, LinkedIn, Twitter</div></div>
-        <div class="stile" onclick="showSheet('m-slides')"><div class="st-icon">📊</div><div class="st-title">Presentación</div><div class="st-sub">Slides HTML · descargable</div></div>
-        <div class="stile" onclick="showSheet('m-propuesta-gen')"><div class="st-icon">📄</div><div class="st-title">Propuesta / PDF</div><div class="st-sub">Genera e imprime como PDF</div></div>
-        <div class="stile" onclick="showSheet('m-email-gen')"><div class="st-icon">📧</div><div class="st-title">Email</div><div class="st-sub">Cold outreach · Follow-up</div></div>
+        <div class="stile" onclick="showSheet('m-social')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="22" height="11" rx="3" fill="currentColor" opacity=".07"/><path d="M7 18.5h14M7 21.5h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".4"/><path d="M8 7.5l3.5 4 2.5-3 2.5 2.5 3.5-3.5" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="st-title">Social Post</div><div class="st-sub">Instagram, LinkedIn, Twitter</div></div>
+        <div class="stile" onclick="showSheet('m-slides')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 20v3M9 23h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="6" y="8" width="7" height="9" rx="1" fill="currentColor" opacity=".08" stroke="currentColor" stroke-width="1.1"/><rect x="15" y="8" width="7" height="4" rx="1" fill="#FFAA17" opacity=".3"/><path d="M15 14.5h7M15 16.5h5" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".4"/></svg></div><div class="st-title">Presentación</div><div class="st-sub">Slides HTML · descargable</div></div>
+        <div class="stile" onclick="showSheet('m-propuesta-gen')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M6 3h12l6 6v16H6V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 3v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 13h10M9 16.5h7M9 20h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/><rect x="9" y="9" width="5" height="2" rx=".5" fill="#FFAA17" opacity=".8"/></svg></div><div class="st-title">Propuesta / PDF</div><div class="st-sub">Genera e imprime como PDF</div></div>
+        <div class="stile" onclick="showSheet('m-email-gen')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="8" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5l11 7.5 11-7.5" stroke="#FFAA17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21.5l7-6M25 21.5l-7-6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".3"/></svg></div><div class="st-title">Email</div><div class="st-sub">Cold outreach · Follow-up</div></div>
       </div>
-      <div class="studio-sec">🌐 Sitios & Código</div>
+      <div class="studio-sec">Sitios & Código</div>
       <div class="studio-grid">
-        <div class="stile" onclick="showSheet('m-webgen')"><div class="st-icon">🌐</div><div class="st-title">Generador Web</div><div class="st-sub">HTML completo · deploy Vercel</div></div>
-        <div class="stile" onclick="showSheet('m-deploy')"><div class="st-icon">🚀</div><div class="st-title">Deploy Vercel</div><div class="st-sub">Proyectos activos</div></div>
-        <div class="stile" onclick="showSheet('m-webgen')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🏨</div><div class="st-title">Landing Page</div><div class="st-sub">Hoteles, inmobiliaria, luxury</div></div>
-        <div class="stile" onclick="vscodePrompt('sitio-ecommerce')"><div class="st-icon">🛒</div><div class="st-title">E-commerce</div><div class="st-sub">Tienda completa</div></div>
+        <div class="stile" onclick="showSheet('m-webgen')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="18" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.2" opacity=".25"/><circle cx="7" cy="8" r="1.2" fill="currentColor" opacity=".4"/><circle cx="11" cy="8" r="1.2" fill="currentColor" opacity=".4"/><circle cx="15" cy="8" r="1.2" fill="#FFAA17" opacity=".85"/><path d="M7 16h14M7 19.5h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".4"/></svg></div><div class="st-title">Generador Web</div><div class="st-sub">HTML completo · deploy Vercel</div></div>
+        <div class="stile" onclick="showSheet('m-deploy')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M14 21V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 13l6-8 6 8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 5l5 6" stroke="#FFAA17" stroke-width="1.5" stroke-linecap="round"/><rect x="4" y="22" width="20" height="4" rx="2" fill="currentColor" opacity=".08" stroke="currentColor" stroke-width="1.3"/></svg></div><div class="st-title">Deploy Vercel</div><div class="st-sub">Proyectos activos</div></div>
+        <div class="stile" onclick="showSheet('m-webgen')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="4" y="8" width="20" height="17" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 13h20" stroke="currentColor" stroke-width="1" opacity=".2"/><rect x="11" y="17" width="6" height="8" rx="1" fill="#FFAA17" opacity=".25"/><path d="M14 4v4M9 4l5 4 5-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="3" height="4" rx=".5" fill="currentColor" opacity=".18"/><rect x="18" y="14" width="3" height="4" rx=".5" fill="currentColor" opacity=".18"/></svg></div><div class="st-title">Landing Page</div><div class="st-sub">Hoteles, inmobiliaria, luxury</div></div>
+        <div class="stile" onclick="vscodePrompt('sitio-ecommerce')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M4 5h3l4 12h11l2-9H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="23" r="2" fill="#FFAA17" opacity=".9"/><circle cx="19" cy="23" r="2" fill="currentColor" opacity=".4"/><path d="M15 9v4M13 11h4" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round"/></svg></div><div class="st-title">E-commerce</div><div class="st-sub">Tienda completa</div></div>
       </div>
-      <div class="studio-sec">🛠️ Creative Suite</div>
+      <div class="studio-sec">Creative Suite</div>
       <div class="studio-grid">
-        <div class="stile" onclick="window.open('/studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">✏️</div><div class="st-title">Studio</div><div class="st-sub">Web · Slides · PDF · Copy IA</div></div>
-        <div class="stile" onclick="window.open('/image-lab','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🎨</div><div class="st-title">Image Lab</div><div class="st-sub">Editor · Canvas · IA visual</div></div>
-        <div class="stile" onclick="window.open('/video-studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🎬</div><div class="st-title">Video Studio</div><div class="st-sub">Timeline · Color · Export</div></div>
-        <div class="stile" onclick="window.open('/cms','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🌐</div><div class="st-title">CMS Enterprise</div><div class="st-sub">Páginas · CRM · SEO · Email</div></div>
+        <div class="stile" onclick="window.open('/studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M19 4l5 5-14 14H5v-5L19 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 6l5 5" stroke="currentColor" stroke-width="1" opacity=".3"/><path d="M21 8l2 2" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="st-title">Studio</div><div class="st-sub">Web · Slides · PDF · Copy IA</div></div>
+        <div class="stile" onclick="window.open('/image-lab','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="8" width="22" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="16" r="5" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="16" r="2.5" fill="#FFAA17" opacity=".4"/><path d="M10 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="21.5" cy="11.5" r="2" fill="#FFAA17" opacity=".85"/></svg></div><div class="st-title">Image Lab</div><div class="st-sub">Editor · Canvas · IA visual</div></div>
+        <div class="stile" onclick="window.open('/video-studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="11" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22v5H3z" fill="currentColor" opacity=".07"/><path d="M7 11V7l3.5 4M14 11V7l3.5 4M21 11V7l3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18l7 3.5-7 3.5V18z" fill="#FFAA17" opacity=".9"/></svg></div><div class="st-title">Video Studio</div><div class="st-sub">Timeline · Color · Export</div></div>
+        <div class="stile" onclick="window.open('/cms','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="15" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#FFAA17" opacity=".2" stroke="#FFAA17" stroke-width="1.4"/><path d="M18 20.5h4M18 18h4" stroke="#FFAA17" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></div><div class="st-title">CMS Enterprise</div><div class="st-sub">Páginas · CRM · SEO · Email</div></div>
       </div>
-      <div class="studio-sec">🎬 Video & Imagen IA</div>
+      <div class="studio-sec">Video & Imagen IA</div>
       <div class="studio-grid">
-        <div class="stile" onclick="showSheet('m-video-gen')"><div class="st-icon">🎬</div><div class="st-title">Video IA</div><div class="st-sub">17 modelos · Google · Kling</div></div>
-        <div class="stile" onclick="showSheet('m-imagen-gen')"><div class="st-icon">🎨</div><div class="st-title">Imagen IA</div><div class="st-sub">21 modelos · GPT · Flux · Grok</div></div>
-        <div class="stile" onclick="showSheet('m-presets')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🎭</div><div class="st-title">Presets Virales</div><div class="st-sub">35 cinematic · 14 superhéroe</div></div>
-        <div class="stile" onclick="showSheet('m-marketing-studio')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">📱</div><div class="st-title">Marketing Studio</div><div class="st-sub">UGC · Tutorial · TV Spot · DTC</div></div>
+        <div class="stile" onclick="showSheet('m-video-gen')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="6" fill="#FFAA17" opacity=".15"/><path d="M12 10.5l8 3.5-8 3.5v-7z" fill="#FFAA17" opacity=".9"/></svg></div><div class="st-title">Video IA</div><div class="st-sub">17 modelos · Google · Kling</div></div>
+        <div class="stile" onclick="showSheet('m-imagen-gen')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="6" width="19" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 17l5-5 4 4.5 3-3.5 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/><path d="M23 4l1.5 4.5 4 1.5-4 1.5L23 16l-1.5-4.5-4-1.5 4-1.5L23 4z" fill="#FFAA17" opacity=".9"/></svg></div><div class="st-title">Imagen IA</div><div class="st-sub">21 modelos · GPT · Flux · Grok</div></div>
+        <div class="stile" onclick="showSheet('m-presets')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="6" width="4" height="16" fill="currentColor" opacity=".08"/><rect x="21" y="6" width="4" height="16" fill="currentColor" opacity=".08"/><circle cx="5" cy="9.5" r="1" fill="currentColor" opacity=".4"/><circle cx="5" cy="13.5" r="1" fill="currentColor" opacity=".4"/><circle cx="5" cy="17.5" r="1" fill="currentColor" opacity=".4"/><path d="M14 9.5l1.5 3.5h4l-3 2 1 3.5-3.5-2-3.5 2 1-3.5-3-2H13L14 9.5z" fill="#FFAA17" opacity=".85"/></svg></div><div class="st-title">Presets Virales</div><div class="st-sub">35 cinematic · 14 superhéroe</div></div>
+        <div class="stile" onclick="showSheet('m-marketing-studio')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M6 11.5h4l12-6v17l-12-6H6v-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 11.5v5" stroke="currentColor" stroke-width="1.2" opacity=".3"/><path d="M7 16.5l2 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="14" r="2.5" fill="#FFAA17" opacity=".8"/></svg></div><div class="st-title">Marketing Studio</div><div class="st-sub">UGC · Tutorial · TV Spot · DTC</div></div>
       </div>
-      <div class="studio-sec">🎙️ Voz & Audio</div>
+      <div class="studio-sec">Voz & Audio</div>
       <div class="studio-grid">
-        <div class="stile" onclick="showSheet('m-voice-studio')"><div class="st-icon">🎙️</div><div class="st-title">Voice Studio</div><div class="st-sub">TTS · Voces · Clonación</div></div>
-        <div class="stile" onclick="showSheet('m-music-gen')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">🎵</div><div class="st-title">Música / SFX</div><div class="st-sub">Genera audio desde texto</div></div>
-        <div class="stile" onclick="showSheet('m-soul-chars')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon">👤</div><div class="st-title">Soul Characters</div><div class="st-sub">5 personajes · referencias</div></div>
-        <div class="stile" onclick="vscodePrompt('after-effects')"><div class="st-icon">🎭</div><div class="st-title">After Effects</div><div class="st-sub">Motion graphics · AE MCP</div></div>
+        <div class="stile" onclick="showSheet('m-voice-studio')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="11" y="3" width="6" height="13" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M6 15c0 4.4 3.6 8 8 8s8-3.6 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 23v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="11" y="3" width="6" height="6" rx="3" fill="#FFAA17" opacity=".25"/><path d="M11 11h6" stroke="#FFAA17" stroke-width="1.1" stroke-linecap="round" opacity=".5"/></svg></div><div class="st-title">Voice Studio</div><div class="st-sub">TTS · Voces · Clonación</div></div>
+        <div class="stile" onclick="showSheet('m-music-gen')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M12 22V8l14-3v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="22" r="3" stroke="currentColor" stroke-width="1.4"/><circle cx="23" cy="19" r="3" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="22" r="1.5" fill="#FFAA17" opacity=".8"/></svg></div><div class="st-title">Música / SFX</div><div class="st-sub">Genera audio desde texto</div></div>
+        <div class="stile" onclick="showSheet('m-soul-chars')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="9" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M5 26c0-5 4-9 9-9s9 4 9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="9" r="2.5" fill="#FFAA17" opacity=".35"/><path d="M14 3c-3 0-6 2-6 6" stroke="#FFAA17" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></svg></div><div class="st-title">Soul Characters</div><div class="st-sub">5 personajes · referencias</div></div>
+        <div class="stile" onclick="vscodePrompt('after-effects')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 18l3-8 3 5.5 2-3.5 2 4 2-7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/><path d="M8 18l3-8 3 5.5" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="st-title">After Effects</div><div class="st-sub">Motion graphics · AE MCP</div></div>
       </div>
-      <div class="studio-sec">⚙️ Automatización & Ops</div>
+      <div class="studio-sec">Automatización & Ops</div>
       <div class="studio-grid">
-        <div class="stile" onclick="showSheet('m-n8n')"><div class="st-icon">🔄</div><div class="st-title">n8n Trigger</div><div class="st-sub">Lanzar workflows</div></div>
-        <div class="stile" onclick="showSheet('m-new-task')"><div class="st-icon">📅</div><div class="st-title">Tarea Programada</div><div class="st-sub">Schedule automático</div></div>
-        <div class="stile" onclick="window.open('https://tracker.victor-ia.xyz','_blank')"><div class="st-icon">⏱️</div><div class="st-title">Tracker</div><div class="st-sub">Registrar tiempo activo</div></div>
-        <div class="stile" onclick="vscodePrompt('auditoria-seo')"><div class="st-icon">📈</div><div class="st-title">Auditoría SEO</div><div class="st-sub">9 dimensiones · plan 90d</div></div>
+        <div class="stile" onclick="showSheet('m-n8n')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="7" cy="14" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="21" cy="14" r="4" stroke="currentColor" stroke-width="1.4"/><circle cx="21" cy="14" r="1.8" fill="#FFAA17" opacity=".8"/><path d="M11 14h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M15 11l3 3-3 3" stroke="#FFAA17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6v4M7 18v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".3"/></svg></div><div class="st-title">n8n Trigger</div><div class="st-sub">Lanzar workflows</div></div>
+        <div class="stile" onclick="showSheet('m-new-task')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="19" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h22" stroke="currentColor" stroke-width="1.2" opacity=".25"/><path d="M9 3v3M19 3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 18l3.5 3.5 8-8" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="st-title">Tarea Programada</div><div class="st-sub">Schedule automático</div></div>
+        <div class="stile" onclick="window.open('https://tracker.victor-ia.xyz','_blank')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="16" r="9.5" stroke="currentColor" stroke-width="1.5"/><path d="M14 11v5l3.5 2" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3h8M14 3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="st-title">Tracker</div><div class="st-sub">Registrar tiempo activo</div></div>
+        <div class="stile" onclick="vscodePrompt('auditoria-seo')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M4 24h20M4 24V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="17" width="4" height="7" rx="1" fill="currentColor" opacity=".2"/><rect x="12" y="12" width="4" height="12" rx="1" fill="currentColor" opacity=".3"/><rect x="18" y="6" width="4" height="18" rx="1" fill="#FFAA17" opacity=".75"/><path d="M8 15l4-5 4 2 4-8" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></div><div class="st-title">Auditoría SEO</div><div class="st-sub">9 dimensiones · plan 90d</div></div>
       </div>
-      <div class="studio-sec">🤖 Agentes Avanzados</div>
+      <div class="studio-sec">Agentes Avanzados</div>
       <div class="studio-grid">
-        <div class="stile" onclick="vscodePrompt('gerente-ia')"><div class="st-icon">🎯</div><div class="st-title">Gerente IA</div><div class="st-sub">Orquestador maestro</div></div>
-        <div class="stile" onclick="vscodePrompt('superpowers')"><div class="st-icon">⚡</div><div class="st-title">Superpowers</div><div class="st-sub">Agentes paralelos · TDD</div></div>
-        <div class="stile" onclick="vscodePrompt('figma')"><div class="st-icon">🖼️</div><div class="st-title">Figma Design</div><div class="st-sub">Diseño → código · MCP</div></div>
-        <div class="stile" onclick="vscodePrompt('brandbook')"><div class="st-icon">📚</div><div class="st-title">Brandbook</div><div class="st-sub">Manual de identidad</div></div>
+        <div class="stile" onclick="vscodePrompt('gerente-ia')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5" opacity=".25"/><circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="1.4" opacity=".45"/><circle cx="14" cy="14" r="3.5" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="14" r="1.5" fill="#FFAA17"/><path d="M14 3v3M14 22v3M3 14h3M22 14h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".3"/></svg></div><div class="st-title">Gerente IA</div><div class="st-sub">Orquestador maestro</div></div>
+        <div class="stile" onclick="vscodePrompt('superpowers')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M16 3L6 16h9l-3 9 16-14h-9L16 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 3L6 16h9" fill="#FFAA17" opacity=".18"/><path d="M16 3l-5 10" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></svg></div><div class="st-title">Superpowers</div><div class="st-sub">Agentes paralelos · TDD</div></div>
+        <div class="stile" onclick="vscodePrompt('figma')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="2.5" width="5" height="5" rx="1" fill="#FFAA17" opacity=".9"/><rect x="20.5" y="2.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3" opacity=".4"/><rect x="2.5" y="20.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3" opacity=".4"/><rect x="20.5" y="20.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3" opacity=".4"/><path d="M9 14h10M14 9v10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".25"/></svg></div><div class="st-title">Figma Design</div><div class="st-sub">Diseño → código · MCP</div></div>
+        <div class="stile" onclick="vscodePrompt('brandbook')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M5 4c4 0 7 1.5 9 4V24c-2-2.5-5-4-9-4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M23 4c-4 0-7 1.5-9 4V24c2-2.5 5-4 9-4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="17" y="2" width="3" height="9" rx="1.5" fill="#FFAA17" opacity=".8"/></svg></div><div class="st-title">Brandbook</div><div class="st-sub">Manual de identidad</div></div>
       </div>
     </div>
   </div>
@@ -1016,7 +1085,7 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
           <svg width="12" height="12" fill="none"><path d="M10 6A4 4 0 112 6M10 6V3M10 6H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           Sync
         </div>
-        <div class="nb" onclick="showSheet('m-log-activity');initActProjSelect()" style="background:#0A0A0A;color:#fff;border-color:#0A0A0A">+</div>
+        <div class="nb" onclick="showSheet('m-log-activity');initActProjSelect()" style="background:#0E0F12;color:#F8F7F5;border-color:#0E0F12">+</div>
         <div class="nb" onclick="exportTrackerCSV()"><svg width="15" height="15" fill="none"><path d="M7.5 2v8M4 7l3.5 3.5L11 7M2 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
@@ -1041,23 +1110,23 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
   <!-- ════ BOTTOM NAV ════ -->
   <nav id="bnav">
     <div class="ntab on" onclick="switchTab('home',this)" id="nt-home">
-      <svg width="22" height="22" fill="none" color="var(--t3)"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 20v-8h6v8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <svg width="22" height="22" fill="none" viewBox="0 0 22 22"><path d="M11 3C8.2 3 6 5.2 6 8c0 .7.1 1.3.4 1.9C5.5 10.5 5 11.4 5 12.4c0 1.1.6 2.1 1.5 2.7-.1.4-.2.8-.2 1.2C6.3 18 7.6 19.3 9.2 19.3c.7.8 1.7 1.3 2.8 1.3s2.1-.5 2.8-1.3c1.6 0 2.9-1.3 2.9-2.9 0-.4-.1-.8-.2-1.2.9-.6 1.5-1.6 1.5-2.7 0-1-.5-1.9-1.4-2.5C17.9 9.3 18 8.7 18 8c0-2.8-2.2-5-7-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="12" r="2" fill="#FFAA17"/><path d="M8.5 12H7M14.5 12H16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></svg>
       <span>Inicio</span>
     </div>
     <div class="ntab" onclick="switchTab('proyectos',this)" id="nt-proyectos">
-      <svg width="22" height="22" fill="none" color="var(--t3)"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <svg width="22" height="22" fill="none" viewBox="0 0 22 22"><path d="M3 7a2 2 0 012-2h3.5l2 2H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 10.5l-2 3h3.5l-2 3" stroke="#FFAA17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Proyectos</span>
     </div>
     <div class="ntab" onclick="switchTab('clientes',this)" id="nt-clientes">
-      <svg width="22" height="22" fill="none" color="var(--t3)"><circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c0-3.3 2.7-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M13 19c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" fill="none" viewBox="0 0 22 22"><circle cx="9" cy="7.5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c0-3.3 2.7-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="11" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="11" r="1" fill="#FFAA17"/><path d="M13 19c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <span>Clientes</span>
     </div>
     <div class="ntab" onclick="switchTab('tracker',this)" id="nt-tracker">
-      <svg width="22" height="22" fill="none" color="var(--t3)"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M11 7v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <svg width="22" height="22" fill="none" viewBox="0 0 22 22"><circle cx="11" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3M8.5 3h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 12l3 2" stroke="#FFAA17" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="12" r="1.2" fill="#FFAA17"/></svg>
       <span>Tracker</span>
     </div>
     <div class="ntab" onclick="switchTab('mas',this)" id="nt-mas">
-      <svg width="22" height="22" fill="none" color="var(--t3)"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      <svg width="22" height="22" fill="none" viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" fill="#FFAA17" opacity=".85"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
       <span>Más</span>
     </div>
   </nav>
@@ -1106,6 +1175,39 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <button class="laser-btn laser-btn-primary" id="laser-deploy-btn">🚀 Publicar</button>
   </div>
 </div>
+
+  <!-- ════ PUSH: CRM PIPELINE ════ -->
+  <div class="screen" id="s-crm">
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">✕</div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">←</button><h1>CRM Pipeline</h1></div>
+    <div style="flex:1;overflow-y:auto" id="view-crm"></div>
+  </div>
+
+  <!-- ════ PUSH: KPIs AVANZADOS ════ -->
+  <div class="screen" id="s-kpis">
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">✕</div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">←</button><h1>KPIs & Performance</h1></div>
+    <div style="flex:1;overflow-y:auto">
+      <div class="kpi-grid-bt" id="kpi-cards-bt"></div>
+      <div style="padding:12px 16px"><div style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:10px">Por categoría</div><div id="kpi-cats-chart" style="display:flex;flex-direction:column;gap:6px"></div></div>
+    </div>
+  </div>
+
+  <!-- ════ PUSH: SOFTWARE & APIS ════ -->
+  <div class="screen" id="s-software">
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">✕</div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">←</button><h1>Software & APIs</h1></div>
+    <div style="flex:1;overflow-y:auto">
+      <div id="sw-grid-bt" class="sw-grid-bt"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--b)"><span style="font-size:11px;color:var(--t3)">Costo total mensual</span><span id="sw-total-bt" style="font-size:18px;font-weight:700;color:#FFAA17"></span></div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-organigrama">
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">✕</div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">←</button><h1>Organigrama IA</h1></div>
+    <div style="flex:1;overflow-y:auto;padding:16px" id="org-body"></div>
+  </div>
 
 <!-- ════ SHEETS / MODALS ════ -->
 <div class="overlay" id="m-model" onclick="closeSheet(this)">
@@ -1552,11 +1654,11 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <div class="sheet-title">⏱ Registrar actividad</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tipo</label>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="act-type-row">
-      <div class="pill on" onclick="selActType(this,'ia')">🤖 Agente IA</div>
-      <div class="pill" onclick="selActType(this,'skill')">🧠 Skill</div>
-      <div class="pill" onclick="selActType(this,'cliente')">👤 Cliente</div>
-      <div class="pill" onclick="selActType(this,'proyecto')">📁 Proyecto</div>
-      <div class="pill" onclick="selActType(this,'admin')">⚙️ Admin</div>
+      <div class="pill on" onclick="selActType(this,'ia')">Agente IA</div>
+      <div class="pill" onclick="selActType(this,'skill')">Skill</div>
+      <div class="pill" onclick="selActType(this,'cliente')">Cliente</div>
+      <div class="pill" onclick="selActType(this,'proyecto')">Proyecto</div>
+      <div class="pill" onclick="selActType(this,'admin')">Admin</div>
     </div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Descripción</label>
     <input class="tinput" id="act-desc" placeholder="Ej. Chat Claude — propuesta ROES, Skill web-4o...">
@@ -1895,7 +1997,7 @@ function renderHomeDashboard(view) {
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 10px">
       <span class="sec" style="margin:0">Hoy — ${today.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})}</span>
-      <span onclick="showSheet('m-log-activity');initActProjSelect()" style="font-size:12px;background:#0A0A0A;color:#fff;padding:5px 11px;border-radius:20px;cursor:pointer">+ Registrar</span>
+      <span onclick="showSheet('m-log-activity');initActProjSelect()" style="font-size:12px;background:#0E0F12;color:#F8F7F5;padding:5px 11px;border-radius:20px;cursor:pointer">+ Registrar</span>
     </div>`;
     if(!todayActs.length){
       html+=`<div class="empty"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M20 12v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>Sin actividad registrada hoy.<br>Toca + para registrar.</p></div>`;
@@ -1915,7 +2017,7 @@ function renderHomeDashboard(view) {
   if(view==='crm') {
     const stages=['prospecto','propuesta','autorizado','completado'];
     const stageNames={prospecto:'Prospectos',propuesta:'Propuesta activa',autorizado:'Activos',completado:'Cerrados'};
-    let html=`<div style="background:#0A0A0A;border-radius:var(--r2);padding:18px;color:#fff;margin-bottom:12px">
+    let html=`<div style="background:#0E0F12;border-radius:var(--r2);padding:18px;color:#F8F7F5;margin-bottom:12px">
       <div style="font-size:11px;opacity:.45;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Pipeline CRM</div>
       <div style="font-size:34px;font-weight:700;letter-spacing:-1.2px">${CLIENTES.length}<span style="font-size:16px;font-weight:400;opacity:.5"> clientes</span></div>
       <div style="font-size:12px;opacity:.5;margin-top:2px">Propuestas abiertas · $${CLIENTES.filter(c=>c.valor).reduce((s,c)=>s+c.valor,0).toLocaleString('es-MX')}</div>
@@ -1929,7 +2031,7 @@ function renderHomeDashboard(view) {
       html+=`<div class="sec" style="margin:12px 0 8px">${stageNames[s]} (${items.length})</div>`;
       items.forEach(c=>{
         html+=`<div class="crow" onclick="openClient('${c.id}')">
-          <div class="ib" style="background:var(--pd)">${c.urgencia==='alta'?'🔴':'👤'}</div>
+          <div class="ib" style="background:var(--pd);display:flex;align-items:center;justify-content:center">${c.urgencia==='alta'?'<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="#ef4444"/><path d="M10 7.5v3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13" r=".8" fill="#fff"/></svg>':'<svg width="20" height="20" fill="none" viewBox="0 0 20 20"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M4 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'}</div>
           <div style="flex:1">
             <div style="font-size:15px;font-weight:500">${c.nombre}</div>
             <div style="font-size:12px;color:var(--t2);margin-top:1px">${c.empresa} · ${c.tipo}</div>
@@ -1946,7 +2048,7 @@ function renderHomeDashboard(view) {
   let html='';
 
   // Hero KPI
-  html+=`<div style="background:#0A0A0A;border-radius:var(--r2);padding:20px;color:#fff;margin-bottom:12px">
+  html+=`<div style="background:#0E0F12;border-radius:var(--r2);padding:20px;color:#F8F7F5;margin-bottom:12px">
     <div style="font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px"><span class="live-dot" style="background:rgba(255,255,255,.5)"></span>HOY · ${today.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'short'})}</div>
     <div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:12px">
       <div>
@@ -1993,25 +2095,25 @@ function renderHomeDashboard(view) {
   html+=`<div class="sec" style="margin:0 0 10px">Acciones rápidas</div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
     <div onclick="showScreen('s-chat')" class="card-tap" style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px 6px;text-align:center">
-      <div style="font-size:22px;margin-bottom:5px">✨</div><div style="font-size:11px;font-weight:600">Chat IA</div>
+      <div style="margin-bottom:5px;display:flex;justify-content:center"><svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M4 3h16v12.5H13.5L10 20v-4.5H4V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 7l-2 4.5h3l-2 4.5" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:11px;font-weight:600">Chat IA</div>
     </div>
     <div onclick="showSheet('m-log-activity');initActProjSelect()" class="card-tap" style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px 6px;text-align:center">
-      <div style="font-size:22px;margin-bottom:5px">⏱️</div><div style="font-size:11px;font-weight:600">Registrar</div>
+      <div style="margin-bottom:5px;display:flex;justify-content:center"><svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.5V14l3 1.5" stroke="#FFAA17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3h6M12 3v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M19.5 7l1.5-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div><div style="font-size:11px;font-weight:600">Registrar</div>
     </div>
     <div onclick="showScreen('s-studio')" class="card-tap" style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px 6px;text-align:center">
-      <div style="font-size:22px;margin-bottom:5px">🎬</div><div style="font-size:11px;font-weight:600">Estudio</div>
+      <div style="margin-bottom:5px;display:flex;justify-content:center"><svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="13.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 8h19v5H2.5z" fill="currentColor" opacity=".08"/><path d="M6.5 8V5l3 3M12 8V5l3 3M17.5 8V5l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14.5l6 3-6 3v-6z" fill="#FFAA17" opacity=".9"/></svg></div><div style="font-size:11px;font-weight:600">Estudio</div>
     </div>
     <div onclick="showSheet('m-elevenlabs')" class="card-tap" style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px 6px;text-align:center">
-      <div style="font-size:22px;margin-bottom:5px">🎙️</div><div style="font-size:11px;font-weight:600">Voz</div>
+      <div style="margin-bottom:5px;display:flex;justify-content:center"><svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M5 13c0 3.9 3.1 7 7 7s7-3.1 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 20v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="9" y="2.5" width="6" height="5" rx="3" fill="#FFAA17" opacity=".25"/><path d="M9 9.5h6" stroke="#FFAA17" stroke-width="1.1" stroke-linecap="round" opacity=".5"/></svg></div><div style="font-size:11px;font-weight:600">Voz</div>
     </div>
   </div>`;
 
   // Urgent banner
   if(urgentes.length) {
-    html+=`<div class="sec" style="margin:0 0 8px">🔴 Urgente</div>`;
+    html+=`<div class="sec" style="margin:0 0 8px;display:flex;align-items:center;gap:6px"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="4" fill="#ef4444"/></svg>Urgente</div>`;
     urgentes.forEach(c=>{
       html+=`<div class="crow" onclick="openClient('${c.id}')">
-        <div class="ib" style="background:rgba(239,68,68,.1);font-size:20px">⚠️</div>
+        <div class="ib" style="background:rgba(239,68,68,.1);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 3L2 17h16L10 3z" stroke="#ef4444" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8.5v4" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.5" r=".9" fill="#ef4444"/></svg></div>
         <div style="flex:1">
           <div style="font-size:15px;font-weight:500">${c.nombre}</div>
           <div style="font-size:12px;color:var(--t2);margin-top:2px">${c.nota}</div>
@@ -2315,7 +2417,7 @@ function openAgentChat(id) {
   const chatAgentPill = document.getElementById('chat-agent-pill');
   if(chatAgentPill) {
     const modelTag = agent.model ? ` <span style="font-size:10px;opacity:.55;font-weight:400">${agent.model.replace('anthropic/','').replace('gemini-','gem-')}</span>` : '';
-    chatAgentPill.innerHTML = agent.icon + ' ' + agent.name + modelTag;
+    chatAgentPill.innerHTML = getAgentSVGIcon(agent.id) + agent.name + modelTag;
   }
   // Go back if on agents screen, then open chat
   if(screenStack.includes('s-skills')) goBack();
@@ -2495,66 +2597,225 @@ function showMemoriaDiary(id) {
 }
 
 // ═══════════════════════════ FINANZAS ═══════════════════════════
+const FINANZAS_DATA = {
+  periodo: 'Jul 2025 – May 2026',
+  tipoCambio: 18.67,
+  saldoCaja: 1248.48,
+  totalEgresosHistorico: 288997.24,
+  ingresos: [
+    {concepto:'Anticipo Samir El Sharkawi — Sep', monto:10000},
+    {concepto:'Anticipo Samir El Sharkawi — Oct', monto:15000},
+    {concepto:'Roes & Co — Anticipo Nov', monto:12909.48},
+    {concepto:'Roes & Co — Mensualidad Dic', monto:14000},
+    {concepto:'Roes & Co — Mensualidad Ene', monto:21000},
+    {concepto:'Roes & Co — Mensualidad Feb', monto:15000},
+    {concepto:'Roes & Co — Mensualidad Mar', monto:15000},
+    {concepto:'Roes & Co — Mensualidad Abr', monto:15000},
+  ],
+  gastosMensuales: [
+    {concepto:'Claude Code / Anthropic', cat:'IA', monto:2501.39},
+    {concepto:'Higgsfield AI', cat:'Video', monto:2267.77},
+    {concepto:'ElevenLabs Agentes', cat:'Audio', monto:1734.05},
+    {concepto:'Adobe Creative Cloud', cat:'Diseño', monto:1611.29},
+    {concepto:'GHL / Nokodo', cat:'CRM', monto:1046.71},
+    {concepto:'Hosting + Dominio', cat:'Infra', monto:490.99},
+    {concepto:'HubSpot', cat:'CRM', monto:368.50},
+    {concepto:'ChatGPT Pro', cat:'IA', monto:413.39},
+    {concepto:'Perplexity Pro', cat:'IA', monto:349.90},
+    {concepto:'OpenRouter', cat:'IA', monto:187.98},
+    {concepto:'Canva Pro', cat:'Diseño', monto:330.00},
+    {concepto:'Nord VPN', cat:'Infra', monto:179.80},
+  ],
+  gastosUnicos: [
+    {concepto:'ASUS Laptop Zenbook Duo OLED', monto:33599.20},
+    {concepto:'Escritorio + Silla oficina', monto:2898.55},
+    {concepto:'Notario / Constitución empresa', monto:24894.24},
+    {concepto:'Nómina Pablo Solar (Jul-Sep)', monto:44350.00},
+    {concepto:'Amedia Social ADS', monto:15000},
+    {concepto:'Programador HubSpot externo', monto:4050},
+    {concepto:'India N8N Soporte', monto:24096.17},
+    {concepto:'Nokodo — Configuración inicial', monto:18475.40},
+    {concepto:'HeyGen (3 meses)', monto:5511.47},
+    {concepto:'Manus IA', monto:3747},
+    {concepto:'Runway ML (varios meses)', monto:6586.29},
+    {concepto:'LTX Studio (6 meses)', monto:2339.25},
+    {concepto:'Otros (Airtable, Blotato, etc.)', monto:16449.87},
+  ],
+  porCobrar: [
+    {cliente:'Samir El Sharkawi', monto:15900, prioridad:'Alta'},
+    {cliente:'Roes & Co', monto:12909.48, prioridad:'Alta'},
+    {cliente:'Rohan Goyal', monto:12070.72, prioridad:'Media'},
+  ],
+  porPagar: [
+    {proveedor:'Andrés Mateos (préstamo)', monto:286003.14, prioridad:'Alta'},
+    {proveedor:'Pablo Solar — Nómina', monto:120000, prioridad:'Alta'},
+    {proveedor:'The Nucleo Madrid', monto:19315.21, prioridad:'Media'},
+  ],
+  deudaAndres: {pagoMensual:11916.81, mesesPagados:3, pendiente:250252.70},
+};
+
 function renderFinanzas() {
-  const LICENCIAS = [
-    {n:'Claude Pro (Anthropic)',v:20,cur:'USD'},
-    {n:'ElevenLabs',v:11,cur:'USD'},
-    {n:'Runway',v:35,cur:'USD'},
-    {n:'Adobe CC',v:600,cur:'MXN'},
-    {n:'HubSpot',v:45,cur:'USD'},
-    {n:'n8n Cloud',v:24,cur:'USD'},
-    {n:'LTX Studio',v:25,cur:'USD'},
-    {n:'GHL',v:97,cur:'USD'},
-  ];
+  const F = FINANZAS_DATA;
+  const totalIngresos = F.ingresos.reduce((a,i)=>a+i.monto,0);
+  const totalMensual = F.gastosMensuales.reduce((a,g)=>a+g.monto,0);
+  const meses = 11;
+  const totalSoftware = totalMensual * meses;
+  const totalUnicos = F.gastosUnicos.reduce((a,g)=>a+g.monto,0);
+  const totalEgresos = totalSoftware + totalUnicos;
+  const utilidadNeta = totalIngresos - totalEgresos;
+  const margenNeto = totalIngresos > 0 ? (utilidadNeta / totalIngresos * 100).toFixed(1) : 0;
+  const totalPorCobrar = F.porCobrar.reduce((a,c)=>a+c.monto,0);
+  const totalPorPagar = F.porPagar.reduce((a,p)=>a+p.monto,0);
+  const activoCirculante = F.saldoCaja + totalPorCobrar;
+  const activoFijo = 37603.75;
+  const totalActivos = activoCirculante + activoFijo;
+  const capitalContable = totalActivos - totalPorPagar;
+  const mx = n => '$'+Math.abs(n).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:0});
+  const mxk = n => (n>=0?'':'−')+'$'+(Math.abs(n)/1000).toFixed(1)+'k';
+  const col = n => n>=0?'color:var(--green,#22c55e)':'color:var(--red,#ef4444)';
+  const runway = ((F.saldoCaja+totalPorCobrar)/totalMensual).toFixed(1);
   document.getElementById('finanzas-body').innerHTML = `
-    <div class="fc" style="background:var(--bg2);border:1px solid var(--b2)">
-      <div class="fc-label">💰 Por cobrar</div>
-      <div class="fc-amount">$27,971 MXN</div>
-      <div class="fc-sub">Pendiente de clientes activos</div>
+    <!-- KPI heroes -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+      <div class="fc" style="background:var(--bg2);border:1px solid var(--b2);padding:14px">
+        <div class="fc-label">📈 Ingresos totales</div>
+        <div class="fc-amount" style="font-size:20px;${col(totalIngresos)}">${mx(totalIngresos)}</div>
+        <div class="fc-sub">Jul 2025 – May 2026</div>
+      </div>
+      <div class="fc" style="background:var(--bg2);border:1px solid var(--b2);padding:14px">
+        <div class="fc-label">📉 Egresos totales</div>
+        <div class="fc-amount" style="font-size:20px;color:var(--red,#ef4444)">${mx(totalEgresos)}</div>
+        <div class="fc-sub">Software + únicos</div>
+      </div>
+      <div class="fc" style="background:var(--bg2);border:1px solid var(--b);padding:14px">
+        <div class="fc-label">💰 Utilidad neta</div>
+        <div class="fc-amount" style="font-size:20px;${col(utilidadNeta)}">${mx(utilidadNeta)}</div>
+        <div class="fc-sub">Margen ${margenNeto}%</div>
+      </div>
+      <div class="fc" style="background:var(--bg2);border:1px solid var(--b);padding:14px">
+        <div class="fc-label">🏦 Saldo en caja</div>
+        <div class="fc-amount" style="font-size:20px;${col(F.saldoCaja)}">${mx(F.saldoCaja)}</div>
+        <div class="fc-sub">Runway ${runway} meses</div>
+      </div>
+      <div class="fc" style="background:var(--bg3);border:1px solid var(--b);padding:14px">
+        <div class="fc-label">⏳ Por cobrar</div>
+        <div class="fc-amount" style="font-size:20px;color:var(--gold)">${mx(totalPorCobrar)}</div>
+        <div class="fc-sub">${F.porCobrar.length} clientes pendientes</div>
+      </div>
+      <div class="fc" style="background:var(--bg3);border:1px solid var(--b);padding:14px">
+        <div class="fc-label">⚠️ Por pagar</div>
+        <div class="fc-amount" style="font-size:20px;color:var(--red,#ef4444)">${mx(totalPorPagar)}</div>
+        <div class="fc-sub">${F.porPagar.length} obligaciones</div>
+      </div>
     </div>
-    <div class="fc" style="background:var(--bg2);border:1px solid var(--b)">
-      <div class="fc-label">⚠️ Por pagar</div>
-      <div class="fc-amount" style="opacity:.7">$425,000 MXN</div>
-      <div class="fc-sub">Obligaciones pendientes</div>
-    </div>
-    <div class="fc" style="background:var(--bg3);border:1px solid var(--b)">
-      <div class="fc-label">📊 Egresos Jul25–May26</div>
-      <div class="fc-amount" style="opacity:.55">$288,997 MXN</div>
-      <div class="fc-sub">Operación total de la agencia</div>
-    </div>
-    <div class="sec">Licencias activas</div>
+
+    <!-- Estado de Resultados -->
+    <div class="sec">Estado de Resultados</div>
     <div class="csec">
-      ${LICENCIAS.map(l => `
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 0 4px">Ingresos</div>
+      ${F.ingresos.map(i=>`
         <div class="crow2">
-          <span class="cl">${l.n}</span>
-          <span class="cv">$${l.v} ${l.cur}/mo</span>
+          <span class="cl">${i.concepto}</span>
+          <span class="cv" style="color:var(--green,#22c55e)">${mx(i.monto)}</span>
         </div>
       `).join('')}
-    </div>
-    <div class="sec" style="margin-top:8px">Propuestas enviadas</div>
-    ${CLIENTES.filter(c=>c.valor>0).map(c=>`
-      <div class="crow" onclick="openClient('${c.id}')">
-        <div class="ib" style="background:var(--gd)">💼</div>
-        <div style="flex:1">
-          <div style="font-size:14px;font-weight:500">${c.nombre}</div>
-          <div style="font-size:12px;color:var(--t2)">${estadoBadgeText(c.estado)}</div>
-        </div>
-        <span style="font-size:15px;font-weight:600;color:var(--gold)">$${c.valor.toLocaleString('es-MX')} ${c.moneda}</span>
+      <div class="crow2" style="border-top:1px solid var(--b);margin-top:4px;padding-top:6px">
+        <span class="cl" style="font-weight:600">Total Ingresos</span>
+        <span class="cv" style="color:var(--green,#22c55e);font-weight:700">${mx(totalIngresos)}</span>
       </div>
-    `).join('')}
-    <button class="btn-ghost" style="margin-top:16px" onclick="window.open('https://docs.google.com/spreadsheets/d/1rmoA61km6UvDYxEJdV_UhNZrKZDYjmudzpXUImPVMhM','_blank')">📊 Abrir Google Sheet completo</button>
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 0 4px;margin-top:4px">Egresos Software (${meses} meses)</div>
+      ${F.gastosMensuales.map(g=>`
+        <div class="crow2">
+          <span class="cl">${g.concepto}</span>
+          <span class="cv" style="color:var(--red,#ef4444)">${mx(g.monto)}/mo</span>
+        </div>
+      `).join('')}
+      <div class="crow2" style="border-top:1px solid var(--b);margin-top:4px;padding-top:6px">
+        <span class="cl" style="font-weight:600">Total Software</span>
+        <span class="cv" style="color:var(--red,#ef4444);font-weight:700">${mx(totalSoftware)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 0 4px;margin-top:4px">Gastos Únicos</div>
+      ${F.gastosUnicos.map(g=>`
+        <div class="crow2">
+          <span class="cl">${g.concepto}</span>
+          <span class="cv" style="color:var(--red,#ef4444)">${mx(g.monto)}</span>
+        </div>
+      `).join('')}
+      <div class="crow2" style="border-top:1px solid var(--b);margin-top:4px;padding-top:6px">
+        <span class="cl" style="font-weight:600">Total Egresos</span>
+        <span class="cv" style="color:var(--red,#ef4444);font-weight:700">${mx(totalEgresos)}</span>
+      </div>
+      <div class="crow2" style="border-top:2px solid var(--b2);margin-top:8px;padding-top:8px">
+        <span class="cl" style="font-weight:700;font-size:14px">UTILIDAD NETA</span>
+        <span class="cv" style="${col(utilidadNeta)};font-weight:700;font-size:14px">${mx(utilidadNeta)}</span>
+      </div>
+    </div>
+
+    <!-- Balance General -->
+    <div class="sec" style="margin-top:12px">Balance General</div>
+    <div class="csec">
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 0 4px">Activos</div>
+      <div class="crow2"><span class="cl">Caja y bancos</span><span class="cv">${mx(F.saldoCaja)}</span></div>
+      ${F.porCobrar.map(c=>`<div class="crow2"><span class="cl">Por cobrar — ${c.cliente}</span><span class="cv">${mx(c.monto)}</span></div>`).join('')}
+      <div class="crow2"><span class="cl">Activo fijo (equipo)</span><span class="cv">${mx(activoFijo)}</span></div>
+      <div class="crow2" style="border-top:1px solid var(--b);margin-top:4px;padding-top:6px">
+        <span class="cl" style="font-weight:600">Total Activos</span>
+        <span class="cv" style="font-weight:700;color:var(--green,#22c55e)">${mx(totalActivos)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 0 4px;margin-top:4px">Pasivos</div>
+      ${F.porPagar.map(p=>`<div class="crow2"><span class="cl">${p.concepto}</span><span class="cv" style="color:var(--red,#ef4444)">${mx(p.monto)}</span></div>`).join('')}
+      <div class="crow2" style="border-top:1px solid var(--b);margin-top:4px;padding-top:6px">
+        <span class="cl" style="font-weight:600">Total Pasivos</span>
+        <span class="cv" style="color:var(--red,#ef4444);font-weight:700">${mx(totalPorPagar)}</span>
+      </div>
+      <div class="crow2" style="border-top:2px solid var(--b2);margin-top:8px;padding-top:8px">
+        <span class="cl" style="font-weight:700;font-size:14px">Capital Contable</span>
+        <span class="cv" style="${col(capitalContable)};font-weight:700;font-size:14px">${mx(capitalContable)}</span>
+      </div>
+    </div>
+
+    <!-- Flujo de Efectivo -->
+    <div class="sec" style="margin-top:12px">Flujo de Efectivo</div>
+    <div class="csec">
+      <div class="crow2"><span class="cl">Saldo inicial (Jul 2025)</span><span class="cv">${mx(F.saldoInicial)}</span></div>
+      <div class="crow2"><span class="cl">+ Ingresos cobrados</span><span class="cv" style="color:var(--green,#22c55e)">${mx(totalIngresos - totalPorCobrar)}</span></div>
+      <div class="crow2"><span class="cl">− Egresos pagados</span><span class="cv" style="color:var(--red,#ef4444)">${mx(totalEgresos)}</span></div>
+      <div class="crow2" style="border-top:2px solid var(--b2);margin-top:8px;padding-top:8px">
+        <span class="cl" style="font-weight:700;font-size:14px">Saldo final</span>
+        <span class="cv" style="${col(F.saldoCaja)};font-weight:700;font-size:14px">${mx(F.saldoCaja)}</span>
+      </div>
+    </div>
+
+    <!-- Gastos Mensuales Breakdown -->
+    <div class="sec" style="margin-top:12px">Gastos Mensuales (${mx(totalMensual)}/mo)</div>
+    <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r2);padding:12px;margin-bottom:12px">
+      ${F.gastosMensuales.map(g=>{
+        const pct = (g.monto/totalMensual*100).toFixed(0);
+        return `<div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px">
+            <span>${g.concepto}</span>
+            <span style="color:var(--t2)">${mx(g.monto)} (${pct}%)</span>
+          </div>
+          <div style="height:4px;background:var(--bg3);border-radius:2px">
+            <div style="height:100%;width:${pct}%;background:var(--gold);border-radius:2px;transition:width .6s"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <button class="btn-ghost" onclick="window.open('https://docs.google.com/spreadsheets/d/1rmoA61km6UvDYxEJdV_UhNZrKZDYjmudzpXUImPVMhM','_blank')">📊 Abrir Google Sheet completo</button>
   `;
 }
 
 // ═══════════════════════════ CONFIG ═══════════════════════════
 function renderConfig() {
   document.getElementById('config-body').innerHTML = `
-    <div style="background:#0A0A0A;border-radius:var(--r2);padding:18px;margin-bottom:16px;color:#fff">
+    <div style="background:#0E0F12;border-radius:var(--r2);padding:18px;margin-bottom:16px;color:#F8F7F5">
       <div style="font-size:11px;opacity:.4;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Victor IA Brain Tracker</div>
       <div style="font-size:16px;font-weight:600">Centro de Comando IA</div>
       <div style="font-size:12px;opacity:.5;margin-top:4px">Acceso directo · Todo en localStorage</div>
     </div>
-    <div class="sec">👤 Perfil y agencia</div>
+    <div class="sec">Perfil y agencia</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Tu nombre</span>
@@ -2565,7 +2826,7 @@ function renderConfig() {
         <input class="tinput" id="cfg-agency" placeholder="Victor IA" value="${CFG.agencyName}" oninput="saveCfg()">
       </div>
     </div>
-    <div class="sec">🤖 Claude API</div>
+    <div class="sec">Claude API</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">API Key Anthropic</span>
@@ -2614,7 +2875,7 @@ function renderConfig() {
         </select>
       </div>
     </div>
-    <div class="sec">💬 Chat IA</div>
+    <div class="sec">Chat IA</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Máximo de tokens</span>
@@ -2630,7 +2891,7 @@ function renderConfig() {
         <textarea class="tinput" id="cfg-sysprompt" rows="3" placeholder="Instrucciones adicionales para el sistema..." style="resize:none" oninput="saveCfg()">${CFG.customSysPrompt}</textarea>
       </div>
     </div>
-    <div class="sec">🔔 Voz y TTS</div>
+    <div class="sec">Voz y TTS</div>
     <div class="csec">
       <div class="crow2">
         <span class="cl">Auto-narración de respuestas</span>
@@ -2645,7 +2906,7 @@ function renderConfig() {
         <input class="tinput" id="cfg-elvoice" placeholder="iDEmt5MnqUot..." value="${CFG.elVoice}" oninput="saveCfg()">
       </div>
     </div>
-    <div class="sec">🚀 Vercel</div>
+    <div class="sec">Vercel</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Vercel Token</span>
@@ -2653,14 +2914,14 @@ function renderConfig() {
         <span style="font-size:11px;color:var(--t3)">vercel.com → Account → Tokens</span>
       </div>
     </div>
-    <div class="sec">⚙️ n8n</div>
+    <div class="sec">n8n</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Webhook URL base</span>
         <input class="tinput" id="cfg-n8n" placeholder="https://n8n.tu-servidor.com/webhook/..." value="${CFG.n8nUrl}" oninput="saveCfg()">
       </div>
     </div>
-    <div class="sec">🏠 Dashboard</div>
+    <div class="sec">Dashboard</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Vista por defecto al inicio</span>
@@ -2671,7 +2932,7 @@ function renderConfig() {
         </select>
       </div>
     </div>
-    <div class="sec">⏱️ Tracker</div>
+    <div class="sec">Tracker</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Filtro por defecto del tracker</span>
@@ -2690,7 +2951,7 @@ function renderConfig() {
         <span class="cv">⬇</span>
       </div>
     </div>
-    <div class="sec">💾 Backup</div>
+    <div class="sec">Backup</div>
     <div class="csec">
       <div class="crow2" onclick="exportAllData()" style="cursor:pointer">
         <span class="cl">Exportar todo (JSON)</span>
@@ -2701,7 +2962,7 @@ function renderConfig() {
         <span class="cv">📂</span>
       </div>
     </div>
-    <div class="sec">⚠️ Datos</div>
+    <div class="sec">Datos</div>
     <div class="csec">
       <div class="crow2" onclick="clearChat()" style="cursor:pointer">
         <span class="cl" style="color:var(--red)">Limpiar historial de chat</span>
@@ -3108,7 +3369,7 @@ function renderTracker(filter='hoy') {
   const labelFilter = {hoy:'Hoy',semana:'7 días',mes:'Mes'};
 
   let html = `
-  <div style="background:#0A0A0A;border-radius:var(--r2);padding:20px;color:#fff;margin-bottom:12px">
+  <div style="background:#0E0F12;border-radius:var(--r2);padding:20px;color:#F8F7F5;margin-bottom:12px">
     <div style="font-size:11px;opacity:.5;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">${labelFilter[filter]||filter} · ${new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</div>
     <div style="font-size:36px;font-weight:700;letter-spacing:-1.5px;margin-bottom:2px">${totalHrs.toFixed(1)}<span style="font-size:18px;font-weight:400;opacity:.6"> hrs</span></div>
     <div style="font-size:13px;opacity:.6">${acts.length} actividades · $${totalCost.toFixed(0)} costo IA</div>
@@ -3141,7 +3402,7 @@ function renderTracker(filter='hoy') {
   const topProjs = Object.entries(byProj).sort((a,b)=>b[1]-a[1]).slice(0,4);
   if(topProjs.length) {
     const maxP = topProjs[0][1];
-    html += `<div class="sec" style="margin:16px 0 10px">📁 Horas por proyecto</div>
+    html += `<div class="sec" style="margin:16px 0 10px">Horas por proyecto</div>
     <div class="card" style="padding:14px">
       ${topProjs.map(([p,h])=>{
         const name = p.startsWith('proj:') ? (PROYECTOS.find(x=>'proj:'+x.id===p)?.nombre||p) : (CLIENTES.find(x=>'client:'+x.id===p)?.nombre||p);
@@ -3188,7 +3449,7 @@ function renderCRMDashboard(el) {
   const totalValor = CLIENTES.reduce((s,c)=>s+c.valor,0);
 
   let html = `
-  <div style="background:#0A0A0A;border-radius:var(--r2);padding:20px;color:#fff;margin-bottom:12px">
+  <div style="background:#0E0F12;border-radius:var(--r2);padding:20px;color:#F8F7F5;margin-bottom:12px">
     <div style="font-size:11px;opacity:.5;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Pipeline CRM</div>
     <div style="font-size:36px;font-weight:700;letter-spacing:-1.5px">${CLIENTES.length}<span style="font-size:18px;font-weight:400;opacity:.6"> clientes</span></div>
     <div style="font-size:13px;opacity:.6">Propuestas abiertas: $${CLIENTES.filter(c=>c.valor).reduce((s,c)=>s+c.valor,0).toLocaleString('es-MX')} MXN</div>
@@ -3262,7 +3523,7 @@ function renderCostsDashboard(el) {
   const sorted = Object.entries(clientCosts).sort((a,b)=>b[1].cost-a[1].cost);
   const usagePct = PLAN_LIMITS.tokens>0 ? Math.min((monthTokens/PLAN_LIMITS.tokens)*100,100).toFixed(0) : 0;
 
-  let html = `<div style="background:#0A0A0A;border-radius:var(--r2);padding:20px;color:#fff;margin-bottom:12px">
+  let html = `<div style="background:#0E0F12;border-radius:var(--r2);padding:20px;color:#F8F7F5;margin-bottom:12px">
     <div style="font-size:11px;opacity:.5;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Plan activo · ${PLAN_NAME}</div>
     <div style="font-size:34px;font-weight:700;letter-spacing:-1.2px">$${monthCost.toFixed(2)}<span style="font-size:14px;font-weight:400;opacity:.5"> USD este mes</span></div>
     <div style="font-size:12px;opacity:.5;margin-top:2px">${monthActs.length} actividades · ${monthTokens.toLocaleString()} tokens usados</div>
@@ -3285,7 +3546,7 @@ function renderCostsDashboard(el) {
 
   if(sorted.length) {
     const maxCost = sorted[0][1].cost;
-    html += `<div class="sec" style="margin:16px 0 10px">💸 Costo IA por proyecto este mes</div><div class="card" style="padding:14px">${sorted.map(([proj,data])=>{
+    html += `<div class="sec" style="margin:16px 0 10px">Costo IA por proyecto este mes</div><div class="card" style="padding:14px">${sorted.map(([proj,data])=>{
       const name = projLabel(proj);
       const clientVal = proj.startsWith('client:') ? (CLIENTES.find(x=>'client:'+x.id===proj)?.valor||0) : 0;
       const pct = clientVal>0 ? ((data.cost/(clientVal/18))*100).toFixed(1) : null;
@@ -3293,10 +3554,10 @@ function renderCostsDashboard(el) {
       return `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${isAlert?'⚠️ ':''}<b>${name}</b></span><span style="color:${isAlert?'var(--t1)':'var(--t2)'}">$${data.cost.toFixed(2)} USD</span></div><div style="background:var(--bg3);border-radius:4px;height:5px;overflow:hidden"><div style="background:${isAlert?'rgba(255,255,255,.9)':'rgba(255,255,255,.45)'};width:${maxCost>0?Math.min(data.cost/maxCost*100,100).toFixed(0):0}%;height:100%;border-radius:4px"></div></div>${pct?`<div style="font-size:11px;color:var(--t3);margin-top:3px">${data.acts} acts${isAlert?' · ⚠️ '+pct+'% del valor':' · '+pct+'% del valor'}</div>`:''}</div>`;
     }).join('')}</div>`;
   } else {
-    html += `<div class="sec" style="margin:16px 0 10px">💸 Costo IA por proyecto</div><div class="card" style="padding:20px;text-align:center;color:var(--t3);font-size:14px">Sin costos registrados este mes.</div>`;
+    html += `<div class="sec" style="margin:16px 0 10px">Costo IA por proyecto</div><div class="card" style="padding:20px;text-align:center;color:var(--t3);font-size:14px">Sin costos registrados este mes.</div>`;
   }
 
-  html += `<div class="sec" style="margin:16px 0 10px">📦 Recargas de tokens</div>
+  html += `<div class="sec" style="margin:16px 0 10px">Recargas de tokens</div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px">
     <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:14px 10px;text-align:center;cursor:pointer" onclick="alert('Próximamente — integración Stripe')"><div style="font-size:15px;font-weight:700">500k</div><div style="font-size:11px;color:var(--t2);margin:2px 0">tokens</div><div style="font-size:14px;font-weight:600">$149 MXN</div></div>
     <div style="background:var(--bg2);border:1px solid var(--b2);border-radius:var(--r);padding:14px 10px;text-align:center;cursor:pointer" onclick="alert('Próximamente — integración Stripe')"><div style="font-size:15px;font-weight:700">2M</div><div style="font-size:11px;color:var(--t2);margin:2px 0">tokens</div><div style="font-size:14px;font-weight:600">$449 MXN</div></div>
@@ -3311,7 +3572,7 @@ function renderPlanesScreen() {
   renderCostsDashboard(document.getElementById('planes-body'));
 }
 
-function typeLabel(t) { return {ia:'🤖 IA',skill:'🧠 Skill',cliente:'👤 Cliente',proyecto:'📁 Proyecto',admin:'⚙️ Admin'}[t]||t; }
+function typeLabel(t) { return {ia:'IA',skill:'Skill',cliente:'Cliente',proyecto:'Proyecto',admin:'Admin'}[t]||t; }
 function projLabel(p) {
   if(!p) return '';
   if(p.startsWith('proj:')) return PROYECTOS.find(x=>'proj:'+x.id===p)?.nombre||p;
@@ -4190,16 +4451,105 @@ document.addEventListener('DOMContentLoaded', () => {
 function toggleTheme() {
   const isLight = document.body.classList.toggle('light-mode');
   localStorage.setItem('vib-theme', isLight ? 'light' : 'dark');
-  document.querySelector('meta[name="theme-color"]').content = isLight ? '#F8F8F8' : '#07070F';
+  document.querySelector('meta[name="theme-color"]').content = isLight ? '#F8F7F5' : '#0A0A0A';
   showToast(isLight ? '☀ Modo claro' : '🌙 Modo oscuro');
 }
 function applyTheme() {
   const saved = localStorage.getItem('vib-theme');
   const isLight = saved !== 'dark';
   document.body.classList.toggle('light-mode', isLight);
-  document.querySelector('meta[name="theme-color"]').content = isLight ? '#F8F8F8' : '#07070F';
+  document.querySelector('meta[name="theme-color"]').content = isLight ? '#F8F7F5' : '#0A0A0A';
 }
 applyTheme();
+
+// ═══ CRM PIPELINE ═══════════════════════════════════════
+const CRM_KEY='vib-crm-v2';
+let crmData=null,crmSection='contactos',crmSearch='',crmFilter='todos';
+function crmLoad(){const seed={contacts:[{id:'c001',nombre:'Samir El Sharkawi',empresa:'Particular',cargo:'Empresario',email:'samir@sharkawi.mx',tel:'+52 55 1234 5678',origen:'Referido',etiqueta:'Cliente VIP',estado:'Cliente',notas:'Video residencial.',createdAt:'2026-01-15',lastActivity:'2026-05-06'},{id:'c002',nombre:'Aldo Rendón',empresa:'Remi Creative',cargo:'Director Creativo',email:'aldo@remicreative.com',tel:'+52 55 9876 5432',origen:'LinkedIn',etiqueta:'Propuesta',estado:'Propuesta',notas:'Deck enviado.',createdAt:'2026-03-10',lastActivity:'2026-05-05'},{id:'c003',nombre:'Lilia Solís',empresa:'ROES & Co',cargo:'Directora General',email:'lilia@roesco.mx',tel:'+52 33 4567 8901',origen:'Referido',etiqueta:'Propuesta',estado:'Propuesta',notas:'$68k SEO+Web.',createdAt:'2026-04-15',lastActivity:'2026-05-03'},{id:'c004',nombre:'Jimena Rodríguez',empresa:'Academia USA',cargo:'CEO',email:'jimena@academia.us',tel:'+1 305 555 0192',origen:'Referido',etiqueta:'LMS',estado:'Propuesta',notas:'3 fases LMS.',createdAt:'2026-05-01',lastActivity:'2026-05-07'}],deals:[{id:'d001',titulo:'Video residencial',contactId:'c001',empresa:'Particular',valor:45000,moneda:'MXN',etapa:'Ganado',prob:100,fechaCierre:'2026-02-28',notas:'Entregado.'},{id:'d002',titulo:'Remi Creative',contactId:'c002',empresa:'Remi Creative',valor:28000,moneda:'MXN',etapa:'Propuesta',prob:55,fechaCierre:'2026-06-01',notas:''},{id:'d003',titulo:'SEO + Web ROES',contactId:'c003',empresa:'ROES & Co',valor:68000,moneda:'MXN',etapa:'Propuesta',prob:40,fechaCierre:'2026-06-15',notas:''},{id:'d004',titulo:'LMS Academia',contactId:'c004',empresa:'Academia USA',valor:7500,moneda:'USD',etapa:'Propuesta',prob:55,fechaCierre:'2026-05-31',notas:''}],activities:[{id:'a001',tipo:'llamada',desc:'Discovery call video residencial',contactId:'c001',fecha:'2026-01-10',completado:true},{id:'a002',tipo:'email',desc:'Enviar propuesta Remi Creative',contactId:'c002',fecha:'2026-04-28',completado:true},{id:'a003',tipo:'tarea',desc:'Seguimiento LMS vigencia mayo',contactId:'c004',fecha:'2026-05-15',completado:false}]};try{const s=localStorage.getItem(CRM_KEY);return s?JSON.parse(s):seed;}catch{return seed;}}
+function crmSave(d){localStorage.setItem(CRM_KEY,JSON.stringify(d));crmData=d;}
+function crmInit(){if(!crmData)crmData=crmLoad();}
+function renderCrm(){
+  crmInit();
+  const el=document.getElementById('view-crm');if(!el)return;
+  const contacts=crmData.contacts,deals=crmData.deals,acts=crmData.activities;
+  const openDeals=deals.filter(d=>d.etapa!=='Ganado'&&d.etapa!=='Perdido').length;
+  const pipeVal=deals.filter(d=>d.etapa!=='Ganado'&&d.etapa!=='Perdido').reduce((s,d)=>s+d.valor,0);
+  const wonDeals=deals.filter(d=>d.etapa==='Ganado').length;
+  const convRate=deals.length?Math.round(wonDeals/deals.length*100):0;
+  const totalRev=deals.filter(d=>d.etapa==='Ganado').reduce((s,d)=>s+d.valor,0);
+  const sc={Lead:'#60a5fa',Contactado:'#a78bfa',Calificado:'#fbbf24',Propuesta:'#f472b6',Negociación:'#34d399',Cliente:'#22c55e',Ganado:'#22c55e',Perdido:'#f87171'};
+  const ai={email:'📧',llamada:'📞',reunion:'🤝',nota:'📝',tarea:'✅'};
+  let shown=contacts.filter(c=>{const q=crmSearch.toLowerCase();return(!q||c.nombre.toLowerCase().includes(q)||c.empresa.toLowerCase().includes(q))&&(crmFilter==='todos'||c.estado===crmFilter);});
+  const contactos=()=>`<div class="crm-toolbar"><input class="crm-search" placeholder="Buscar..." value="${escHtml(crmSearch)}" oninput="crmSearch=this.value;renderCrm()">${['todos','Propuesta','Negociación','Cliente'].map(f=>`<button class="crm-filter-btn${crmFilter===f?' active':''}" onclick="crmFilter='${f}';renderCrm()">${f==='todos'?'Todos':f}</button>`).join('')}<button class="crm-add-btn" onclick="crmOpenModal('contact',null)">+ Contacto</button></div><div style="overflow-x:auto"><table class="crm-table"><thead><tr><th></th><th>Nombre</th><th>Empresa</th><th>Estado</th><th>Última actividad</th><th></th></tr></thead><tbody>${shown.map(c=>`<tr onclick="crmOpenModal('contact','${c.id}')"><td><div class="c-avatar" style="background:${sc[c.estado]||'#6b7280'}22;color:${sc[c.estado]||'#6b7280'}">${(c.nombre||'?')[0]}</div></td><td><strong style="color:var(--t1)">${escHtml(c.nombre)}</strong><br><span style="font-size:10px;color:var(--t3)">${escHtml(c.cargo||'')}</span></td><td style="color:var(--t2)">${escHtml(c.empresa)}</td><td><span class="c-status" style="background:${sc[c.estado]||'#6b7280'}22;color:${sc[c.estado]||'var(--t2)'};border:1px solid ${sc[c.estado]||'#6b7280'}44">${c.estado}</span></td><td style="color:var(--t3);font-size:11px">${c.lastActivity||'—'}</td><td onclick="event.stopPropagation()"><button style="padding:4px 8px;border-radius:6px;border:1px solid var(--b);background:transparent;color:var(--t2);cursor:pointer" onclick="crmOpenModal('contact','${c.id}')">✏</button></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--t3)">Sin contactos</td></tr>'}</tbody></table></div>`;
+  const pipeline=()=>{const stages=[{key:'Lead',label:'Lead',color:'#60a5fa'},{key:'Propuesta',label:'Propuesta',color:'#f472b6'},{key:'Negociación',label:'Negociación',color:'#34d399'},{key:'Ganado',label:'Ganado ✓',color:'#22c55e'}];return `<div style="padding:10px 16px 6px;font-size:11px;color:var(--t3)">Pipeline: <strong style="color:#FFAA17">$${pipeVal.toLocaleString()} MXN</strong> · ${openDeals} abiertos · ${convRate}% conv.<button class="crm-add-btn" style="float:right" onclick="crmOpenModal('deal',null)">+ Deal</button></div><div class="kanban-wrap">${stages.map(st=>{const sd=deals.filter(d=>d.etapa===st.key);return`<div class="k-col"><div class="k-col-head" style="border-top:3px solid ${st.color}"><span style="color:${st.color}">${st.label}</span><span style="font-size:9px;background:${st.color}22;color:${st.color};padding:1px 6px">${sd.length}</span></div><div class="k-col-body">${sd.map(d=>`<div class="k-card" onclick="crmOpenModal('deal','${d.id}')"><div class="kc-name">${escHtml(d.titulo)}</div><div class="kc-co">${escHtml(d.empresa)}</div><div class="kc-val">$${d.valor.toLocaleString()} ${d.moneda}</div><div class="kc-dt">Cierre: ${d.fechaCierre||'—'}</div><span class="kc-prob" style="background:${st.color}22;color:${st.color}">${d.prob}%</span></div>`).join('')}<button class="k-add" onclick="crmOpenModal('deal',null,'${st.key}')">+ Deal</button></div></div>`;}).join('')}</div>`;};
+  const actividades=()=>`<div style="padding:8px 16px;border-bottom:1px solid var(--b)"><button class="crm-add-btn" onclick="crmOpenModal('activity',null)">+ Actividad</button></div>${acts.map(a=>{const c=contacts.find(x=>x.id===a.contactId)||{};return`<div class="act-row" style="opacity:${a.completado?.65:1}"><div class="act-icon">${ai[a.tipo]||'•'}</div><div class="act-body"><div class="act-title">${escHtml(a.desc)}</div><div class="act-meta">${c.nombre?`${escHtml(c.nombre)} · `:''}${a.fecha}${a.completado?' · ✓':''}</div></div>${!a.completado?`<button class="crm-add-btn" onclick="crmCompleteActivity('${a.id}')">✓</button>`:''}</div>`;}).join('')||'<div style="padding:24px;text-align:center;color:var(--t3)">Sin actividades</div>'`;
+  const secMap={contactos,pipeline,actividades};
+  el.innerHTML=`<div class="crm-kpis"><div class="crm-kpi"><div class="ck-v" style="color:#ec4899">${contacts.length}</div><div class="ck-l">Contactos</div></div><div class="crm-kpi"><div class="ck-v" style="color:#fbbf24">${openDeals}</div><div class="ck-l">Deals</div></div><div class="crm-kpi"><div class="ck-v" style="color:#FFAA17">$${(pipeVal/1000).toFixed(0)}k</div><div class="ck-l">Pipeline</div></div><div class="crm-kpi"><div class="ck-v" style="color:#22c55e">${convRate}%</div><div class="ck-l">Conv.</div></div><div class="crm-kpi"><div class="ck-v" style="color:#34d399">$${(totalRev/1000).toFixed(0)}k</div><div class="ck-l">Revenue</div></div></div><div class="crm-sub-nav">${[['contactos','👤 Contactos'],['pipeline','🎯 Pipeline'],['actividades','⚡ Actividades']].map(([k,l])=>`<button class="crm-sub-btn${crmSection===k?' active':''}" onclick="crmSection='${k}';crmFilter='todos';renderCrm()">${l}</button>`).join('')}</div>${(secMap[crmSection]||contactos)()}<div id="crm-modal-overlay" class="crm-modal-overlay"><div class="crm-modal" id="crm-modal-body"></div></div>`;
+}
+function crmOpenModal(type,id,ds){
+  crmInit();
+  const ov=document.getElementById('crm-modal-overlay'),mb=document.getElementById('crm-modal-body');
+  if(!ov||!mb)return;
+  if(type==='contact'){const c=id?crmData.contacts.find(x=>x.id===id):null;mb.innerHTML=`<h3>${c?'Editar':'Nuevo'} contacto</h3><div class="crm-field"><label>Nombre *</label><input id="cm-nombre" value="${escHtml(c?.nombre||'')}"></div><div class="crm-field"><label>Empresa</label><input id="cm-empresa" value="${escHtml(c?.empresa||'')}"></div><div class="crm-field"><label>Cargo</label><input id="cm-cargo" value="${escHtml(c?.cargo||'')}"></div><div class="crm-field"><label>Email</label><input id="cm-email" value="${escHtml(c?.email||'')}"></div><div class="crm-field"><label>Estado</label><select id="cm-estado">${['Lead','Contactado','Propuesta','Negociación','Cliente','Perdido'].map(s=>`<option ${c?.estado===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="crm-field"><label>Notas</label><textarea id="cm-notas">${escHtml(c?.notas||'')}</textarea></div><div class="crm-modal-btns"><button class="crm-modal-cancel" onclick="document.getElementById('crm-modal-overlay').classList.remove('open')">Cancelar</button><button class="crm-modal-save" onclick="crmSaveContact('${id||''}')">Guardar</button></div>`;}
+  else if(type==='deal'){const d=id?crmData.deals.find(x=>x.id===id):null;mb.innerHTML=`<h3>${d?'Editar':'Nuevo'} deal</h3><div class="crm-field"><label>Título *</label><input id="dm-titulo" value="${escHtml(d?.titulo||'')}"></div><div class="crm-field"><label>Empresa</label><input id="dm-empresa" value="${escHtml(d?.empresa||'')}"></div><div class="crm-field"><label>Valor (MXN)</label><input id="dm-valor" type="number" value="${d?.valor||''}"></div><div class="crm-field"><label>Etapa</label><select id="dm-etapa">${['Lead','Propuesta','Negociación','Ganado','Perdido'].map(s=>`<option ${(d?.etapa||ds)===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="crm-field"><label>Prob. %</label><input id="dm-prob" type="number" min="0" max="100" value="${d?.prob||0}"></div><div class="crm-field"><label>Fecha cierre</label><input id="dm-fecha" type="date" value="${d?.fechaCierre||''}"></div><div class="crm-field"><label>Notas</label><textarea id="dm-notas">${escHtml(d?.notas||'')}</textarea></div><div class="crm-modal-btns"><button class="crm-modal-cancel" onclick="document.getElementById('crm-modal-overlay').classList.remove('open')">Cancelar</button><button class="crm-modal-save" onclick="crmSaveDeal('${id||''}')">Guardar</button></div>`;}
+  else if(type==='activity'){mb.innerHTML=`<h3>Nueva actividad</h3><div class="crm-field"><label>Tipo</label><select id="am-tipo"><option>email</option><option>llamada</option><option>reunion</option><option>tarea</option></select></div><div class="crm-field"><label>Fecha</label><input id="am-fecha" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="crm-field"><label>Descripción *</label><input id="am-desc"></div><div class="crm-modal-btns"><button class="crm-modal-cancel" onclick="document.getElementById('crm-modal-overlay').classList.remove('open')">Cancelar</button><button class="crm-modal-save" onclick="crmSaveActivity()">Guardar</button></div>`;}
+  ov.classList.add('open');
+}
+function crmSaveContact(id){const n=document.getElementById('cm-nombre')?.value?.trim();if(!n)return;const obj={id:id||'c'+Date.now(),nombre:n,empresa:document.getElementById('cm-empresa')?.value?.trim()||'',cargo:document.getElementById('cm-cargo')?.value?.trim()||'',email:document.getElementById('cm-email')?.value?.trim()||'',estado:document.getElementById('cm-estado')?.value||'Lead',notas:document.getElementById('cm-notas')?.value?.trim()||'',createdAt:id?crmData.contacts.find(x=>x.id===id)?.createdAt||new Date().toISOString().slice(0,10):new Date().toISOString().slice(0,10),lastActivity:new Date().toISOString().slice(0,10)};if(id){const i=crmData.contacts.findIndex(x=>x.id===id);if(i>-1)crmData.contacts[i]=obj;}else crmData.contacts.push(obj);crmSave(crmData);document.getElementById('crm-modal-overlay').classList.remove('open');renderCrm();}
+function crmSaveDeal(id){const t=document.getElementById('dm-titulo')?.value?.trim();if(!t)return;const obj={id:id||'d'+Date.now(),titulo:t,empresa:document.getElementById('dm-empresa')?.value?.trim()||'',valor:parseFloat(document.getElementById('dm-valor')?.value)||0,moneda:'MXN',etapa:document.getElementById('dm-etapa')?.value||'Lead',prob:parseInt(document.getElementById('dm-prob')?.value)||0,fechaCierre:document.getElementById('dm-fecha')?.value||'',notas:document.getElementById('dm-notas')?.value?.trim()||''};if(id){const i=crmData.deals.findIndex(x=>x.id===id);if(i>-1)crmData.deals[i]=obj;}else crmData.deals.push(obj);crmSave(crmData);document.getElementById('crm-modal-overlay').classList.remove('open');renderCrm();}
+function crmSaveActivity(){const desc=document.getElementById('am-desc')?.value?.trim();if(!desc)return;crmData.activities.unshift({id:'a'+Date.now(),tipo:document.getElementById('am-tipo')?.value||'tarea',desc,contactId:'',fecha:document.getElementById('am-fecha')?.value||new Date().toISOString().slice(0,10),completado:false});crmSave(crmData);document.getElementById('crm-modal-overlay').classList.remove('open');renderCrm();}
+function crmCompleteActivity(id){const a=crmData.activities.find(x=>x.id===id);if(a)a.completado=true;crmSave(crmData);renderCrm();}
+
+// ═══ SOFTWARE CATALOG ════════════════════════════════════
+const SOFTWARE_BT=[{id:'claude',name:'Claude AI',type:'API',cat:'IA',cost:1500},{id:'midjourney',name:'Midjourney',type:'SaaS',cat:'Creatividad',cost:600},{id:'higgsfield',name:'Higgsfield AI',type:'API',cat:'Video',cost:900},{id:'ltx',name:'LTX Studio',type:'SaaS',cat:'Video',cost:500},{id:'runway',name:'Runway ML',type:'SaaS',cat:'Video',cost:800},{id:'elevenlabs',name:'ElevenLabs',type:'API',cat:'Audio',cost:400},{id:'adobe',name:'Adobe CC',type:'SaaS',cat:'Diseño',cost:1200},{id:'hubspot',name:'HubSpot',type:'SaaS',cat:'CRM',cost:2500},{id:'ghl',name:'GoHighLevel',type:'SaaS',cat:'CRM',cost:1800},{id:'n8n',name:'n8n',type:'SaaS',cat:'Automatización',cost:300},{id:'openrouter',name:'OpenRouter',type:'API',cat:'IA',cost:200},{id:'vercel',name:'Vercel',type:'SaaS',cat:'DevOps',cost:400},{id:'blotato',name:'Blotato',type:'SaaS',cat:'Social',cost:300},{id:'airtable',name:'Airtable',type:'SaaS',cat:'Ops',cost:500},{id:'canva',name:'Canva Pro',type:'SaaS',cat:'Diseño',cost:250},{id:'gsuite',name:'Google Workspace',type:'SaaS',cat:'Ops',cost:350},{id:'figma',name:'Figma',type:'SaaS',cat:'Diseño',cost:400},{id:'seedance',name:'Seedance',type:'API',cat:'Video',cost:200},{id:'capcut',name:'CapCut Pro',type:'SaaS',cat:'Video',cost:150}];
+function renderSoftwareBt(){const g=document.getElementById('sw-grid-bt'),t=document.getElementById('sw-total-bt');if(!g)return;const cc={IA:'#a78bfa',Video:'#f472b6',Audio:'#34d399',Diseño:'#60a5fa',CRM:'#fbbf24',Automatización:'#84cc16',DevOps:'#06b6d4',Social:'#ec4899',Ops:'#fb923c',Creatividad:'#f97316'};g.innerHTML=SOFTWARE_BT.map(s=>`<div class="sw-card-bt"><div class="sw-name-bt">${s.name}</div><div class="sw-cat-bt" style="color:${cc[s.cat]||'var(--t3)'}">${s.cat}</div><div class="sw-cost-bt">${s.cost>0?'$'+s.cost.toLocaleString():'Free'}</div><div class="sw-type-bt">${s.type}</div></div>`).join('');const total=SOFTWARE_BT.reduce((s,x)=>s+x.cost,0);if(t)t.textContent='$'+total.toLocaleString()+' MXN/mes';}
+
+// ═══ KPIs AVANZADOS ══════════════════════════════════════
+function renderKpisBt(){const el=document.getElementById('kpi-cards-bt'),cats=document.getElementById('kpi-cats-chart');if(!el)return;const acts=typeof ACTIVIDADES!=='undefined'?ACTIVIDADES:[];const today=new Date().toISOString().slice(0,10);const thisWeek=acts.filter(a=>{try{const d=new Date(a.ts||a.date||a.dateKey);return(Date.now()-d.getTime())<7*864e5;}catch{return false;}});const totalHrs=acts.reduce((s,a)=>s+(parseFloat(a.dur)||parseFloat(a.durSec)/3600||0),0);const rework=acts.filter(a=>a.rework&&parseInt(a.rework)>0).length;const reworkRate=acts.length?Math.round(rework/acts.length*100):0;const todayActs=acts.filter(a=>a.date===today||a.dateKey===today);const todayHrs=todayActs.reduce((s,a)=>s+(parseFloat(a.dur)||0),0);const speed=todayActs.length;const revenueHr=totalHrs>0?Math.round(50000/totalHrs):0;el.innerHTML=`<div class="kpi-card-bt hero"><div class="kpi-lbl-bt">Acciones / día</div><div class="kpi-v-bt">${speed}</div><div class="kpi-sub-bt">Hoy · ${todayHrs.toFixed(1)}h</div><div class="kpi-trend-bt">⚡</div></div><div class="kpi-card-bt hero"><div class="kpi-lbl-bt">Revenue / hora est.</div><div class="kpi-v-bt">$${revenueHr.toLocaleString()}</div><div class="kpi-sub-bt">MXN · historial</div><div class="kpi-trend-bt">💰</div></div><div class="kpi-card-bt"><div class="kpi-lbl-bt">Horas totales</div><div class="kpi-v-bt">${totalHrs.toFixed(0)}</div><div class="kpi-sub-bt">registradas</div></div><div class="kpi-card-bt"><div class="kpi-lbl-bt">Retrabajo</div><div class="kpi-v-bt">${reworkRate}<small style="font-size:1rem">%</small></div><div class="kpi-sub-bt">${rework} entradas</div></div><div class="kpi-card-bt"><div class="kpi-lbl-bt">Esta semana</div><div class="kpi-v-bt">${thisWeek.length}</div><div class="kpi-sub-bt">actividades</div></div><div class="kpi-card-bt"><div class="kpi-lbl-bt">Total registros</div><div class="kpi-v-bt">${acts.length}</div><div class="kpi-sub-bt">en historial</div></div>`;if(!cats)return;const byCat={};acts.forEach(a=>{const c=a.cat||'Sin cat';byCat[c]=(byCat[c]||0)+1;});const sorted=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).slice(0,8);const max=sorted[0]?.[1]||1;cats.innerHTML=sorted.map(([c,n])=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:90px;font-size:10px;color:var(--t3);text-align:right;flex-shrink:0">${c}</span><div style="flex:1;height:6px;background:var(--b2,rgba(255,255,255,.09));border-radius:3px"><div style="width:${Math.round(n/max*100)}%;height:100%;background:#FFAA17;border-radius:3px;transition:width .4s"></div></div><span style="font-size:10px;color:var(--t2);width:24px">${n}</span></div>`).join('');}
+
+// ═══ ORGANIGRAMA IA ══════════════════════════════════════
+const DEPTS=[
+  {id:'ceo',title:'CEO — Director General',emoji:'👑',desc:'Visión estratégica, decisiones de alto nivel, relaciones con clientes clave',tools:['Claude Opus','Notion','Google Calendar'],kpis:['Revenue mensual','NPS clientes','Proyectos activos']},
+  {id:'cto',title:'CTO — Director Tecnología',emoji:'⚙️',desc:'Arquitectura técnica, stack de herramientas, integraciones y automatizaciones',tools:['Claude Code','n8n','Vercel','GitHub'],kpis:['Uptime 99.9%','Deploy time','Bugs activos']},
+  {id:'cco',title:'CCO — Director Creativo',emoji:'🎨',desc:'Identidad de marca, diseño visual, brandbook y dirección de arte',tools:['Figma','Adobe CC','Midjourney'],kpis:['Assets entregados','Revisiones promedio','Brand consistency']},
+  {id:'cmo',title:'CMO — Director Marketing',emoji:'📣',desc:'Estrategia de contenido, SEO, campañas digitales y growth',tools:['HubSpot','Blotato','Google Analytics'],kpis:['Leads generados','CAC','Contenido publicado']},
+  {id:'cso',title:'CSO — Director Ventas',emoji:'💼',desc:'Pipeline CRM, propuestas, seguimiento y cierre de clientes',tools:['HubSpot CRM','GoHighLevel','DocuSign'],kpis:['Deals cerrados','Valor pipeline','Tasa conversión']},
+  {id:'cxo',title:'CXO — Director Experiencia',emoji:'⭐',desc:'Onboarding, satisfacción de clientes, entrega y post-venta',tools:['Notion','ElevenLabs','Loom'],kpis:['CSAT','Tiempo onboarding','Retención']},
+  {id:'cfo',title:'CFO — Director Finanzas',emoji:'📊',desc:'Control financiero, facturación, presupuesto y flujo de caja',tools:['Google Sheets','SAT','Stripe'],kpis:['Margen neto','Runway','Por cobrar']},
+  {id:'cdgo',title:'CDGO — Director Datos',emoji:'🧠',desc:'Analytics, dashboards BI, métricas de performance y aprendizaje IA',tools:['Looker Studio','BigQuery','Python'],kpis:['Dashboards activos','Datos procesados','Modelos productivos']},
+  {id:'cs',title:'CS — Customer Success',emoji:'🤝',desc:'Soporte técnico, resolución de dudas y gestión de incidencias',tools:['Intercom','Notion','Loom'],kpis:['Tickets resueltos','Tiempo respuesta','Satisfacción']},
+  {id:'impl',title:'Implementación',emoji:'🔧',desc:'Desarrollo web, automatizaciones, integraciones y deploys',tools:['Claude Code','Vercel','n8n','Firebase'],kpis:['Proyectos entregados','Bugs cerrados','Horas entregadas']},
+  {id:'research',title:'Research & Deep Learning',emoji:'🔬',desc:'Investigación de nuevas herramientas IA, benchmarks, bitácoras y mejoras del sistema',tools:['Claude','Perplexity','GitHub','YouTube'],kpis:['Skills actualizados','Herramientas evaluadas','Patrones aprendidos']},
+  {id:'compras',title:'Compras & Vendor Mgmt',emoji:'🛒',desc:'Gestión de licencias, renovaciones, negociación con proveedores',tools:['Notion','Stripe','PayPal'],kpis:['Licencias activas','Ahorro mensual','Vencimientos próximos']}
+];
+function renderOrganigrama(){
+  const el=document.getElementById('org-body');if(!el)return;
+  el.innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--b2);border-radius:var(--r2);padding:14px;margin-bottom:16px;text-align:center">
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.7px">Victor IA Agency</div>
+      <div style="font-size:17px;font-weight:700;margin:4px 0">12 Agentes IA</div>
+      <div style="font-size:12px;color:var(--t2)">Estructura C-Suite completa · Operación 24/7</div>
+    </div>
+    ${DEPTS.map(d=>`
+      <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r2);padding:14px;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--bg3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${d.emoji}</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;line-height:1.3">${d.title}</div>
+            <div style="font-size:11px;color:var(--t3)">Dept ID: ${d.id}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:8px;line-height:1.5">${d.desc}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px">
+          ${d.tools.map(t=>`<span style="font-size:10px;padding:2px 7px;border-radius:99px;background:var(--bg3);border:1px solid var(--b);color:var(--t2)">${t}</span>`).join('')}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          ${d.kpis.map(k=>`<span style="font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(255,170,23,.1);border:1px solid rgba(255,170,23,.2);color:var(--gold)">${k}</span>`).join('')}
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
 
 // Splash dismiss — no auth required, open directly
 setTimeout(() => document.getElementById('splash').classList.add('out'), 1200);
@@ -4464,13 +4814,13 @@ async function executeTool(name, input) {
           headers:{'Content-Type':'application/json'},
           body: JSON.stringify({
             prompt: input.prompt,
-            model: 'nano-banana',
+            model: 'nano-banana-2',
             quality: '1K',
             aspectRatio: input.aspect_ratio || '1:1'
           })
         });
         const d = await r.json();
-        autoLogTool('google_generate_image', input.prompt, 'google-nano-banana');
+        autoLogTool('google_generate_image', input.prompt, 'google-nano-banana-2');
         return d;
       } catch(e) { return {error:e.message}; }
     }
@@ -4767,7 +5117,7 @@ function renderChatMessages() {
   ` : `
     <div class="ma">
       <div class="ma-hd">
-        <div class="av">🧠</div>
+        <div class="av"><svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M5.5 10.5C3.8 9.7 3 8.5 3 7 3 5.2 4.5 4 6.5 4c.8 0 1.5.2 2 .6.5-.4 1.2-.6 2-.6C12.5 4 14 5.2 14 7c0 1.5-.8 2.7-2.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 10.5c-.6 1-.6 2.1 0 3C6.3 14.6 7.5 15 9 15s2.7-.4 3.5-1.5c.6-.9.6-2 0-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="1.8" fill="#FFAA17"/></svg></div>
         <span style="font-size:13px;font-weight:600">Victor IA Brain</span>
         <span class="atag" id="model-tag">Sonnet 4.6</span>
       </div>
@@ -4889,7 +5239,7 @@ function addThinkingBubble(planText) {
   const label = getModelLabel();
   div.innerHTML = `
     <div class="ma-hd">
-      <div class="av">🧠</div>
+      <div class="av"><svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M5.5 10.5C3.8 9.7 3 8.5 3 7 3 5.2 4.5 4 6.5 4c.8 0 1.5.2 2 .6.5-.4 1.2-.6 2-.6C12.5 4 14 5.2 14 7c0 1.5-.8 2.7-2.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 10.5c-.6 1-.6 2.1 0 3C6.3 14.6 7.5 15 9 15s2.7-.4 3.5-1.5c.6-.9.6-2 0-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="1.8" fill="#FFAA17"/></svg></div>
       <span style="font-size:13px;font-weight:600">Victor IA Brain</span>
       <span class="atag" id="model-tag">${label}</span>
     </div>
@@ -5498,7 +5848,7 @@ function finishResponse(content, toolHtml='') {
     localStorage.setItem('vib-chat', JSON.stringify(chatHistory.slice(-40)));
     const div = document.createElement('div');
     div.className = 'ma';
-    div.innerHTML = `<div class="ma-hd"><div class="av">🧠</div><span style="font-size:13px;font-weight:600">Victor IA Brain</span></div><div class="bub" style="border-color:rgba(239,68,68,.25)">${formatMd(content)}<br><span onclick="this.closest('.ma').remove()" style="font-size:11px;color:var(--t3);cursor:pointer;margin-top:8px;display:inline-block">✕ Cerrar</span></div>`;
+    div.innerHTML = `<div class="ma-hd"><div class="av"><svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M5.5 10.5C3.8 9.7 3 8.5 3 7 3 5.2 4.5 4 6.5 4c.8 0 1.5.2 2 .6.5-.4 1.2-.6 2-.6C12.5 4 14 5.2 14 7c0 1.5-.8 2.7-2.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 10.5c-.6 1-.6 2.1 0 3C6.3 14.6 7.5 15 9 15s2.7-.4 3.5-1.5c.6-.9.6-2 0-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="1.8" fill="#FFAA17"/></svg></div><span style="font-size:13px;font-weight:600">Victor IA Brain</span></div><div class="bub" style="border-color:rgba(239,68,68,.25)">${formatMd(content)}<br><span onclick="this.closest('.ma').remove()" style="font-size:11px;color:var(--t3);cursor:pointer;margin-top:8px;display:inline-block">✕ Cerrar</span></div>`;
     if(msgs) { msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight; }
     _resetSendBtn(); return;
   }
@@ -5515,7 +5865,7 @@ function finishResponse(content, toolHtml='') {
   const label = getModelLabel();
   div.innerHTML = `
     <div class="ma-hd">
-      <div class="av">${activeAgent.icon||'🧠'}</div>
+      <div class="av"><svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M5.5 10.5C3.8 9.7 3 8.5 3 7 3 5.2 4.5 4 6.5 4c.8 0 1.5.2 2 .6.5-.4 1.2-.6 2-.6C12.5 4 14 5.2 14 7c0 1.5-.8 2.7-2.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 10.5c-.6 1-.6 2.1 0 3C6.3 14.6 7.5 15 9 15s2.7-.4 3.5-1.5c.6-.9.6-2 0-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="1.8" fill="#FFAA17"/></svg></div>
       <span style="font-size:13px;font-weight:600">${activeAgent.name||'Victor IA Brain'}</span>
       <span class="atag">${label}</span>
     </div>
@@ -6161,6 +6511,23 @@ renderAgentSelectList = function() {
     </div>`).join('');
 };
 
+function getAgentSVGIcon(id) {
+  const m = {
+    super:  '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M4.2 8C2.8 7.3 2 6.3 2 5.2 2 3.7 3.4 2.5 5 2.5c.6 0 1.2.2 1.7.5.5-.3 1.1-.5 1.7-.5C10 2.5 11.5 3.7 11.5 5.2c0 1.1-.8 2.1-2.2 2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4.2 8c-.5.8-.5 1.7 0 2.4C4.9 11.4 6 11.5 7 11.5s2.1-.1 2.8-1.1c.5-.7.5-1.6 0-2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="7" r="1.3" fill="#FFAA17"/></svg>',
+    web:    '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1.5" y="2" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 5h11" stroke="currentColor" stroke-width=".9" opacity=".3"/><circle cx="3.5" cy="3.5" r=".7" fill="#FFAA17"/></svg>',
+    social: '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="7" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M3 5h4M3 7h3" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".5"/><circle cx="10.5" cy="4" r="2.5" fill="#FFAA17" opacity=".9"/></svg>',
+    video:  '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5.5l4 1.5-4 1.5v-3z" fill="#FFAA17" opacity=".9"/></svg>',
+    copy:   '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M10 2l2 2-7 7H3v-2L10 2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.5 3.5l1 1" stroke="#FFAA17" stroke-width="1.2" stroke-linecap="round"/></svg>',
+    seo:    '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 12h10M2 12V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="3" y="9" width="2" height="3" rx=".4" fill="currentColor" opacity=".25"/><rect x="6" y="6" width="2" height="6" rx=".4" fill="currentColor" opacity=".35"/><rect x="9" y="3" width="2" height="9" rx=".4" fill="#FFAA17" opacity=".8"/></svg>',
+    gerente:'<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="2" y="1" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 5.5h5M4.5 7.5h3" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/><path d="M4.5 10l1.5 1.5 3-3" stroke="#FFAA17" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    finanzas:'<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 12h10M2 12V2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4 9l2.5-3L9 8l3-5" stroke="#FFAA17" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    auto:   '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="7" r="1.2" fill="#FFAA17"/><path d="M7 1.5v2M7 10.5v2M1.5 7h2M10.5 7h2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/></svg>',
+    voz:    '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="5" y="1.5" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 7c0 2.5 2 4.5 4.5 4.5S11.5 9.5 11.5 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M7 11.5V13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect x="5" y="1.5" width="4" height="3" rx="2" fill="#FFAA17" opacity=".25"/></svg>',
+    foto:   '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="1.5" y="3.5" width="11" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7.5" r="1.2" fill="#FFAA17" opacity=".7"/><path d="M5 3.5V2.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    dl:     '<svg width="14" height="14" fill="none" viewBox="0 0 14 14"><circle cx="7" cy="7" r="2" fill="#FFAA17"/><circle cx="2" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.1"/><circle cx="12" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.1"/><circle cx="2" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.1"/><circle cx="12" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.1"/><path d="M3.4 4.5L5.2 6.3M10.6 6.3L8.8 4.5M3.4 9.5L5.2 7.7M10.6 7.7L8.8 9.5" stroke="currentColor" stroke-width=".9" opacity=".4"/></svg>'
+  };
+  return '<span style="display:inline-flex;align-items:center;vertical-align:middle;margin-right:4px">'+(m[id]||m.super)+'</span>';
+}
 const _origSelectAgent = window.selectAgent || function(){};
 window.selectAgent = function(id) {
   const all = getAllAgents();
@@ -6169,7 +6536,7 @@ window.selectAgent = function(id) {
   const _pill = document.getElementById('chat-agent-pill');
   if(_pill) {
     const _mt = agent.model ? ` <span style="font-size:10px;opacity:.55;font-weight:400">${agent.model.replace('anthropic/','').replace('gemini-','gem-')}</span>` : '';
-    _pill.innerHTML = agent.icon+' '+agent.name+_mt;
+    _pill.innerHTML = getAgentSVGIcon(agent.id)+agent.name+_mt;
   }
   closeSheet(document.getElementById('m-agent-select'));
   if(screenStack.includes('s-skills')) goBack();

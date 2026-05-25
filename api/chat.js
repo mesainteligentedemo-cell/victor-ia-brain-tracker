@@ -145,10 +145,16 @@ function anthropicToGemini(body) {
       parts.push({ text: m.content });
     } else if (Array.isArray(m.content)) {
       for (const p of m.content) {
-        if (p.type === 'text') {
+        if (p.type === 'thinking') {
+          // Restore Gemini thought parts (required for thought_signature chain integrity)
+          parts.push({ text: p.thinking, thought: true });
+        } else if (p.type === 'text') {
           parts.push({ text: p.text });
         } else if (p.type === 'tool_use') {
-          parts.push({ functionCall: { name: p.name, args: p.input || {} } });
+          const fc = { name: p.name, args: p.input || {} };
+          // Restore thought_signature — Gemini requires this when tool calls are in history
+          if (p.thought_signature) fc.thought_signature = p.thought_signature;
+          parts.push({ functionCall: fc });
         } else if (p.type === 'tool_result') {
           const fnName = toolNameMap[p.tool_use_id] || p.tool_use_id;
           const resultVal = typeof p.content === 'string' ? p.content : JSON.stringify(p.content);
@@ -180,14 +186,22 @@ function geminiToAnthropic(data, modelRaw) {
   const parts = candidate.content?.parts || [];
   const content = [];
   for (const p of parts) {
-    if (p.text) content.push({ type: 'text', text: p.text });
+    // Gemini thinking parts — preserve as Anthropic-style thinking blocks for round-trip fidelity
+    if (p.thought && p.text) {
+      content.push({ type: 'thinking', thinking: p.text });
+    } else if (p.text) {
+      content.push({ type: 'text', text: p.text });
+    }
     if (p.functionCall) {
-      content.push({
+      const tu = {
         type: 'tool_use',
         id: 'call_' + p.functionCall.name + '_' + Date.now(),
         name: p.functionCall.name,
         input: p.functionCall.args || {},
-      });
+      };
+      // thought_signature is required by Gemini when resending history — preserve it
+      if (p.functionCall.thought_signature) tu.thought_signature = p.functionCall.thought_signature;
+      content.push(tu);
     }
   }
 

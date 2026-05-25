@@ -1403,38 +1403,10 @@ body.light-mode .cs-tile:hover{border-color:rgba(0,0,0,.18);box-shadow:0 2px 8px
     <div class="sheet-title">🎬 Video IA</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo</label>
     <select class="tinput" id="vid-model" onchange="updateVidModelInfo()">
-      <optgroup label="🔵 Google Direct (API Key requerida)">
-        <option value="gemini_veo3">Gemini Veo 3 — texto a video + audio ⭐</option>
-        <option value="gemini_veo2">Gemini Veo 2 — calidad cinematográfica</option>
-      </optgroup>
-      <optgroup label="🟦 Google (via Higgsfield)">
-        <option value="veo3_1">Veo 3.1 — ultra-realista, audio, top quality</option>
-        <option value="veo3_1_lite">Veo 3.1 Lite — rápido, económico</option>
-        <option value="veo3">Veo 3 — cinematográfico, audio</option>
-      </optgroup>
-      <optgroup label="⚡ xAI (Grok)">
-        <option value="grok_video">Grok Video — texto+imagen a video, audio</option>
-      </optgroup>
-      <optgroup label="🔴 Kling">
-        <option value="kling3_0">Kling 3.0 — multi-shot, audio sync, 4K ⭐</option>
-        <option value="kling2_6">Kling 2.6 — física cinematic, audio</option>
-      </optgroup>
-      <optgroup label="🟠 Bytedance (Seedance)">
-        <option value="seedance_2_0">Seedance 2.0 — identidad consistente, multi-SKU</option>
-        <option value="seedance_1_5">Seedance 1.5 Pro — motion confiable</option>
-      </optgroup>
-      <optgroup label="🎵 MiniMax (Hailuo)">
-        <option value="minimax_hailuo">Hailuo 2.3 — física natural, emociones faciales</option>
-      </optgroup>
-      <optgroup label="🌊 Wan">
-        <option value="wan2_7">Wan 2.7 — audio sincronizado, personaje consistente 🖼️</option>
-        <option value="wan2_6">Wan 2.6 — estilizado, experimental, open-weight 🖼️</option>
-      </optgroup>
-      <optgroup label="🎬 Higgsfield">
-        <option value="cinematic_studio_3_0">Cinema Studio 3.0 — cine premium SOTA ⭐</option>
-        <option value="cinematic_studio_video_v2">Cinema Studio v2 — control de género</option>
-        <option value="cinematic_studio_video">Cinema Studio v1 — composiciones dramáticas</option>
-        <option value="marketing_studio_video">Marketing Studio — TikTok/Reels, product ads</option>
+      <optgroup label="🔵 Google Cloud — Veo (API directa)">
+        <option value="veo3" selected>Google Veo 3 — cinematográfico + audio ⭐</option>
+        <option value="veo2">Google Veo 2 — alta calidad, estable</option>
+        <option value="veo3-lite">Google Veo 3 Lite — rápido, económico</option>
       </optgroup>
     </select>
     <div style="display:flex;gap:8px;margin-top:10px">
@@ -1661,7 +1633,7 @@ const AGENTS = [
   {id:'finanzas',icon:'💰',name:'CFO — Finanzas',   model:'gemini-3.5-pro',     desc:'Análisis financiero, P&L y proyecciones',role:'cfo',sys:'Eres el CFO de Victor IA. Analizas finanzas, calculas márgenes de proyectos, haces proyecciones y cotizaciones. Usas los datos reales de la empresa cuando están disponibles.'},
   {id:'auto',   icon:'⚙️',name:'Automatizaciones',  model:'anthropic/claude-sonnet-4-6', desc:'n8n, workflows y sistemas de automatización',role:'automation',sys:'Eres un experto en n8n y automatización de procesos. Diseñas workflows, integras APIs y creas pipelines de automatización. Cuando necesitas ejecutar un flujo, usas las herramientas de n8n disponibles.'},
   {id:'voz',    icon:'🎙️',name:'Voz IA',            model:'gemini-3.5-flash',   desc:'Narración y locución con ElevenLabs',role:'voice',sys:'Eres un productor de audio IA. Generas narraciones, locutas textos y creas audio de alta calidad usando ElevenLabs con la voz de Victor IA. Cuando el usuario pide narrar algo, usas la herramienta speak_text automáticamente.'},
-  {id:'foto',   icon:'📸',name:'Fotógrafo IA',       model:'gemini-3.5-flash',   desc:'Genera imágenes profesionales con Google Nano Banana',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Generas prompts detallados para Google Nano Banana e Imagen 4. Dominas composición, iluminación y estilos fotográficos. Cuando el usuario pide una imagen, usas la herramienta higgsfield_generate_image automáticamente.'},
+  {id:'foto',   icon:'📸',name:'Fotógrafo IA',       model:'gemini-3.5-flash',   desc:'Genera imágenes profesionales con Google Nano Banana',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Generas prompts detallados para Google Nano Banana e Imagen 4. Dominas composición, iluminación y estilos fotográficos. Cuando el usuario pide una imagen, usas la herramienta generate_image automáticamente.'},
   {id:'dl',     icon:'🔬',name:'Deep Learning',      model:'gemini-3.5-pro',     desc:'Analiza calificaciones y mejora los procesos',role:'dl',sys:'Eres el Director de Deep Learning de Victor IA. Analizas los ratings de todos los trabajos entregados, identificas patrones, propones mejoras y sintetizas los aprendizajes del equipo para mejorar continuamente.'},
 ];
 
@@ -3380,7 +3352,7 @@ let generatedSlideHTML = '';
 let generatedWebHTML = '';
 let generatedPropHTML = '';
 let activeSocialPlat = 'instagram';
-let activeVidPlat = 'higgsfield';
+let activeVidPlat = 'google-veo';
 
 function selPlat(el, plat) {
   document.querySelectorAll('#social-plat .pill').forEach(p => p.classList.remove('on'));
@@ -4005,99 +3977,45 @@ async function buildVideoCmd() {
   await generateVideoDirect(prompt, dur, ratio, model, refUrl);
 }
 
-const GEMINI_VIDEO_MODELS = ['gemini_veo2', 'gemini_veo3'];
+// ─── VIDEO: Google Veo 3 directo via /api/video ───
+async function generateVideoDirect(prompt, dur, ratio, model) {
+  const veoModelMap = { 'veo3':'veo3', 'veo2':'veo2', 'veo3-lite':'veo3-lite',
+    // legacy alias compatibility
+    'gemini_veo3':'veo3', 'gemini_veo2':'veo2', 'veo3_1':'veo3' };
+  const veoModel = veoModelMap[model] || 'veo3';
+  const modelLabel = {'veo3':'Google Veo 3','veo2':'Google Veo 2','veo3-lite':'Google Veo 3 Lite'}[veoModel] || 'Google Veo 3';
 
-async function generateVideoDirect(prompt, dur, ratio, model, refUrl) {
-  model = model || 'seedance_2_0';
-  // Route Gemini models to separate endpoint
-  if(GEMINI_VIDEO_MODELS.includes(model)) { await generateGeminiVideo(prompt, dur, ratio, model); return; }
   const btn = document.getElementById('vid-gen-btn');
   btn.textContent = '⏳ Iniciando...'; btn.disabled = true;
   const resultEl = document.getElementById('vid-result');
   resultEl.style.display = 'block';
-  const modelNames = {gemini_veo3:'Gemini Veo 3',gemini_veo2:'Gemini Veo 2',veo3_1:'Google Veo 3.1',veo3:'Google Veo 3',veo3_1_lite:'Veo 3.1 Lite',grok_video:'Grok Video',kling3_0:'Kling 3.0',kling2_6:'Kling 2.6',seedance_2_0:'Seedance 2.0',seedance_1_5:'Seedance 1.5',minimax_hailuo:'Hailuo 2.3',wan2_7:'Wan 2.7',wan2_6:'Wan 2.6',cinematic_studio_3_0:'Cinema Studio 3.0',cinematic_studio_video_v2:'Cinema Studio v2',marketing_studio_video:'Marketing Studio'};
-  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:12px 0">Enviando a ${modelNames[model]||model}...</div>`;
-  try {
-    const params = {model, prompt, duration:dur||8, aspect_ratio:ratio};
-    if(refUrl) params.medias = [{value:refUrl, role:'start_image'}];
-    const r = await fetch('/api/higgsfield', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tool:'generate_video', args:{params}})
-    });
-    const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const jobId = sc?.results?.[0]?.id || txt.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1];
-    if(!jobId) {
-      const errText = d?.result?.content?.[0]?.text || d?.result?.structuredContent?.error || d?.error || JSON.stringify(d).slice(0,200);
-      const friendly = errText.includes('roles: image') ? '❌ Este modelo requiere una imagen de referencia.\nAgrega una URL de imagen en el campo de arriba e intenta de nuevo.' : `❌ Error: ${errText.slice(0,150)}`;
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 0;white-space:pre-line">${friendly}</div>`;
-      return;
-    }
-    autoLogTool('higgsfield_generate_video', `${modelNames[model]||model}: ${prompt}`, 'higgsfield');
-    resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">⏳ Generando video — puede tomar 1-3 minutos<br><span style="font-size:11px;color:var(--t3)">Job: ${jobId}</span></div>`;
-    for(let i = 0; i < VID_POLL_MAX; i++) {
-      btn.textContent = `⏳ ${(i+1)*20}s...`;
-      await new Promise(res => setTimeout(res, VID_POLL_INTERVAL));
-      const r2 = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
-      const d2 = await r2.json();
-      const sc2 = d2?.result?.structuredContent;
-      const txt2 = d2?.result?.content?.[0]?.text || '';
-      const videoUrl = sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(mp4|mov)/i)?.[0];
-      if(videoUrl) {
-        resultEl.innerHTML = `<video src="${videoUrl}" controls style="width:100%;border-radius:12px" playsinline></video>
-          <div style="display:flex;gap:8px;margin-top:8px">
-            <a href="${videoUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">⬇ Descargar</a>
-            <button onclick="navigator.clipboard.writeText('${videoUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
-          </div>`;
-        break;
-      }
-      const status = sc2?.generation?.status;
-      if(status === 'failed') { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 0">❌ Error en generación<br><span style="font-size:11px">${txt2.slice(0,150)}</span></div>`; break; }
-    }
-  } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
-  finally { btn.textContent = '🎬 Generar video'; btn.disabled = false; }
-}
+  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:12px 0">🔵 Enviando a ${modelLabel}...</div>`;
 
-async function generateGeminiVideo(prompt, dur, ratio, model) {
-  const btn = document.getElementById('vid-gen-btn');
-  const resultEl = document.getElementById('vid-result');
-  btn.textContent = '⏳ Iniciando Gemini...'; btn.disabled = true;
-  resultEl.style.display = 'block';
-  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">🔵 Enviando a ${model==='gemini_veo3'?'Gemini Veo 3':'Gemini Veo 2'}...</div>`;
   try {
-    const veoModel = model === 'gemini_veo3' ? 'veo3' : 'veo2';
-    const r = await fetch('/api/gemini-video', {
+    const r = await fetch('/api/video', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({action:'generate', prompt, duration: Math.min(dur||8,8), aspect_ratio:ratio, model:veoModel})
+      body: JSON.stringify({action:'generate', prompt, model:veoModel, duration:dur||8, aspectRatio:ratio})
     });
     const d = await r.json();
-    if(d.hint === 'key_missing') {
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 0;line-height:1.6">🔵 <strong>Gemini API Key requerida</strong><br><br>Para usar Gemini Veo directamente:<br>1. Ve a <strong>aistudio.google.com</strong> → Get API Key<br>2. En Vercel → Settings → Env Vars → agrega <code style="background:var(--bg3);padding:2px 6px;border-radius:4px">GEMINI_API_KEY</code><br>3. Redeploy el proyecto</div>`;
-      return;
-    }
-    if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 0">❌ ${d.error}</div>`; return; }
-    const jobId = d.job_id;
-    resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">⏳ Generando con Gemini Veo — 60-120s<br><span style="font-size:11px;color:var(--t3)">${jobId?.slice(0,40)}...</span></div>`;
+    if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px 0">❌ ${d.error}<br><span style="font-size:11px;opacity:.6">Asegúrate de que Google Cloud Billing esté activado en tu proyecto.</span></div>`; return; }
+    const jobId = d.jobId;
+    resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">⏳ Generando con ${modelLabel} — 60-120 segundos...<br><span style="font-size:11px;color:var(--t3)">${(jobId||'').slice(0,50)}...</span></div>`;
+    autoLogTool('generate_video', `${modelLabel}: ${prompt}`, 'google-veo');
     for(let i = 0; i < 12; i++) {
       btn.textContent = `⏳ ${(i+1)*15}s...`;
       await new Promise(res => setTimeout(res, 15000));
-      const r2 = await fetch('/api/gemini-video', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({action:'status', job_id:jobId, model:veoModel})
-      });
+      const r2 = await fetch('/api/video', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'status', jobId})});
       const d2 = await r2.json();
-      if(d2.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3)">❌ ${d2.error}</div>`; break; }
-      if(d2.done && d2.video_url) {
-        resultEl.innerHTML = `<video src="${d2.video_url}" controls style="width:100%;border-radius:12px" playsinline></video>
+      if(d2.error && !d2.done) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3)">❌ ${d2.error}</div>`; break; }
+      if(d2.done && d2.videoUrl) {
+        resultEl.innerHTML = `<video src="${d2.videoUrl}" controls style="width:100%;border-radius:12px" playsinline></video>
           <div style="display:flex;gap:8px;margin-top:8px">
-            <a href="${d2.video_url}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">⬇ Descargar</a>
-            <button onclick="navigator.clipboard.writeText('${d2.video_url}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
+            <a href="${d2.videoUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">⬇ Descargar</a>
+            <button onclick="navigator.clipboard.writeText('${d2.videoUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
           </div>`;
-        autoLogTool('gemini_veo', prompt, 'google-ai');
         break;
       }
-      if(!d2.done) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">⏳ Generando... ${(i+1)*15}s<br><span style="font-size:11px;color:var(--t3)">Estado: ${d2.status||'procesando'}</span></div>`; }
+      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:8px 0">⏳ Generando... ${(i+1)*15}s<br><span style="font-size:11px;color:var(--t3)">Estado: procesando</span></div>`;
     }
   } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
   finally { btn.textContent = '🎬 Generar video'; btn.disabled = false; }
@@ -4139,57 +4057,35 @@ async function generateImgDirect() {
     return;
   }
 
-  // Otros modelos (Flux, GPT, Kling, etc.) → Higgsfield como proxy
-  const modelLabels = {'gpt_image_2':'GPT Image 2','gpt_image':'GPT Image 1.5','flux_2':'Flux 2.0','flux_kontext':'Flux Kontext','grok_image':'Grok Imagine','soul_2':'Soul 2.0','cinematic_studio_2_5':'Cinema Studio','seedream_v4_5':'Seedream 4.5','kling_omni_image':'Kling O1','image_auto':'Auto'};
-  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:12px;text-align:center">Enviando a ${modelLabels[model]||model}...</div>`;
+  // Modelo no-Google: redirigir a Nano Banana 2 (único disponible en stack actual)
+  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);padding:12px;text-align:center">✨ Generando con Google Nano Banana 2...</div>`;
   try {
-    const noResModels = ['gpt_image','grok_image','flux_kontext','image_auto','z_image'];
-    const params = {model, prompt, aspect_ratio:ratio, count:1};
-    if(!noResModels.includes(model)) params.resolution = res;
-    const r = await fetch('/api/higgsfield', {
+    const r = await fetch('/api/imagen', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tool:'generate_image', args:{params}})
+      body: JSON.stringify({ prompt, model:'nano-banana', quality: qualityMap[res]||'1K', aspectRatio: ratio })
     });
     const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const jobId = sc?.results?.[0]?.id || txt.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1];
-    if(!jobId) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2)">Procesando tu solicitud... intenta verificar el estado en unos segundos.</div>`; return; }
-    autoLogTool('higgsfield_generate_image', `${modelLabels[model]||model}: ${prompt}`, 'higgsfield');
-    resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);padding:8px;text-align:center">⏳ ~20 segundos...</div>';
-    await new Promise(res => setTimeout(res, 20000));
-    const r2 = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
-    const d2 = await r2.json();
-    const sc2 = d2?.result?.structuredContent;
-    const txt2 = d2?.result?.content?.[0]?.text || '';
-    const imgUrl = sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(jpg|jpeg|png|webp)/i)?.[0];
-    if(imgUrl) {
-      resultEl.innerHTML = `<img src="${imgUrl}" style="width:100%;border-radius:12px;display:block" onerror="this.style.display='none'">
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <a href="${imgUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↗ Ver original</a>
-          <button onclick="navigator.clipboard.writeText('${imgUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
-        </div>`;
-    } else {
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Aún procesando<br><span style="font-size:11px;color:var(--t3)">Job: ${jobId}</span><br><button onclick="pollImgJob('${jobId}',this.parentElement)" style="margin-top:8px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">🔄 Verificar estado</button></div>`;
-    }
+    if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3)">⚠️ ${d.error}</div>`; return; }
+    const src = `data:${d.mimeType||'image/png'};base64,${d.image}`;
+    resultEl.innerHTML = `<img src="${src}" style="width:100%;border-radius:12px;display:block">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <a href="${src}" download="imagen-ia.png" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↓ Descargar</a>
+      </div>`;
+    autoLogTool('google_generate_image', prompt, 'google-nano-banana');
   } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
   finally { btn.textContent = '🎨 Generar imagen'; btn.disabled = false; }
 }
 
 async function pollImgJob(jobId, el) {
-  el.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">🔄 Verificando...</div>';
+  // For Google Veo video jobs — images from Nano Banana return immediately (no polling needed)
+  el.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">🔄 Verificando estado en Google Cloud...</div>';
   try {
-    const r = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
+    const r = await fetch('/api/video', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'status', jobId})});
     const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const imgUrl = sc?.generation?.results?.rawUrl || txt.match(/https?:\/\/\S+\.(jpg|jpeg|png|webp)/i)?.[0];
-    if(imgUrl) {
-      el.innerHTML = `<img src="${imgUrl}" style="width:100%;border-radius:12px;display:block">
-        <a href="${imgUrl}" target="_blank" style="display:block;margin-top:8px;font-size:12px;color:var(--t2);text-align:center">↗ Ver original</a>`;
+    if(d.done && d.videoUrl) {
+      el.innerHTML = `<video src="${d.videoUrl}" controls style="width:100%;border-radius:12px" playsinline></video>`;
     } else {
-      const status = sc?.generation?.status || 'pending';
-      el.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">${status}<br><button onclick="pollImgJob('${jobId}',this.parentElement)" style="margin-top:8px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">🔄 Volver a verificar</button></div>`;
+      el.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Aún procesando...<br><button onclick="pollImgJob('${jobId}',this.parentElement)" style="margin-top:8px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">🔄 Volver a verificar</button></div>`;
     }
   } catch(e) { el.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
 }
@@ -4455,10 +4351,10 @@ const TOOLS_DEF = [
   {name:'deploy_html_site',description:'Crea un sitio web, landing page, propuesta o presentación en HTML y lo publica en Vercel con una URL lista para compartir. Úsalo siempre que el usuario pida un sitio, página, landing, propuesta, presentación o cualquier contenido web. NO necesitas generar el HTML — solo envía la descripción y el sistema lo genera automáticamente.',input_schema:{type:'object',properties:{name:{type:'string',description:'Nombre del proyecto en slug corto sin espacios (ej. propuesta-roes, landing-costa-negra)'},description:{type:'string',description:'Descripción detallada del sitio: propósito, secciones, estilo, colores, contenido, marca, audiencia objetivo. Sé muy específico.'},title:{type:'string',description:'Título del sitio (ej. "Victor IA — Agencia de IA Premium")'},style:{type:'string',description:'Estilo visual: luxury, minimalista, tech, dark, colorful, etc.'}},required:['name','description']}},
   {name:'trigger_n8n',description:'Dispara un workflow de n8n para automatizaciones, notificaciones o integraciones',input_schema:{type:'object',properties:{workflow:{type:'string',description:'Nombre del workflow'},data:{type:'object'}},required:['workflow']}},
   {name:'elevenlabs_speak',description:'Sintetiza texto con la voz de Victor IA y lo reproduce en audio. Usar cuando el usuario pida narrar, leer en voz alta o TTS.',input_schema:{type:'object',properties:{text:{type:'string',description:'Texto a narrar (máx 500 chars)'}},required:['text']}},
-  {name:'higgsfield_generate_image',description:'Genera una imagen con IA. Usar cuando el usuario pida una imagen, foto, visual, portada, banner o diseño gráfico.',input_schema:{type:'object',properties:{prompt:{type:'string',description:'Descripción detallada de la imagen — incluir estilo, iluminación, composición, colores'}},required:['prompt']}},
-  {name:'higgsfield_generate_video',description:'Genera un video con IA. Usar cuando el usuario pida un video, clip, reel, spot, animación o motion.',input_schema:{type:'object',properties:{prompt:{type:'string',description:'Descripción cinematográfica del video — incluir movimientos de cámara, escena, mood, duración'}},required:['prompt']}},
-  {name:'higgsfield_job_status',description:'Verifica si un job de generación de imagen o video ya terminó y obtiene la URL del resultado.',input_schema:{type:'object',properties:{job_id:{type:'string',description:'ID del job a verificar'}},required:['job_id']}},
-  {name:'higgsfield_balance',description:'Consulta cuántos créditos de generación de contenido quedan disponibles.',input_schema:{type:'object',properties:{},required:[]}},
+  {name:'generate_image',description:'Genera una imagen con Google Nano Banana 2 (API directa Google Cloud). Usar cuando pidan imagen, foto, visual, portada, banner o diseño gráfico.',input_schema:{type:'object',properties:{prompt:{type:'string',description:'Descripción detallada — estilo, iluminación, composición, colores'},aspect_ratio:{type:'string',description:'Relación de aspecto: 1:1, 16:9, 9:16, 4:3'}},required:['prompt']}},
+  {name:'generate_video',description:'Genera un video con Google Veo 3 (API directa Google Cloud). Usar cuando pidan video, clip, reel, spot, animación o motion. Devuelve jobId para polling.',input_schema:{type:'object',properties:{prompt:{type:'string',description:'Descripción cinematográfica — movimientos de cámara, escena, mood, duración'},duration:{type:'number',description:'Duración en segundos (4-16, default 8)'},aspect_ratio:{type:'string',description:'16:9 (default), 9:16 o 1:1'}},required:['prompt']}},
+  {name:'video_job_status',description:'Verifica si el video de Google Veo ya terminó y obtiene la URL. Llamar cada 15s después de generate_video hasta que done:true.',input_schema:{type:'object',properties:{job_id:{type:'string',description:'jobId devuelto por generate_video'}},required:['job_id']}},
+  {name:'check_quota',description:'Informa sobre la cuota de Google Cloud para Gemini, Veo e Imagen.',input_schema:{type:'object',properties:{},required:[]}},
   {name:'vscode_command',description:'Genera instrucciones para ejecutar en Claude Code (VSCode) — SOLO usar para tareas que requieren acceso al filesystem, After Effects, Figma u operaciones locales que no puede hacer la app directamente.',input_schema:{type:'object',properties:{task:{type:'string',description:'Qué hace este comando'},command:{type:'string',description:'El comando exacto a pegar en Claude Code'}},required:['task','command']}},
   {name:'navigate_to',description:'Navega a una sección de la app o abre un proyecto/URL. Usar cuando el usuario diga "abrir", "ver", "ir a", "mostrar", "abre" o "navega a" cualquier pantalla, proyecto o URL.',input_schema:{type:'object',properties:{target:{type:'string',description:'ID del proyecto (dashboard, victor-ia, costa-negra, brandbook, influence, seabird, lativa), nombre de pantalla (chat, proyectos, clientes, tracker, mas, finanzas, agentes, estudio, config) o URL completa (https://...)'}},required:['target']}},
 ];
@@ -4561,7 +4457,7 @@ async function executeTool(name, input) {
       return {shown:true,task:input.task,command:input.command};
     }
 
-    case 'higgsfield_generate_image': {
+    case 'generate_image': {
       try {
         const r = await fetch('/api/imagen', {
           method:'POST',
@@ -4579,49 +4475,38 @@ async function executeTool(name, input) {
       } catch(e) { return {error:e.message}; }
     }
 
-    case 'higgsfield_generate_video': {
+    case 'generate_video': {
       try {
-        const mediaArr = input.image_url
-          ? [{value: input.image_url, role: 'start_image'}]
-          : undefined;
-        const r = await fetch('/api/higgsfield', {
+        const r = await fetch('/api/video', {
           method:'POST',
           headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({tool:'generate_video', args:{
-            params: {
-              model: input.model || 'seedance_2_0',
-              prompt: input.prompt,
-              duration: input.duration || 5,
-              ...(mediaArr ? {medias: mediaArr} : {})
-            }
-          }})
+          body: JSON.stringify({
+            action: 'generate',
+            prompt: input.prompt,
+            model: input.model || 'veo3',
+            duration: input.duration || 8,
+            aspectRatio: input.aspect_ratio || '16:9',
+          })
         });
         const d = await r.json();
-        autoLogTool('higgsfield_generate_video', input.prompt, 'higgsfield');
+        autoLogTool('generate_video', input.prompt, 'google-veo3');
         return d;
       } catch(e) { return {error:e.message}; }
     }
 
-    case 'higgsfield_job_status': {
+    case 'video_job_status': {
       try {
-        const r = await fetch('/api/higgsfield', {
+        const r = await fetch('/api/video', {
           method:'POST',
           headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({tool:'job_status', args:{jobId: input.job_id || input.jobId}})
+          body: JSON.stringify({action:'status', jobId: input.job_id || input.jobId})
         });
         return await r.json();
       } catch(e) { return {error:e.message}; }
     }
 
-    case 'higgsfield_balance': {
-      try {
-        const r = await fetch('/api/higgsfield', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({tool:'balance', args:{}})
-        });
-        return await r.json();
-      } catch(e) { return {error:e.message}; }
+    case 'check_quota': {
+      return {info:'Cuota de Google Cloud — revisa console.cloud.google.com para ver tu uso de Gemini/Veo/Imagen.'};
     }
 
     case 'navigate_to': {
@@ -4671,7 +4556,7 @@ function autoLogTool(toolName, desc, toolLabel) {
 }
 
 function renderToolUse(toolName, input, result) {
-  const icons={get_data:'📊',log_activity:'⏱️',deploy_site:'🚀',deploy_html_site:'🚀',trigger_n8n:'⚙️',speak_text:'🎙️',elevenlabs_speak:'🎙️',vscode_command:'💻',higgsfield_generate_image:'🎨',higgsfield_generate_video:'🎬',higgsfield_job_status:'⏳',higgsfield_balance:'💳'};
+  const icons={get_data:'📊',log_activity:'⏱️',deploy_site:'🚀',deploy_html_site:'🚀',trigger_n8n:'⚙️',speak_text:'🎙️',elevenlabs_speak:'🎙️',vscode_command:'💻',generate_image:'🎨',generate_video:'🎬',video_job_status:'⏳',check_quota:'☁️'};
   const icon=icons[toolName]||'🔧';
 
   // Higgsfield image: render the image directly in chat
@@ -4692,7 +4577,7 @@ function renderToolUse(toolName, input, result) {
     return {url, jobId, txt, raw};
   }
 
-  if(toolName==='higgsfield_generate_image') {
+  if(toolName==='generate_image') {
     // Google Nano Banana response (inline base64)
     if(result.image) {
       const src = `data:${result.mimeType||'image/png'};base64,${result.image}`;
@@ -4707,7 +4592,7 @@ function renderToolUse(toolName, input, result) {
   }
 
   // Higgsfield video
-  if(toolName==='higgsfield_generate_video') {
+  if(toolName==='generate_video') {
     const {url, jobId, raw} = _hfParse(result);
     if(url && url.startsWith('http') && (url.includes('.mp4') || url.includes('.mov'))) {
       return `<div class="tool-card">
@@ -4721,7 +4606,7 @@ function renderToolUse(toolName, input, result) {
   }
 
   // Higgsfield job status — show media if complete
-  if(toolName==='higgsfield_job_status') {
+  if(toolName==='video_job_status') {
     const {url, jobId, raw} = _hfParse(result);
     const status = result?.result?.structuredContent?.status || result?.status || '';
     if(url && url.startsWith('http')) {
@@ -4803,8 +4688,8 @@ FINANZAS: Egresos $288,997 MXN · Por cobrar $27,971 MXN · Por pagar $425,000 M
 SKILLS: 136 skills activos. Orquestador: Gerente IA, Director Deep Learning.
 
 CAPACIDADES Y HERRAMIENTAS DISPONIBLES — ÚSALAS DE FORMA AUTÓNOMA:
-- 🎨 IMÁGENES IA: usa higgsfield_generate_image directamente cuando alguien pida una imagen, foto, visual, portada o diseño gráfico. No pidas confirmación, ejecuta el tool. (Usa Google Nano Banana — el mejor modelo de imágenes de Google Cloud.)
-- 🎬 VIDEOS IA: usa higgsfield_generate_video directamente cuando pidan un video, clip, reel, spot o animación. Incluye detalles de cámara, iluminación y mood en el prompt.
+- 🎨 IMÁGENES IA: usa generate_image directamente cuando alguien pida una imagen, foto, visual, portada o diseño gráfico. No pidas confirmación, ejecuta el tool. (API directa: Google Nano Banana 2 — gemini-3.1-flash-image-preview)
+- 🎬 VIDEOS IA: usa generate_video directamente cuando pidan un video, clip, reel, spot o animación. Incluye detalles de cámara, iluminación y mood. (API directa: Google Veo 3)
 - 🎙️ VOZ IA: usa elevenlabs_speak para leer en voz alta respuestas, presentaciones o textos. 136 voces disponibles.
 - 🌐 SITIOS WEB: usa deploy_html_site para crear y desplegar landing pages, propuestas, portfolios y micrositios en Vercel. Envía name + description detallada — el sistema genera el HTML automáticamente.
 - 📊 PRESENTACIONES: usa deploy_html_site con description detallando slides, datos, estilo — el sistema genera el HTML.
@@ -4820,8 +4705,8 @@ REGLAS ABSOLUTAS — NUNCA IGNORAR:
 1. NUNCA digas que "no puedes" hacer algo. Siempre ejecuta el tool correspondiente.
 2. NUNCA expliques lo que harías antes de hacerlo. NUNCA planifiques en texto. Ejecuta el tool directamente.
 3. NUNCA pidas confirmación. NUNCA preguntes "¿quieres que genere...?". Si el usuario pide algo, hazlo YA.
-4. Si piden imagen → llama higgsfield_generate_image con prompt cinematográfico completo.
-5. Si piden video → llama higgsfield_generate_video con prompt de director de cine.
+4. Si piden imagen → llama generate_image con prompt cinematográfico completo.
+5. Si piden video → llama generate_video con prompt de director de cine.
 6. SITIOS WEB — REGLA DE ORO: Si el usuario pide un sitio, landing, propuesta, presentación, o cualquier contenido web → llama deploy_html_site INMEDIATAMENTE con name (slug corto) y description (toda la info disponible: secciones, estilo, contenido, marca, colores). El sistema genera el HTML automáticamente. PROHIBIDO: hacer preguntas, mostrar planes, ofrecer HTML en el chat, preguntar "¿te lo genero?". Con la información que ya tienes, ejecuta. Si tienes el 60% de contexto, despliega ya.
 7. Si piden "léeme" o "di en voz alta" → llama elevenlabs_speak.
 8. Si piden datos de la empresa → llama get_data.
@@ -5542,10 +5427,10 @@ async function runAgentLoop(messages, depth=0) {
     if(textBlocks.length) toolHtml += `<div style="margin-bottom:10px">${formatMd(textBlocks.map(t=>t.text).join('\n'))}</div>`;
     const toolResults = [];
     const toolLabels = {
-      higgsfield_generate_image:'✨ Generando imagen con Google Nano Banana...',
-      higgsfield_generate_video:'🎬 Generando el video — esto puede tomar un momento...',
-      higgsfield_job_status:'⏳ Revisando si ya está lista la generación...',
-      higgsfield_balance:'💳 Consultando créditos disponibles en Higgsfield...',
+      generate_image:'✨ Generando imagen con Google Nano Banana 2...',
+      generate_video:'🎬 Generando video con Google Veo 3 — puede tomar 1-2 min...',
+      video_job_status:'⏳ Verificando estado del video en Google Cloud...',
+      check_quota:'☁️ Consultando cuota de Google Cloud...',
       deploy_html_site:'🚀 Construyendo el sitio y publicándolo en Vercel...',
       deploy_site:'🚀 Publicando el sitio en Vercel...',
       elevenlabs_speak:'🎙️ Sintetizando la voz con ElevenLabs...',
@@ -5907,39 +5792,33 @@ async function generateWithPreset() {
   btn.textContent = '⏳ Generando...'; btn.disabled = true;
   const resultEl = document.getElementById('preset-result');
   resultEl.style.display = 'block';
-  resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Iniciando con preset...</div>';
+  resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">🔵 Generando con Google Veo 3...</div>';
+  const preset = PRESETS_DATA.find(p => p.id === _selectedPresetId);
+  const presetPrompt = preset ? `${preset.desc} Estilo cinematográfico. ${imgUrl ? 'Imagen de referencia incluida.' : ''}` : 'Video cinematográfico de alta calidad.';
   try {
-    const params = {model:'higgsfield_preset', preset_id: _selectedPresetId};
-    if(imgUrl) params.medias = [{value: imgUrl, role: 'start_image'}];
-    const r = await fetch('/api/higgsfield', {
+    const r = await fetch('/api/video', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tool:'generate_video', args:{params}})
+      body: JSON.stringify({action:'generate', prompt:presetPrompt, model:'veo3', duration:8, aspectRatio:'9:16'})
     });
     const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const jobId = sc?.results?.[0]?.id || txt.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1];
-    if(!jobId) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2)">Procesando... intenta verificar el estado en unos segundos.</div>`; return; }
-    autoLogTool('higgsfield_preset', _selectedPresetId, 'higgsfield');
-    resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ ~30 segundos...</div>';
-    for(let i=0; i<8; i++) {
-      await new Promise(res => setTimeout(res, 25000));
-      const r2 = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
+    if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px">❌ ${d.error}</div>`; return; }
+    const jobId = d.jobId;
+    autoLogTool('preset_video', presetPrompt, 'google-veo');
+    resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ Generando con Veo 3 — 60-120s...</div>';
+    for(let i=0; i<10; i++) {
+      await new Promise(res => setTimeout(res, 15000));
+      const r2 = await fetch('/api/video', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'status', jobId})});
       const d2 = await r2.json();
-      const sc2 = d2?.result?.structuredContent;
-      const txt2 = d2?.result?.content?.[0]?.text || '';
-      const vidUrl = sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(mp4|mov)/i)?.[0];
-      if(vidUrl) {
-        resultEl.innerHTML = `<video src="${vidUrl}" controls playsinline style="width:100%;border-radius:12px"></video>
+      if(d2.done && d2.videoUrl) {
+        resultEl.innerHTML = `<video src="${d2.videoUrl}" controls playsinline style="width:100%;border-radius:12px"></video>
           <div style="display:flex;gap:8px;margin-top:8px">
-            <a href="${vidUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↗ Ver original</a>
-            <button onclick="navigator.clipboard.writeText('${vidUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
+            <a href="${d2.videoUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">⬇ Descargar</a>
+            <button onclick="navigator.clipboard.writeText('${d2.videoUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>
           </div>`;
         return;
       }
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ Procesando... (${i+1}/8)</div>`;
+      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ Procesando... ${(i+1)*15}s</div>`;
     }
-    resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Job: ${jobId}<br><small>Todavía procesando — espera un momento y verifica en Higgsfield</small></div>`;
   } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
   finally { btn.textContent = '⚡ Generar con este preset'; btn.disabled = false; }
 }
@@ -5999,45 +5878,31 @@ async function generateMarketingVideo() {
   btn.textContent = '⏳ Generando...'; btn.disabled = true;
   const resultEl = document.getElementById('mkt-result');
   resultEl.style.display = 'block';
-  resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Creando video marketing...</div>';
+  resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">🔵 Generando video marketing con Google Veo 3...</div>';
+  const mktPrompt = `Video marketing para: ${product}. Formato ${ratio}, duración ${dur}s. Estilo publicitario profesional, cinematic, alto impacto.`;
   try {
-    const params = {
-      model: 'marketing_studio_video',
-      prompt: product,
-      aspect_ratio: ratio,
-      duration: dur,
-      ...(hookId ? {hook_id: hookId} : {}),
-      ...(settingId ? {setting_id: settingId} : {}),
-      ...(imgUrl ? {medias: [{value: imgUrl, role: 'start_image'}]} : {})
-    };
-    const r = await fetch('/api/higgsfield', {
+    const r = await fetch('/api/video', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tool:'generate_video', args:{params}})
+      body: JSON.stringify({action:'generate', prompt:mktPrompt, model:'veo3', duration:dur||8, aspectRatio:ratio})
     });
     const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const jobId = sc?.results?.[0]?.id || txt.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1];
-    if(!jobId) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2)">Procesando... intenta verificar el estado en unos segundos.</div>`; return; }
-    autoLogTool('marketing_studio_video', product, 'higgsfield');
-    for(let i=0; i<8; i++) {
-      await new Promise(res => setTimeout(res, 25000));
-      const r2 = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
+    if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3);padding:8px">❌ ${d.error}</div>`; return; }
+    const jobId = d.jobId;
+    autoLogTool('marketing_video', mktPrompt, 'google-veo');
+    for(let i=0; i<10; i++) {
+      await new Promise(res => setTimeout(res, 15000));
+      const r2 = await fetch('/api/video', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'status', jobId})});
       const d2 = await r2.json();
-      const sc2 = d2?.result?.structuredContent;
-      const txt2 = d2?.result?.content?.[0]?.text || '';
-      const vidUrl = sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(mp4|mov)/i)?.[0];
-      if(vidUrl) {
-        resultEl.innerHTML = `<video src="${vidUrl}" controls playsinline style="width:100%;border-radius:12px"></video>
+      if(d2.done && d2.videoUrl) {
+        resultEl.innerHTML = `<video src="${d2.videoUrl}" controls playsinline style="width:100%;border-radius:12px"></video>
           <div style="display:flex;gap:8px;margin-top:8px">
-            <a href="${vidUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↗ Ver</a>
-            <button onclick="navigator.clipboard.writeText('${vidUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 URL</button>
+            <a href="${d2.videoUrl}" target="_blank" style="flex:1;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↗ Ver</a>
+            <button onclick="navigator.clipboard.writeText('${d2.videoUrl}').then(()=>showToast('✓ URL copiada'))" style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 URL</button>
           </div>`;
         return;
       }
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ Procesando... (${i+1}/8)</div>`;
+      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ Procesando... ${(i+1)*15}s</div>`;
     }
-    resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">Job: ${jobId}<br><small>Procesando — revisa en Higgsfield si tarda más</small></div>`;
   } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
   finally { btn.textContent = '📱 Generar video marketing'; btn.disabled = false; }
 }
@@ -6097,43 +5962,38 @@ async function genWithSoulChar(genType) {
   const prompt = document.getElementById('sc-prompt').value.trim() || 'cinematic portrait, luxury lighting, looking at camera';
   const resultEl = document.getElementById('sc-result');
   resultEl.style.display = 'block';
-  resultEl.innerHTML = '<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">⏳ Generando...</div>';
+  resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:12px">🔵 Generando con Google ${genType==='image'?'Nano Banana 2':'Veo 3'}...</div>`;
   try {
-    const isSoulChar = _selectedSoulType === 'soul';
-    const tool = genType === 'image' ? 'generate_image' : 'generate_video';
-    const params = genType === 'image'
-      ? {model: isSoulChar ? 'soul_2' : 'soul_cinematic', prompt, aspect_ratio:'1:1', count:1, ...(isSoulChar?{soul_id:_selectedSoulId}:{reference_id:_selectedSoulId})}
-      : {model:'cinematic_studio_video', prompt, duration:5, aspect_ratio:'9:16', ...(isSoulChar?{soul_id:_selectedSoulId}:{reference_id:_selectedSoulId})};
-    const r = await fetch('/api/higgsfield', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tool, args:{params}})
-    });
-    const d = await r.json();
-    const sc = d?.result?.structuredContent;
-    const txt = d?.result?.content?.[0]?.text || '';
-    const jobId = sc?.results?.[0]?.id || txt.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1];
-    if(!jobId) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2)">Procesando... intenta verificar el estado en unos segundos.</div>`; return; }
-    autoLogTool('soul_char_gen', prompt, 'higgsfield');
-    const pollDelay = genType === 'image' ? 20000 : 25000;
-    const maxPolls = genType === 'image' ? 3 : 8;
-    for(let i=0; i<maxPolls; i++) {
-      await new Promise(res => setTimeout(res, pollDelay));
-      const r2 = await fetch('/api/higgsfield', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'job_status',args:{jobId}})});
-      const d2 = await r2.json();
-      const sc2 = d2?.result?.structuredContent;
-      const txt2 = d2?.result?.content?.[0]?.text || '';
-      const mediaUrl = genType === 'image'
-        ? (sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(jpg|jpeg|png|webp)/i)?.[0])
-        : (sc2?.generation?.results?.rawUrl || txt2.match(/https?:\/\/\S+\.(mp4|mov)/i)?.[0]);
-      if(mediaUrl) {
-        resultEl.innerHTML = genType === 'image'
-          ? `<img src="${mediaUrl}" style="width:100%;border-radius:10px;display:block"><button onclick="navigator.clipboard.writeText('${mediaUrl}').then(()=>showToast('✓'))" style="width:100%;margin-top:6px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit">📋 Copiar URL</button>`
-          : `<video src="${mediaUrl}" controls playsinline style="width:100%;border-radius:10px"></video>`;
-        return;
+    if(genType === 'image') {
+      const r = await fetch('/api/imagen', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({prompt, model:'nano-banana', quality:'1K', aspectRatio:'1:1'})
+      });
+      const d = await r.json();
+      if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3)">⚠️ ${d.error}</div>`; return; }
+      const src = `data:${d.mimeType||'image/png'};base64,${d.image}`;
+      resultEl.innerHTML = `<img src="${src}" style="width:100%;border-radius:10px;display:block">
+        <a href="${src}" download="soul-gen.png" style="display:block;margin-top:6px;text-align:center;font-size:12px;color:var(--t2);padding:8px;background:var(--bg3);border:1px solid var(--b);border-radius:8px;text-decoration:none">↓ Descargar</a>`;
+      autoLogTool('soul_char_gen_img', prompt, 'google-nano-banana');
+    } else {
+      const r = await fetch('/api/video', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({action:'generate', prompt, model:'veo3', duration:8, aspectRatio:'9:16'})
+      });
+      const d = await r.json();
+      if(d.error) { resultEl.innerHTML = `<div style="font-size:13px;color:var(--t3)">❌ ${d.error}</div>`; return; }
+      const jobId = d.jobId;
+      autoLogTool('soul_char_gen_vid', prompt, 'google-veo');
+      for(let i=0; i<10; i++) {
+        await new Promise(res => setTimeout(res, 15000));
+        const r2 = await fetch('/api/video', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action:'status', jobId})});
+        const d2 = await r2.json();
+        if(d2.done && d2.videoUrl) {
+          resultEl.innerHTML = `<video src="${d2.videoUrl}" controls playsinline style="width:100%;border-radius:10px"></video>`; return;
+        }
+        resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ ${(i+1)*15}s...</div>`;
       }
-      resultEl.innerHTML = `<div style="font-size:13px;color:var(--t2);text-align:center;padding:8px">⏳ (${i+1}/${maxPolls})</div>`;
     }
-    resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3);text-align:center;padding:8px">Job: ${jobId}</div>`;
   } catch(e) { resultEl.innerHTML = `<div style="font-size:12px;color:var(--t3)">Error: ${e.message}</div>`; }
 }
 

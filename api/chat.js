@@ -128,11 +128,11 @@ function anthropicToolsToOpenAI(tools = []) {
 
 // App-side Gemini names → OpenRouter IDs
 const GEMINI_MAP = {
-  'gemini-3.5-flash':      'google/gemini-2.5-flash-preview',
+  'gemini-3.5-flash':      'google/gemini-2.5-flash',
   'gemini-3.1-flash-lite': 'google/gemini-flash-1.5',
-  'gemini-3-flash-preview':'google/gemini-2.5-flash-preview',
+  'gemini-3-flash-preview':'google/gemini-2.5-flash',
   'gemini-3-pro-preview':  'google/gemini-2.5-pro-preview',
-  'gemini-2.5-flash':      'google/gemini-2.5-flash-preview',
+  'gemini-2.5-flash':      'google/gemini-2.5-flash',
   'gemini-2.0-flash':      'google/gemini-2.0-flash',
 };
 
@@ -163,15 +163,15 @@ function smartRoute(body) {
 
   // Deep analysis → Sonnet
   if (/\b(análisis|analiza|estrategia|auditoría|finanzas|p&l|roi|métricas|kpi|seo técnico|reporte detallado)\b/.test(msg))
-    return 'anthropic/claude-sonnet-4.6';
+    return 'anthropic/claude-sonnet-4-6';
 
   // Writing / copy → Sonnet
   if (/\b(propuesta|presentación|email de|carta|copy|copywriting|storytelling|redacta)\b/.test(msg))
-    return 'anthropic/claude-sonnet-4.6';
+    return 'anthropic/claude-sonnet-4-6';
 
   // Images / visuals → Sonnet (tool calling)
   if (/\b(imagen|foto|infograf|visual|banner|poster|flyer|ilustrac|render|mockup|diseña|genera.*imag|crea.*imag|diseño visual)\b/.test(msg))
-    return 'anthropic/claude-sonnet-4.6';
+    return 'anthropic/claude-sonnet-4-6';
 
   // Default → Gemini 2.5 Flash (fast, free, capable)
   return 'google/gemini-2.5-flash-preview';
@@ -236,8 +236,8 @@ export default async function handler(req, res) {
       const shouldFallback = /can only afford|credits|not found|404|model.*unavailable|no.*endpoints/i.test(errMsg);
       if (shouldFallback) {
         const fbModel = modelRaw === CODEX_MODEL
-          ? 'anthropic/claude-sonnet-4.6'   // Codex falla → Sonnet (mismo nivel de calidad para código)
-          : 'anthropic/claude-haiku-4.5';   // Otros → Haiku
+          ? 'anthropic/claude-sonnet-4-6'   // Codex falla → Sonnet (mismo nivel de calidad para código)
+          : 'anthropic/claude-haiku-4-5';   // Otros → Haiku
         const fr = await fetch(OR_URL, {
           method: 'POST',
           headers: {

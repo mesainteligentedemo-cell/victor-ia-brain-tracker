@@ -876,6 +876,131 @@ body.light-mode .gh-sub{color:#3B82F6;letter-spacing:.06em}
 /* Brand: glass panel */
 .card,.crow,.proj-card,.scard,.nb,.model-pill{border-color:rgba(255,255,255,.08)!important;transition:border-color .2s,box-shadow .2s}
 .card:hover,.crow:hover,.proj-card:hover{border-color:rgba(59,130,246,.25)!important;box-shadow:0 0 0 1px rgba(59,130,246,.1)}
+
+/* ═══════════════════════════════════════════════════
+   VICTOR IA — Luxury UX v3.2 + Neural Background
+   Award Winner · Minimal Dark SaaS
+═══════════════════════════════════════════════════ */
+
+/* ── Neural animated background ── */
+#vib-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.vib-orb{position:absolute;border-radius:50%;will-change:transform;pointer-events:none}
+.vib-o1{
+  width:520px;height:520px;
+  background:radial-gradient(circle,rgba(59,130,246,.22) 0%,rgba(59,130,246,.06) 40%,transparent 65%);
+  top:-160px;left:-130px;filter:blur(80px);
+  animation:vibOrbDrift 22s ease-in-out infinite
+}
+.vib-o2{
+  width:420px;height:420px;
+  background:radial-gradient(circle,rgba(139,92,246,.2) 0%,rgba(139,92,246,.05) 40%,transparent 65%);
+  bottom:0px;right:-110px;filter:blur(70px);
+  animation:vibOrbDrift 28s ease-in-out infinite reverse 4s
+}
+.vib-o3{
+  width:340px;height:340px;
+  background:radial-gradient(circle,rgba(216,180,254,.16) 0%,rgba(216,180,254,.04) 40%,transparent 65%);
+  top:40%;left:18%;filter:blur(60px);
+  animation:vibOrbDrift 18s ease-in-out infinite 8s
+}
+@keyframes vibOrbDrift{
+  0%,100%{transform:translate(0,0)}
+  30%{transform:translate(55px,-40px)}
+  65%{transform:translate(-40px,60px)}
+}
+
+/* Neural SVG */
+.vib-net{position:absolute;inset:0;width:100%;height:100%}
+
+/* Transparent tab panes to reveal neural bg */
+#app{background:var(--bg)!important}
+.tab-pane{background:transparent!important}
+body.light-mode #vib-bg{display:none}
+body.light-mode .tab-pane{background:#F8F7F5!important}
+body.light-mode #app{background:#F8F7F5!important}
+
+/* ── CS tile hover glow lift ── */
+.cs-tile{transition:border-color .2s,box-shadow .24s,transform .24s}
+.cs-tile:hover{
+  border-color:rgba(59,130,246,.5)!important;
+  box-shadow:0 8px 36px rgba(59,130,246,.2)!important;
+  transform:translateY(-3px)
+}
+.cs-label{color:var(--t1)!important;font-weight:600;letter-spacing:-.01em}
+
+/* ── KPI card premium ── */
+.kpi{transition:border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.kpi::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,rgba(59,130,246,.75),transparent);
+  opacity:0;transition:opacity .3s
+}
+.kpi:hover{border-color:rgba(255,255,255,.22);box-shadow:0 6px 28px rgba(0,0,0,.55)}
+.kpi:hover::after{opacity:1}
+
+/* ── Project card lift ── */
+.proj-card{transition:border-color .2s,box-shadow .24s,transform .24s}
+.proj-card:hover{
+  border-color:rgba(59,130,246,.42)!important;
+  box-shadow:0 12px 44px rgba(59,130,246,.16)!important;
+  transform:translateY(-2.5px)
+}
+
+/* ── Row + card tap states ── */
+.crow{transition:border-color .15s,background .15s}
+.crow:hover{border-color:var(--b2);background:var(--bg3)}
+.card-tap{transition:opacity .15s,transform .15s,box-shadow .15s}
+.card-tap:hover{box-shadow:0 4px 22px rgba(0,0,0,.4);transform:translateY(-1.5px)}
+.scard{transition:border-color .2s,box-shadow .2s}
+.scard:hover{border-color:var(--b2);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+
+/* ── Empty state premium ── */
+.empty{padding:56px 24px 48px}
+.empty svg{margin:0 auto 18px;display:block;opacity:.25}
+.empty p{font-size:14px;line-height:1.75;font-weight:400;color:var(--t2)}
+
+/* ── Typography punch ── */
+.kpi-n{font-size:32px!important;font-weight:800!important;letter-spacing:-1.5px!important}
+.scard-n{font-size:26px!important;font-weight:800!important}
+.gh-title{font-size:30px!important}
+
+/* ── Sheet premium ── */
+.sheet{border-radius:28px 28px 0 0!important}
+.sheet-handle{width:44px;height:5px;background:rgba(255,255,255,.2)}
+.sheet-title{font-size:20px!important;font-weight:700;letter-spacing:-.4px}
+
+/* ── Input focus glow ── */
+.tinput:focus{
+  border-color:rgba(59,130,246,.65)!important;
+  box-shadow:0 0 0 4px rgba(59,130,246,.1)!important
+}
+
+/* ── Greeting entrance animation ── */
+.gh{animation:ghIn .55s ease both .05s}
+@keyframes ghIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CS tiles grid spacing ── */
+#cs-tiles-grid{padding:6px 16px 12px!important}
+#cs-tiles-grid .cs-tile{padding:16px 14px 14px;border-radius:17px}
+
+/* ── Scroll behavior ── */
+.sb-body{scroll-behavior:smooth}
+
+/* ── Pill active weight ── */
+.pill.on{font-weight:600}
+
+/* ── Credits pill ── */
+.credits{transition:border-color .15s,background .15s}
+.credits:hover{background:var(--bg3);border-color:var(--b2)}
+
+/* ── Model pill ── */
+.model-pill{transition:background .15s,border-color .15s}
+.model-pill:hover{background:var(--bg3);border-color:var(--b2)}
+
+/* ── FAB micro animation ── */
+.fab{transition:transform .18s,box-shadow .18s}
+.fab:hover{transform:scale(1.06);box-shadow:0 8px 32px rgba(255,255,255,.2)}
+
 </style>
 </head>
 <body>
@@ -940,6 +1065,45 @@ body.light-mode .gh-sub{color:#3B82F6;letter-spacing:.06em}
 </nav>
 
 <div id="app">
+<div id="vib-bg" aria-hidden="true">
+  <div class="vib-orb vib-o1"></div>
+  <div class="vib-orb vib-o2"></div>
+  <div class="vib-orb vib-o3"></div>
+  <svg class="vib-net" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M65,180 C130,145 165,125 215,120" stroke="rgba(59,130,246,.12)" stroke-width=".8"><animate attributeName="stroke-opacity" values=".08;.52;.08" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M215,120 C278,75 328,130 375,200" stroke="rgba(59,130,246,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".07;.44;.07" dur="11s" repeatCount="indefinite" begin="2s"/></path>
+    <path d="M65,180 C36,258 26,318 40,380" stroke="rgba(139,92,246,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".06;.36;.06" dur="13s" repeatCount="indefinite" begin="4s"/></path>
+    <path d="M215,120 C198,208 180,278 165,340" stroke="rgba(59,130,246,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".07;.42;.07" dur="10s" repeatCount="indefinite" begin="1s"/></path>
+    <path d="M375,200 C358,278 346,322 320,380" stroke="rgba(139,92,246,.09)" stroke-width=".65"><animate attributeName="stroke-opacity" values=".06;.34;.06" dur="12s" repeatCount="indefinite" begin="3s"/></path>
+    <path d="M40,380 C90,356 124,346 165,340" stroke="rgba(59,130,246,.09)" stroke-width=".65"><animate attributeName="stroke-opacity" values=".06;.32;.06" dur="8s" repeatCount="indefinite" begin="5s"/></path>
+    <path d="M165,340 C214,320 268,336 320,380" stroke="rgba(59,130,246,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".07;.44;.07" dur="9s" repeatCount="indefinite" begin="2.5s"/></path>
+    <path id="vn-path-eh" d="M165,340 C194,404 218,454 245,510" stroke="rgba(216,180,254,.13)" stroke-width=".85"><animate attributeName="stroke-opacity" values=".08;.52;.08" dur="7s" repeatCount="indefinite" begin="1.5s"/></path>
+    <path d="M320,380 C360,442 384,502 395,570" stroke="rgba(139,92,246,.09)" stroke-width=".65"><animate attributeName="stroke-opacity" values=".06;.36;.06" dur="14s" repeatCount="indefinite" begin="6s"/></path>
+    <path d="M80,540 C148,512 190,510 245,510" stroke="rgba(59,130,246,.09)" stroke-width=".65"><animate attributeName="stroke-opacity" values=".06;.34;.06" dur="10s" repeatCount="indefinite" begin="3.5s"/></path>
+    <path d="M245,510 C304,488 358,520 395,570" stroke="rgba(59,130,246,.09)" stroke-width=".65"><animate attributeName="stroke-opacity" values=".06;.32;.06" dur="11s" repeatCount="indefinite" begin="1s"/></path>
+    <path d="M80,540 C94,614 114,664 135,720" stroke="rgba(216,180,254,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".06;.4;.06" dur="9s" repeatCount="indefinite" begin="4.5s"/></path>
+    <path id="vn-path-hk" d="M245,510 C260,574 274,626 300,680" stroke="rgba(59,130,246,.1)" stroke-width=".7"><animate attributeName="stroke-opacity" values=".07;.42;.07" dur="8s" repeatCount="indefinite" begin="2s"/></path>
+    <path d="M135,720 C194,700 250,688 300,680" stroke="rgba(59,130,246,.08)" stroke-width=".6"><animate attributeName="stroke-opacity" values=".05;.3;.05" dur="12s" repeatCount="indefinite" begin="0s"/></path>
+    <path id="vn-path-ab" d="M65,180 C130,145 165,125 215,120" stroke="none" fill="none"/>
+    <circle cx="65" cy="180" r="2" fill="rgba(59,130,246,.4)"><animate attributeName="opacity" values=".25;.75;.25" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="215" cy="120" r="2.8" fill="rgba(59,130,246,.55)"><animate attributeName="opacity" values=".4;1;.4" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="375" cy="200" r="2" fill="rgba(139,92,246,.45)"><animate attributeName="opacity" values=".3;.78;.3" dur="7s" repeatCount="indefinite" begin="2s"/></circle>
+    <circle cx="40" cy="380" r="1.8" fill="rgba(59,130,246,.38)"><animate attributeName="opacity" values=".22;.65;.22" dur="8s" repeatCount="indefinite" begin="3s"/></circle>
+    <circle cx="165" cy="340" r="2.4" fill="rgba(59,130,246,.48)"><animate attributeName="opacity" values=".35;.85;.35" dur="6s" repeatCount="indefinite" begin="1s"/></circle>
+    <circle cx="320" cy="380" r="2" fill="rgba(139,92,246,.42)"><animate attributeName="opacity" values=".28;.72;.28" dur="9s" repeatCount="indefinite" begin="4s"/></circle>
+    <circle cx="80" cy="540" r="1.8" fill="rgba(59,130,246,.38)"><animate attributeName="opacity" values=".22;.65;.22" dur="7s" repeatCount="indefinite" begin="2s"/></circle>
+    <circle cx="245" cy="510" r="2.6" fill="rgba(216,180,254,.55)"><animate attributeName="opacity" values=".38;.92;.38" dur="5s" repeatCount="indefinite" begin="1.5s"/></circle>
+    <circle cx="395" cy="570" r="2" fill="rgba(139,92,246,.4)"><animate attributeName="opacity" values=".28;.7;.28" dur="10s" repeatCount="indefinite" begin="5s"/></circle>
+    <circle cx="135" cy="720" r="1.8" fill="rgba(59,130,246,.38)"><animate attributeName="opacity" values=".22;.65;.22" dur="8s" repeatCount="indefinite" begin="3.5s"/></circle>
+    <circle cx="300" cy="680" r="2.2" fill="rgba(59,130,246,.44)"><animate attributeName="opacity" values=".3;.78;.3" dur="6.5s" repeatCount="indefinite" begin="1s"/></circle>
+    <circle cx="215" cy="120" fill="none" stroke="rgba(59,130,246,.45)" stroke-width="1"><animate attributeName="r" from="4" to="36" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" from=".65" to="0" dur="5s" repeatCount="indefinite"/><animate attributeName="stroke-width" from="1.2" to=".2" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="165" cy="340" fill="none" stroke="rgba(216,180,254,.4)" stroke-width="1"><animate attributeName="r" from="4" to="30" dur="6s" repeatCount="indefinite" begin="1.7s"/><animate attributeName="opacity" from=".55" to="0" dur="6s" repeatCount="indefinite" begin="1.7s"/></circle>
+    <circle cx="245" cy="510" fill="none" stroke="rgba(59,130,246,.4)" stroke-width="1"><animate attributeName="r" from="4" to="32" dur="5.5s" repeatCount="indefinite" begin="3.4s"/><animate attributeName="opacity" from=".6" to="0" dur="5.5s" repeatCount="indefinite" begin="3.4s"/></circle>
+    <circle r="1.8" fill="rgba(59,130,246,.8)"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#vn-path-ab"/></animateMotion><animate attributeName="opacity" values="0;0;.85;.85;0;0" keyTimes="0;.05;.15;.85;.95;1" dur="8s" repeatCount="indefinite"/></circle>
+    <circle r="1.8" fill="rgba(216,180,254,.8)"><animateMotion dur="9s" repeatCount="indefinite" begin="3s"><mpath href="#vn-path-eh"/></animateMotion><animate attributeName="opacity" values="0;0;.8;.8;0;0" keyTimes="0;.05;.15;.85;.95;1" dur="9s" repeatCount="indefinite" begin="3s"/></circle>
+    <circle r="1.8" fill="rgba(139,92,246,.75)"><animateMotion dur="7.5s" repeatCount="indefinite" begin="6.5s"><mpath href="#vn-path-hk"/></animateMotion><animate attributeName="opacity" values="0;0;.75;.75;0;0" keyTimes="0;.05;.15;.85;.95;1" dur="7.5s" repeatCount="indefinite" begin="6.5s"/></circle>
+  </svg>
+</div>
 
   <!-- â•â•â•â• TAB: INICIO â•â•â•â• -->
   <div class="tab-pane active" id="t-home">
@@ -2831,8 +2995,8 @@ function renderHomeDashboard(view) {
       </div>
     </div>
     <div style="display:flex;gap:8px">
-      <div onclick="showSheet('m-log-activity');initActProjSelect()" style="flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;letter-spacing:.01em">+ Registrar</div>
-      <div onclick="switchTab('tracker',document.getElementById('nt-tracker'))" style="flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:12px;color:rgba(255,255,255,.6)">Ver tracker</div>
+      <div onclick="showSheet('m-log-activity');initActProjSelect()" style="flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:12px;font-weight:700;letter-spacing:.01em">¿Qué hice?</div>
+      <div onclick="switchTab('tracker',document.getElementById('nt-tracker'))" style="flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:12px;color:rgba(255,255,255,.6)">Ver todo</div>
       <div onclick="window.open('https://tracker.victor-ia.xyz','_blank')" style="background:rgba(255,255,255,.07);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:14px;color:rgba(255,255,255,.4)">â†—</div>
     </div>
   </div>`;
@@ -2841,7 +3005,7 @@ function renderHomeDashboard(view) {
   const kpiRow = `<div class="trk-kpi" style="margin-bottom:12px">
     <div class="kpi" onclick="switchTab('proyectos',document.getElementById('nt-proyectos'))" style="cursor:pointer">
       <div class="kpi-n">${activeProj.length}</div>
-      <div class="kpi-l">Proyectos live</div>
+      <div class="kpi-l">En producción</div>
       <div class="kpi-sub">${PROYECTOS.filter(p=>p.estado==='pendiente').length} pendientes</div>
     </div>
     <div class="kpi" onclick="switchTab('clientes',document.getElementById('nt-clientes'))" style="cursor:pointer">
@@ -2862,7 +3026,7 @@ function renderHomeDashboard(view) {
   </div>`;
 
   // â”€â”€ Quick actions â”€â”€
-  const quickActs = `<div class="sec" style="margin:0 0 10px">Acciones rÃ¡pidas</div>
+  const quickActs = `<div class="sec" style="margin:0 0 10px">¿Qué hacemos?</div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
     <div onclick="showScreen('s-chat')" class="card-tap" style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px 6px;text-align:center">
       <div style="margin-bottom:5px;display:flex;justify-content:center"><svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M4 3h16v12.5H13.5L10 20v-4.5H4V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 7l-2 4.5h3l-2 4.5" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:11px;font-weight:600">Chat IA</div>
@@ -2896,7 +3060,7 @@ function renderHomeDashboard(view) {
   let actFeedHtml = '';
   if(feedActs.length) {
     actFeedHtml+=`<div style="display:flex;align-items:center;justify-content:space-between;margin:${isDK?'0 0 10px':'16px 0 8px'}">
-      <span class="sec" style="margin:0">Actividad reciente</span>
+      <span class="sec" style="margin:0">Actividad de hoy</span>
       <span onclick="homePillClick('actividad')" style="font-size:12px;color:var(--t2);cursor:pointer">Ver todo</span>
     </div>
     <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:4px 14px">

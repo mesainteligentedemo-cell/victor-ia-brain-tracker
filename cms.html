@@ -206,6 +206,7 @@ input,select,textarea{font-family:var(--sans);outline:none}
   <div class="nav-item" onclick="nav('blog')"><span class="ico">✍️</span> Blog <span class="badge" id="nb-blog">0</span></div>
   <div class="nav-item" onclick="nav('media')"><span class="ico">🖼</span> Media</div>
   <div class="nav-item" onclick="nav('forms')"><span class="ico">📋</span> Formularios</div>
+  <div class="nav-item" onclick="nav('docs')"><span class="ico">📑</span> Documentos IA <span class="badge" id="nb-docs">0</span></div>
   <div class="nav-section">CRM</div>
   <div class="nav-item" onclick="nav('contacts')"><span class="ico">👥</span> Contactos <span class="badge" id="nb-contacts">0</span></div>
   <div class="nav-item" onclick="nav('pipeline')"><span class="ico">💼</span> Pipeline</div>
@@ -318,6 +319,23 @@ input,select,textarea{font-family:var(--sans);outline:none}
           <div class="card"><div class="card-title">Formularios guardados</div><div id="forms-list"></div></div>
           <div class="card" style="margin-top:14px"><div class="card-title">Envíos recientes</div><div id="form-responses" style="font-size:.72rem;color:var(--muted)">Sin envíos aún</div></div>
         </div>
+      </div>
+    </div>
+
+    <!-- DOCS IA -->
+    <div class="section" id="s-docs">
+      <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
+        <input id="docs-search" style="flex:1;background:rgba(255,255,255,.06);border:1px solid var(--rule);border-radius:7px;padding:8px 12px;color:var(--warm);font-size:.75rem" placeholder="Buscar documentos…" oninput="renderDocs(this.value)">
+        <button class="top-btn" onclick="renderDocs()" title="Actualizar">↻</button>
+        <button class="top-btn" onclick="docsImportFromBt()">⬆ Importar del Chat</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden" id="docs-table-wrap">
+        <table class="data-table"><thead><tr><th>Documento</th><th>Tipo</th><th>URL</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="docs-tbody"></tbody></table>
+      </div>
+      <div id="docs-empty" style="display:none;text-align:center;padding:60px 24px;color:var(--muted)">
+        <div style="font-size:2.5rem;margin-bottom:14px">📑</div>
+        <div style="font-size:.85rem;font-weight:500;margin-bottom:6px">Sin documentos generados aún</div>
+        <div style="font-size:.72rem">Desde el chat del Brain Tracker, pide una cotización, propuesta o presentación.<br>Aparecerán aquí automáticamente con opciones de edición y PDF.</div>
       </div>
     </div>
 
@@ -1216,6 +1234,187 @@ function dismissAI(fieldId) {
   const sugEl = document.getElementById('sug-' + fieldId);
   if (sugEl) { sugEl.classList.remove('open'); delete sugEl.dataset.suggestion; }
 }
+
+// ══════════════════════════════════════════════════════════
+// DOCUMENTOS IA — vib-docs registry
+// ══════════════════════════════════════════════════════════
+let _dvDoc = null;
+
+const _docTypeLabel = {
+  cotizacion:'💰 Cotización', propuesta:'📋 Propuesta', presupuesto:'💵 Presupuesto',
+  presentacion:'📊 Presentación', reporte:'📈 Reporte', pitch:'🎯 Pitch Deck', default:'📑 Documento'
+};
+
+function _escD(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderDocs(search=''){
+  const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+  const q=search.toLowerCase();
+  const filtered=q?docs.filter(d=>(d.title||'').toLowerCase().includes(q)||(d.type||'').toLowerCase().includes(q)):docs;
+  const tbody=document.getElementById('docs-tbody');
+  const empty=document.getElementById('docs-empty');
+  const wrap=document.getElementById('docs-table-wrap');
+  if(!filtered.length){tbody.innerHTML='';wrap.style.display='none';if(empty)empty.style.display='block';return;}
+  if(empty)empty.style.display='none';wrap.style.display='block';
+  tbody.innerHTML=filtered.map((d,i)=>{
+    const tl=_docTypeLabel[d.type]||_docTypeLabel.default;
+    const dt=d.date?new Date(d.date).toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}):'—';
+    const shortUrl=d.url?d.url.replace('https://','').slice(0,38)+(d.url.length>43?'…':''):'—';
+    return `<tr>
+      <td style="font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_escD(d.title||d.slug)}</td>
+      <td><span class="status-pill" style="background:rgba(255,170,23,.12);color:#FFAA17;border:1px solid rgba(255,170,23,.2)">${tl}</span></td>
+      <td><a href="${_escD(d.url||'#')}" target="_blank" style="color:var(--muted);font-size:.65rem;text-decoration:none">${_escD(shortUrl)}</a></td>
+      <td style="font-size:.65rem;color:var(--muted);white-space:nowrap">${dt}</td>
+      <td>
+        <div style="display:flex;gap:4px;flex-wrap:nowrap">
+          <button class="act-btn" onclick="openDocViewer(${i})">Ver</button>
+          <button class="act-btn" onclick="dvQuickPDF(${JSON.stringify(_escD(d.url||''))})">PDF</button>
+          <button class="act-btn danger" onclick="delDoc(${JSON.stringify(d.id||d.slug)})">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function delDoc(id){
+  if(!confirm('¿Eliminar este documento?'))return;
+  const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+  localStorage.setItem('vib-docs',JSON.stringify(docs.filter(d=>(d.id||d.slug)!==id)));
+  renderDocs();updateBadges();toast('Documento eliminado');
+}
+
+function docsImportFromBt(){
+  toast('Abre el Brain Tracker y genera documentos desde el chat — aparecerán aquí automáticamente.');
+}
+
+function openDocViewer(idx){
+  const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+  _dvDoc=docs[idx];if(!_dvDoc)return;
+  const viewer=document.getElementById('doc-viewer');
+  viewer.style.display='flex';
+  document.getElementById('dv-title').textContent=_dvDoc.title||'Documento';
+  const frame=document.getElementById('dv-frame');
+  if(_dvDoc.html){
+    frame.src=URL.createObjectURL(new Blob([_dvDoc.html],{type:'text/html'}));
+  } else if(_dvDoc.url){frame.src=_dvDoc.url;}
+  document.getElementById('dv-edit-panel').style.display='none';
+  frame.style.flex='1';frame.style.display='block';
+}
+
+function closeDocViewer(){document.getElementById('doc-viewer').style.display='none';_dvDoc=null;}
+function dvOpen(){if(_dvDoc?.url)window.open(_dvDoc.url,'_blank');}
+function dvQuickPDF(url){if(url)window.open(url,'_blank');}
+
+function dvPDF(){
+  if(!_dvDoc)return;
+  if(_dvDoc.html){
+    const url=URL.createObjectURL(new Blob([_dvDoc.html],{type:'text/html'}));
+    const w=window.open(url,'_blank');
+    setTimeout(()=>{try{w.print();}catch(e){}},1400);
+  } else if(_dvDoc.url){window.open(_dvDoc.url,'_blank');}
+}
+
+function dvEdit(){
+  if(!_dvDoc)return;
+  const ep=document.getElementById('dv-edit-panel');
+  ep.style.display='flex';ep.style.flexDirection='column';
+  document.getElementById('dv-html-editor').value=_dvDoc.html||'';
+}
+
+function dvCancelEdit(){document.getElementById('dv-edit-panel').style.display='none';}
+
+function dvSaveEdit(){
+  if(!_dvDoc)return;
+  const html=document.getElementById('dv-html-editor').value;
+  _dvDoc.html=html;
+  const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+  const idx=docs.findIndex(d=>(d.id||d.slug)===(_dvDoc.id||_dvDoc.slug));
+  if(idx!==-1){docs[idx].html=html;localStorage.setItem('vib-docs',JSON.stringify(docs));}
+  document.getElementById('dv-frame').src=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  document.getElementById('dv-edit-panel').style.display='none';
+  toast('✓ Cambios guardados');
+}
+
+async function dvRepublish(){
+  if(!_dvDoc?.html){toast('Sin HTML almacenado — ve al chat y regenera el documento.');return;}
+  toast('🚀 Republicando en Vercel...');
+  try{
+    const r=await fetch('/api/deploy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:_dvDoc.slug,html:_dvDoc.html})});
+    const d=await r.json();
+    if(d.url){
+      _dvDoc.url=d.url;
+      const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+      const idx=docs.findIndex(doc=>(doc.id||doc.slug)===(_dvDoc.id||_dvDoc.slug));
+      if(idx!==-1){docs[idx].url=d.url;localStorage.setItem('vib-docs',JSON.stringify(docs));}
+      toast('✅ Republicado: '+d.url);
+      renderDocs();
+    } else {toast('⚠️ '+(d.error||'Error al publicar'));}
+  } catch(e){toast('⚠️ '+e.message);}
+}
+
+// Update nav, updateBadges, and init to include docs
+const _origUpdateBadges=updateBadges;
+updateBadges=function(){
+  _origUpdateBadges();
+  const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+  const nb=document.getElementById('nb-docs');if(nb)nb.textContent=docs.length;
+};
+
+const _origNav=nav;
+nav=function(section){
+  _origNav(section);
+  const titles={...({dashboard:'Dashboard',pages:'Páginas',blog:'Blog',media:'Media',forms:'Formularios',contacts:'Contactos',pipeline:'Pipeline CRM',email:'Email Marketing',seo:'SEO',analytics:'Analytics',settings:'Ajustes',editor:'Editor'}),docs:'Documentos IA'};
+  if(section==='docs'){
+    document.getElementById('page-title').innerHTML='Documentos IA <small>Generados desde el chat</small>';
+    document.getElementById('create-btn').textContent='↻ Actualizar';
+    renderDocs();updateBadges();
+  }
+};
+
+// Handle URL params: ?tab=docs&doc=SLUG
+(function(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('tab')==='docs'||p.get('doc')){
+    setTimeout(()=>{
+      nav('docs');
+      const slug=p.get('doc');
+      if(slug){
+        const docs=JSON.parse(localStorage.getItem('vib-docs')||'[]');
+        const idx=docs.findIndex(d=>(d.id||d.slug)===decodeURIComponent(slug));
+        if(idx!==-1)setTimeout(()=>openDocViewer(idx),200);
+      }
+    },150);
+  }
+})();
 </script>
+
+<!-- DOC VIEWER OVERLAY -->
+<div id="doc-viewer" style="display:none;position:fixed;inset:0;z-index:900;background:var(--ink);flex-direction:column">
+  <div style="height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;background:var(--ink2);border-bottom:1px solid var(--rule);flex-shrink:0">
+    <button onclick="closeDocViewer()" style="background:rgba(255,255,255,.08);border:1px solid var(--rule);border-radius:7px;padding:6px 14px;color:var(--warm);font-size:.73rem;cursor:pointer;font-family:var(--sans)">← Cerrar</button>
+    <div id="dv-title" style="flex:1;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button onclick="dvOpen()" class="top-btn">🌐 Ver live</button>
+      <button onclick="dvPDF()" class="top-btn">⬇ PDF</button>
+      <button onclick="dvEdit()" class="top-btn">✏️ Editar HTML</button>
+      <button onclick="dvRepublish()" class="top-btn primary">🚀 Republicar</button>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;overflow:hidden">
+    <iframe id="dv-frame" style="flex:1;border:none;background:#fff"></iframe>
+    <div id="dv-edit-panel" style="display:none;width:420px;flex-shrink:0;border-left:1px solid var(--rule);flex-direction:column;overflow:hidden">
+      <div style="padding:11px 14px;border-bottom:1px solid var(--rule);font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+        <span>Editor HTML</span>
+        <button onclick="dvCancelEdit()" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.8rem">✕</button>
+      </div>
+      <textarea id="dv-html-editor" style="flex:1;background:var(--ink3);border:none;color:var(--warm);font-size:.7rem;padding:14px;font-family:monospace;resize:none;line-height:1.65;outline:none;overflow-y:auto;min-height:0"></textarea>
+      <div style="padding:10px 12px;border-top:1px solid var(--rule);display:flex;gap:8px;flex-shrink:0">
+        <button onclick="dvSaveEdit()" class="top-btn primary" style="flex:1">✓ Guardar cambios</button>
+        <button onclick="dvCancelEdit()" class="top-btn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

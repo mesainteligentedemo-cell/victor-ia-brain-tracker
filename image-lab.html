@@ -485,7 +485,21 @@ window.addEventListener('load', () => {
 
   document.addEventListener('keydown', onKey);
   renderAssets();
-  toast('Victor IA Image Lab listo ✦');
+
+  // Load image incoming from main app (chat → Editar button)
+  const _inImg = sessionStorage.getItem('vib-edit-img');
+  if (_inImg) {
+    sessionStorage.removeItem('vib-edit-img');
+    fabric.Image.fromURL(_inImg, img => {
+      const sc = Math.min(1, Math.min(canvas.getWidth(), canvas.getHeight()) / Math.max(img.width, img.height) * 0.85);
+      img.set({ left: canvas.getWidth()/2, top: canvas.getHeight()/2, originX:'center', originY:'center', scaleX:sc, scaleY:sc });
+      canvas.add(img); canvas.setActiveObject(img); canvas.renderAll();
+      nameObj(img); refreshLayers(); saveState();
+      toast('✓ Imagen cargada desde Victor IA Brain');
+    }, { crossOrigin: 'anonymous' });
+  } else {
+    toast('Victor IA Image Lab listo ✦');
+  }
 });
 
 function positionCanvas() {

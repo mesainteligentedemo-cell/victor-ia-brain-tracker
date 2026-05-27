@@ -1,11 +1,11 @@
-// Proxy: Browser → Vercel → Google Gemini (direct) | OpenRouter (Claude/others)
-// Gemini 3.5 Flash as default — images via Nano Banana 2, text via Gemini direct
+// Proxy: Browser → Vercel → OpenRouter (Claude/others)
+// Gemini directo eliminado permanentemente — thought_signature bug irresoluble
 
 export const config = { maxDuration: 60 };
 
 const OR_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const GEM_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 const FB_URL = 'https://firestore.googleapis.com/v1/projects/victor-ia-tracker/databases/(default)/documents';
+const CODEX_MODEL = 'openai/gpt-5.3-codex';
 
 const PLAN_TOKEN_LIMITS = {
   starter: 100000, pro: 1000000, agency: 5000000, enterprise: 99999999
@@ -41,7 +41,7 @@ async function incrementTokenUsage(uid, idToken, tokens) {
   }).catch(() => {});
 }
 
-// ─── OPENROUTER TRANSLATION (Anthropic ↔ OpenAI) ───
+// ─── ANTHROPIC ↔ OPENAI TRANSLATION ───
 
 function anthropicToOpenAI(body) {
   const messages = [];
@@ -76,6 +76,7 @@ function anthropicToOpenAI(body) {
       if (typeof m.content === 'string') {
         messages.push({ role: 'assistant', content: m.content });
       } else if (Array.isArray(m.content)) {
+        // Strip thinking blocks — not supported in OpenAI format
         const textBlocks = m.content.filter(c => c.type === 'text');
         const toolBlocks = m.content.filter(c => c.type === 'tool_use');
         if (toolBlocks.length) {
@@ -123,136 +124,22 @@ function anthropicToolsToOpenAI(tools = []) {
   }));
 }
 
-// ─── GEMINI DIRECT TRANSLATION (Anthropic ↔ Gemini) ───
-
-function anthropicToGemini(body) {
-  // Build tool-use-id → function-name map from history
-  const toolNameMap = {};
-  for (const m of body.messages || []) {
-    if (m.role === 'assistant' && Array.isArray(m.content)) {
-      for (const p of m.content) {
-        if (p.type === 'tool_use') toolNameMap[p.id] = p.name;
-      }
-    }
-  }
-
-  const contents = [];
-  for (const m of body.messages || []) {
-    const role = m.role === 'assistant' ? 'model' : 'user';
-    const parts = [];
-
-    if (typeof m.content === 'string') {
-      parts.push({ text: m.content });
-    } else if (Array.isArray(m.content)) {
-      for (const p of m.content) {
-        if (p.type === 'thinking') {
-          // Restore Gemini thought parts (required for thought_signature chain integrity)
-          parts.push({ text: p.thinking, thought: true });
-        } else if (p.type === 'text') {
-          parts.push({ text: p.text });
-        } else if (p.type === 'tool_use') {
-          const fc = { name: p.name, args: p.input || {} };
-          // Restore thought_signature — Gemini requires this when tool calls are in history
-          if (p.thought_signature) fc.thought_signature = p.thought_signature;
-          parts.push({ functionCall: fc });
-        } else if (p.type === 'tool_result') {
-          const fnName = toolNameMap[p.tool_use_id] || p.tool_use_id;
-          const resultVal = typeof p.content === 'string' ? p.content : JSON.stringify(p.content);
-          parts.push({ functionResponse: { name: fnName, response: { result: resultVal } } });
-        } else if (p.type === 'image') {
-          parts.push({ inlineData: { mimeType: p.source.media_type, data: p.source.data } });
-        }
-      }
-    }
-
-    if (parts.length) contents.push({ role, parts });
-  }
-
-  const systemInstruction = body.system
-    ? { parts: [{ text: body.system }] }
-    : undefined;
-
-  return { contents, systemInstruction };
-}
-
-function geminiToAnthropic(data, modelRaw) {
-  const candidate = data.candidates?.[0];
-  if (!candidate) return {
-    type: 'message', role: 'assistant',
-    content: [{ type: 'text', text: data.error?.message || 'Sin respuesta de Gemini' }],
-    stop_reason: 'end_turn',
-  };
-
-  const parts = candidate.content?.parts || [];
-  const content = [];
-  for (const p of parts) {
-    // Gemini thinking parts — preserve as Anthropic-style thinking blocks for round-trip fidelity
-    if (p.thought && p.text) {
-      content.push({ type: 'thinking', thinking: p.text });
-    } else if (p.text) {
-      content.push({ type: 'text', text: p.text });
-    }
-    if (p.functionCall) {
-      const tu = {
-        type: 'tool_use',
-        id: 'call_' + p.functionCall.name + '_' + Date.now(),
-        name: p.functionCall.name,
-        input: p.functionCall.args || {},
-      };
-      // thought_signature is required by Gemini when resending history — preserve it
-      if (p.functionCall.thought_signature) tu.thought_signature = p.functionCall.thought_signature;
-      content.push(tu);
-    }
-  }
-
-  const hasTool = content.some(c => c.type === 'tool_use');
-  const usage = data.usageMetadata || {};
-
-  return {
-    id: 'gemini-' + Date.now(),
-    type: 'message',
-    role: 'assistant',
-    content: content.length ? content : [{ type: 'text', text: '' }],
-    model: modelRaw,
-    stop_reason: hasTool ? 'tool_use' : 'end_turn',
-    usage: {
-      input_tokens: usage.promptTokenCount || 0,
-      output_tokens: usage.candidatesTokenCount || 0,
-    },
-  };
-}
-
-function anthropicToolsToGemini(tools = []) {
-  return [{
-    functionDeclarations: tools.map(t => ({
-      name: t.name,
-      description: t.description || '',
-      parameters: t.input_schema || { type: 'object', properties: {} },
-    })),
-  }];
-}
-
 // ─── SMART MODEL ROUTER ───
-// Priority: explicit model in request → keyword detection → default
 
-const ROUTE_TABLE = {
-  // Google direct (no OpenRouter markup)
-  default:      'gemini-3.5-flash',
-  fast:         'gemini-3.5-flash',
-  pro:          'gemini-3.5-pro',
-  // Via OpenRouter
-  code:         'anthropic/claude-sonnet-4-6',
-  writing:      'anthropic/claude-sonnet-4-6',
-  bestReason:   'anthropic/claude-opus-4-7',
+// App-side Gemini names → OpenRouter IDs
+const GEMINI_MAP = {
+  'gemini-3.5-flash':      'google/gemini-2.5-flash-preview',
+  'gemini-3.1-flash-lite': 'google/gemini-flash-1.5',
+  'gemini-3-flash-preview':'google/gemini-2.5-flash-preview',
+  'gemini-3-pro-preview':  'google/gemini-2.5-pro-preview',
+  'gemini-2.5-flash':      'google/gemini-2.5-flash-preview',
+  'gemini-2.0-flash':      'google/gemini-2.0-flash',
 };
 
 function smartRoute(body) {
   const requested = (body.model || '').trim();
 
-  // 1. Explicit model from frontend (agent.model field) — honor it
-  if (requested && requested !== 'auto') return requested;
-
-  // 2. Keyword detection on latest user message
+  // Extract user text for analysis (always needed)
   const lastUser = [...(body.messages || [])].reverse().find(m => m.role === 'user');
   const userText = typeof lastUser?.content === 'string'
     ? lastUser.content
@@ -262,38 +149,40 @@ function smartRoute(body) {
   const sys = (body.system || '').toLowerCase();
   const msg = userText.toLowerCase();
 
-  // Long context (>4000 chars total) → Pro for bigger window
-  const totalLen = (body.messages || []).reduce((n, m) => {
-    const t = typeof m.content === 'string' ? m.content : JSON.stringify(m.content);
-    return n + t.length;
-  }, 0);
-  if (totalLen > 8000) return ROUTE_TABLE.pro;
+  // Gemini model → map to real OpenRouter ID and honor directly
+  if (requested && GEMINI_MAP[requested]) return GEMINI_MAP[requested];
 
-  // Code / web development
-  if (/\b(html|css|javascript|typescript|python|sql|código|programar|función|componente|bug|api endpoint|script)\b/.test(msg) ||
-      /diseñador web|automatizaciones|código/.test(sys))
-    return ROUTE_TABLE.code;
+  // Explicit non-Gemini, non-auto model → honor it directly
+  if (requested && requested !== 'auto' && !/^gemini-/.test(requested)) return requested;
 
-  // Deep analysis / finance / SEO
-  if (/\b(análisis|analiza|estrategia|auditoría|finanzas|p&l|roi|métricas|kpi|seo técnico|reporte detallado)\b/.test(msg) ||
-      /cfo|seo specialist|deep learning/.test(sys))
-    return ROUTE_TABLE.pro;
+  // ══ REGLA ABSOLUTA: CÓDIGO → CODEX (solo para model=auto) ══
+  if (
+    /\b(html|css|javascript|js\b|jsx|tsx|typescript|python|sql|php|java|kotlin|swift|rust|go\b|nodejs|react|vue|angular|svelte|codigo|código|programar|función|funcion|componente|bug|fix\b|api\b|script|refactoriza|refactor|implementa|endpoint|backend|frontend|database|clase|module|modulo|test\b|tests|debug|json|fetch|webhook|automatiza|workflow|pipeline|algoritmo|regex|query|dockerfile|git\b|commit|npm|pip|package|deploy|servidor|server|express|fastapi|flask|django|laravel|nextjs|next\.js|vite|webpack|babel|tailwind|prisma|supabase|firebase|mongodb|postgres|mysql|redis|graphql|rest|crud|loop|array|objeto|variable|funcion|string|integer|boolean|import|export|const|let|var|async|await|promise|callback|hook|state|props|route|middleware|controller|service|repository)\b/.test(msg)
+    || /diseñador web|automatizaciones|código/.test(sys)
+  ) return CODEX_MODEL;
 
-  // Writing / copy — Claude wins on nuanced writing
-  if (/\b(propuesta|presentación|email de|carta|copy|copywriting|storytelling|discurso|redacta)\b/.test(msg) ||
-      /copywriter/.test(sys))
-    return ROUTE_TABLE.writing;
+  // Deep analysis → Sonnet
+  if (/\b(análisis|analiza|estrategia|auditoría|finanzas|p&l|roi|métricas|kpi|seo técnico|reporte detallado)\b/.test(msg))
+    return 'anthropic/claude-sonnet-4.6';
 
-  // 3. Default: Gemini 3.5 Flash — fast, free, great for most tasks
-  return ROUTE_TABLE.default;
+  // Writing / copy → Sonnet
+  if (/\b(propuesta|presentación|email de|carta|copy|copywriting|storytelling|redacta)\b/.test(msg))
+    return 'anthropic/claude-sonnet-4.6';
+
+  // Images / visuals → Sonnet (tool calling)
+  if (/\b(imagen|foto|infograf|visual|banner|poster|flyer|ilustrac|render|mockup|diseña|genera.*imag|crea.*imag|diseño visual)\b/.test(msg))
+    return 'anthropic/claude-sonnet-4.6';
+
+  // Default → Gemini 2.5 Flash (fast, free, capable)
+  return 'google/gemini-2.5-flash-preview';
 }
 
 // ─── MAIN HANDLER ───
 
 export default async function handler(req, res) {
+  if (req.method === 'GET') return res.status(200).json({ version: 'v3-openrouter-only', gemini: false });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  // ─── PLAN LIMIT CHECK ───
   const idToken = (req.headers['x-firebase-token'] || '').trim();
   const uid = (req.headers['x-user-uid'] || '').trim();
 
@@ -314,63 +203,16 @@ export default async function handler(req, res) {
   const body = req.body;
   const modelRaw = smartRoute(body);
 
-  // ─── GEMINI DIRECT PATH ───
-  const isGemini = /^gemini-/.test(modelRaw);
-  if (isGemini) {
-    const gemKey = process.env.GEMINI_API_KEY;
-    if (!gemKey) return res.status(500).json({ error: 'GEMINI_API_KEY no configurado' });
-
-    const { contents, systemInstruction } = anthropicToGemini(body);
-    const gemTools = body.tools?.length ? anthropicToolsToGemini(body.tools) : undefined;
-
-    const gemBody = {
-      contents,
-      ...(systemInstruction ? { systemInstruction } : {}),
-      ...(gemTools ? { tools: gemTools, toolConfig: { functionCallingConfig: { mode: 'AUTO' } } } : {}),
-      generationConfig: {
-        maxOutputTokens: body.max_tokens || 4096,
-        temperature: 1.0,
-      },
-    };
-
-    try {
-      const resp = await fetch(`${GEM_URL}/${modelRaw}:generateContent?key=${gemKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(gemBody),
-      });
-
-      const data = await resp.json();
-
-      if (data.error) {
-        return res.status(200).json({
-          type: 'message', role: 'assistant',
-          content: [{ type: 'text', text: `⚠️ Gemini: ${data.error.message}` }],
-          stop_reason: 'end_turn',
-        });
-      }
-
-      if (uid && idToken && data.usageMetadata) {
-        const total = (data.usageMetadata.promptTokenCount || 0) + (data.usageMetadata.candidatesTokenCount || 0);
-        if (total > 0) incrementTokenUsage(uid, idToken, total);
-      }
-
-      return res.status(200).json(geminiToAnthropic(data, modelRaw));
-    } catch (e) {
-      return res.status(500).json({ error: e.message });
-    }
-  }
-
-  // ─── OPENROUTER PATH (Claude, GPT, etc.) ───
   const key = process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(500).json({ error: 'No API key configured' });
 
-  const model = modelRaw.includes('/') ? modelRaw : `anthropic/${modelRaw}`;
   const messages = anthropicToOpenAI(body);
   const tools = body.tools?.length ? anthropicToolsToOpenAI(body.tools) : undefined;
 
   const orBody = {
-    model, max_tokens: body.max_tokens || 4096, messages,
+    model: modelRaw,
+    max_tokens: body.max_tokens || 4096,
+    messages,
     ...(tools ? { tools, tool_choice: 'auto' } : {}),
   };
 
@@ -389,9 +231,29 @@ export default async function handler(req, res) {
     const data = await resp.json();
 
     if (data.error) {
+      const errMsg = typeof data.error === 'string' ? data.error : (data.error?.message || '');
+      // Fallback: Codex fails → Claude Sonnet; other models fail → Haiku
+      const shouldFallback = /can only afford|credits|not found|404|model.*unavailable|no.*endpoints/i.test(errMsg);
+      if (shouldFallback) {
+        const fbModel = modelRaw === CODEX_MODEL
+          ? 'anthropic/claude-sonnet-4.6'   // Codex falla → Sonnet (mismo nivel de calidad para código)
+          : 'anthropic/claude-haiku-4.5';   // Otros → Haiku
+        const fr = await fetch(OR_URL, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${key}`,
+            'Content-Type': 'application/json',
+            'HTTP-Referer': 'https://victor-ia-brain-tracker.vercel.app',
+            'X-Title': 'Victor IA Brain Tracker',
+          },
+          body: JSON.stringify({ model: fbModel, max_tokens: body.max_tokens || 4096, messages: messages.slice(-6) }),
+        });
+        const fd = await fr.json();
+        if (!fd.error) return res.status(200).json(openAIToAnthropic(fd));
+      }
       return res.status(200).json({
         type: 'message', role: 'assistant',
-        content: [{ type: 'text', text: `⚠️ ${data.error.message}` }],
+        content: [{ type: 'text', text: `⚠️ ${errMsg}` }],
         stop_reason: 'end_turn',
       });
     }

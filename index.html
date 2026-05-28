@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
@@ -1001,9 +1001,85 @@ body.light-mode #app{background:#F8F7F5!important}
 .fab{transition:transform .18s,box-shadow .18s}
 .fab:hover{transform:scale(1.06);box-shadow:0 8px 32px rgba(255,255,255,.2)}
 
+/* ── CONVERSATION SIDEBAR ── */
+#conv-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199;opacity:0;pointer-events:none;transition:opacity .25s}
+#conv-overlay.open{opacity:1;pointer-events:all}
+#conv-sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--bg1);border-right:1px solid var(--b);z-index:200;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#conv-sidebar.open{transform:translateX(0)}
+.conv-header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--b);flex-shrink:0}
+.conv-header h2{font-size:14px;font-weight:700;color:var(--t1);margin:0}
+.conv-new-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+#conv-list{flex:1;overflow-y:auto;padding:8px}
+.conv-item{padding:12px;border-radius:10px;cursor:pointer;position:relative;margin-bottom:4px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.conv-item:hover{background:var(--bg2)}
+.conv-item-active{background:var(--bg2);border-color:rgba(59,130,246,.3)}
+.conv-title{font-size:13px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:20px}
+.conv-meta{font-size:11px;color:var(--t3);margin-top:3px}
+.conv-del{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--t3);cursor:pointer;font-size:12px;opacity:0;transition:opacity .15s;padding:4px}
+.conv-item:hover .conv-del{opacity:1}
+.conv-trigger{background:none;border:1px solid var(--b);border-radius:8px;padding:6px 10px;color:var(--t2);cursor:pointer;font-size:12px;display:flex;align-items:center;gap:5px;transition:border-color .15s,color .15s}
+.conv-trigger:hover{border-color:var(--accent);color:var(--accent)}
+
+
+/* ── ARTIFACT PANEL ── */
+#artifact-panel{position:fixed;inset:0;z-index:300;display:flex;align-items:stretch;pointer-events:none;opacity:0;transition:opacity .25s}
+#artifact-panel.open{opacity:1;pointer-events:all}
+#artifact-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+#artifact-container{position:relative;z-index:1;margin-left:auto;width:min(90vw,720px);background:var(--bg1);border-left:1px solid var(--b);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+#artifact-panel.open #artifact-container{transform:translateX(0)}
+.artifact-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--b);flex-shrink:0}
+.artifact-hd-left{display:flex;align-items:center;gap:8px}
+.artifact-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:var(--accent);background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);padding:2px 7px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+.artifact-title{font-size:13px;font-weight:600;color:var(--t1)}
+.artifact-close{background:none;border:1px solid var(--b);border-radius:8px;padding:5px 9px;color:var(--t2);cursor:pointer;font-size:13px;transition:border-color .15s}
+.artifact-close:hover{border-color:var(--accent)}
+.artifact-tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--b);flex-shrink:0}
+.artifact-tab{padding:6px 12px;font-size:12px;font-weight:600;color:var(--t3);cursor:pointer;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:none;transition:color .15s}
+.artifact-tab.on{color:var(--t1);background:var(--bg2);border-color:var(--b)}
+#artifact-body{flex:1;overflow:hidden;position:relative}
+#artifact-iframe{width:100%;height:100%;border:none;background:#fff}
+#artifact-code-view{width:100%;height:100%;overflow:auto;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:#e2e8f0;white-space:pre-wrap;word-break:break-all;display:none}
+.preview-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:7px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;transition:background .15s}
+.preview-btn:hover{background:rgba(59,130,246,.22)}
+.preview-btn svg{flex-shrink:0}
 </style>
 </head>
 <body>
+<!-- ARTIFACT PANEL (like Claude) -->
+<div id="artifact-panel">
+  <div id="artifact-overlay" onclick="closeArtifact()"></div>
+  <div id="artifact-container">
+    <div class="artifact-hd">
+      <div class="artifact-hd-left">
+        <span class="artifact-badge">Artifact</span>
+        <span class="artifact-title" id="artifact-label">Preview</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="artifact-close" onclick="artifactTab('code')">Ver código</button>
+        <button class="artifact-close" onclick="closeArtifact()">✕</button>
+      </div>
+    </div>
+    <div class="artifact-tabs">
+      <div class="artifact-tab on" id="atab-preview" onclick="artifactTab('preview')">Preview</div>
+      <div class="artifact-tab" id="atab-code" onclick="artifactTab('code')">Código</div>
+    </div>
+    <div id="artifact-body">
+      <iframe id="artifact-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <div id="artifact-code-view"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONVERSATION SIDEBAR -->
+<div id="conv-overlay" onclick="closeConvSidebar()"></div>
+<div id="conv-sidebar">
+  <div class="conv-header">
+    <h2>Conversaciones</h2>
+    <button class="conv-new-btn" onclick="convNew()">+ Nueva</button>
+  </div>
+  <div id="conv-list"></div>
+</div>
 
 
 <!-- Brand identity overlays -->
@@ -1213,6 +1289,7 @@ body.light-mode #app{background:#F8F7F5!important}
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="model-pill" onclick="showSheet('m-agent-select')"><div class="mpd"></div><span id="chat-agent-pill"><svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M4.2 8C2.8 7.3 2 6.3 2 5.2 2 3.7 3.4 2.5 5 2.5c.6 0 1.2.2 1.7.5.5-.3 1.1-.5 1.7-.5C10 2.5 11.5 3.7 11.5 5.2c0 1.1-.8 2.1-2.2 2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4.2 8c-.5.8-.5 1.7 0 2.4C4.9 11.4 6 11.5 7 11.5s2.1-.1 2.8-1.1c.5-.7.5-1.6 0-2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="7" r="1.3" fill="#3B82F6"/></svg>Super Agente</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <button class="conv-trigger" onclick="openConvSidebar()"><svg width="13" height="13" fill="none" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="5.5" width="7" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="10" width="9" height="2" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Historial</button>
       <div class="nb" onclick="clearChat()"><svg width="16" height="16" fill="none"><path d="M3 6h10M8 6V3M5 6l.5 8h5l.5-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="msgs" id="chat-msgs"></div>
@@ -1384,10 +1461,10 @@ body.light-mode #app{background:#F8F7F5!important}
       </div>
       <div class="studio-sec">Creative Suite</div>
       <div class="studio-grid">
-        <div class="stile" onclick="window.open('/studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M19 4l5 5-14 14H5v-5L19 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 6l5 5" stroke="currentColor" stroke-width="1" opacity=".3"/><path d="M21 8l2 2" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="st-title">Studio</div><div class="st-sub">Web · Slides · PDF · Copy IA</div></div>
-        <div class="stile" onclick="window.open('/image-lab','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="8" width="22" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="16" r="5" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="16" r="2.5" fill="#3B82F6" opacity=".4"/><path d="M10 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="21.5" cy="11.5" r="2" fill="#3B82F6" opacity=".85"/></svg></div><div class="st-title">Image Lab</div><div class="st-sub">Editor · Canvas · IA visual</div></div>
-        <div class="stile" onclick="window.open('/video-studio','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="11" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22v5H3z" fill="currentColor" opacity=".07"/><path d="M7 11V7l3.5 4M14 11V7l3.5 4M21 11V7l3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18l7 3.5-7 3.5V18z" fill="#3B82F6" opacity=".9"/></svg></div><div class="st-title">Video Studio</div><div class="st-sub">Timeline · Color · Export</div></div>
-        <div class="stile" onclick="window.open('/cms','_self')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="15" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#3B82F6" opacity=".2" stroke="#3B82F6" stroke-width="1.4"/><path d="M18 20.5h4M18 18h4" stroke="#3B82F6" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></div><div class="st-title">CMS Enterprise</div><div class="st-sub">Páginas · CRM · SEO · Email</div></div>
+        <div class="stile" onclick="window.open('/studio','_blank')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M19 4l5 5-14 14H5v-5L19 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M17 6l5 5" stroke="currentColor" stroke-width="1" opacity=".3"/><path d="M21 8l2 2" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="st-title">Studio</div><div class="st-sub">Web · Slides · PDF · Copy IA</div></div>
+        <div class="stile" onclick="window.open('/image-lab','_blank')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="8" width="22" height="16" rx="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="16" r="5" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="16" r="2.5" fill="#3B82F6" opacity=".4"/><path d="M10 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="21.5" cy="11.5" r="2" fill="#3B82F6" opacity=".85"/></svg></div><div class="st-title">Image Lab</div><div class="st-sub">Editor · Canvas · IA visual</div></div>
+        <div class="stile" onclick="window.open('/video-studio','_blank')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="11" width="22" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 11h22v5H3z" fill="currentColor" opacity=".07"/><path d="M7 11V7l3.5 4M14 11V7l3.5 4M21 11V7l3.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 18l7 3.5-7 3.5V18z" fill="#3B82F6" opacity=".9"/></svg></div><div class="st-title">Video Studio</div><div class="st-sub">Timeline · Color · Export</div></div>
+        <div class="stile" onclick="window.open('/cms','_blank')" style="border-color:rgba(255,255,255,.25)"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="15" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="15" y="15" width="10" height="10" rx="2" fill="#3B82F6" opacity=".2" stroke="#3B82F6" stroke-width="1.4"/><path d="M18 20.5h4M18 18h4" stroke="#3B82F6" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg></div><div class="st-title">CMS Enterprise</div><div class="st-sub">Páginas · CRM · SEO · Email</div></div>
       </div>
       <div class="studio-sec">Video & Imagen IA</div>
       <div class="studio-grid">
@@ -1500,7 +1577,7 @@ body.light-mode #app{background:#F8F7F5!important}
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1>Archivos IA</h1>
+      <h1>Biblioteca</h1>
       <div class="nb" onclick="clearArchivos()" title="Limpiar todo"><svg width="16" height="16" fill="none"><path d="M3 6h10M8 6V3M5 6l.5 8h5l.5-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div style="display:flex;gap:6px;padding:8px 16px;overflow-x:auto;flex-shrink:0" id="archivos-filters">
@@ -1523,31 +1600,6 @@ body.light-mode #app{background:#F8F7F5!important}
     </div>
     <div class="sb-body" id="planes-body"></div>
   </div>
-</div><!-- /app -->
-
-<!-- SPLIT DRAG HANDLE (desktop only) -->
-<div id="split-handle" title="Arrastra para redimensionar"></div>
-
-<!-- LASER REVEAL OVERLAY -->
-<div id="laser-overlay" class="hidden">
-  <div class="laser-header">
-    <div class="laser-title"><span class="laser-dot"></span><span id="laser-title-text">Generando sitio...</span></div>
-    <button class="laser-close" id="laser-close-btn" onclick="closeLaserOverlay()" style="display:none">âœ•</button>
-  </div>
-  <div id="laser-quick-actions" style="display:none;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.06);gap:6px;flex-wrap:wrap;flex-shrink:0"></div>
-  <div class="laser-stage">
-    <div class="laser-narrative" id="laser-narrative"></div>
-    <div class="laser-iframe-wrap" id="laser-wrap">
-      <iframe id="laser-iframe" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
-    </div>
-    <div class="laser-beam" id="laser-beam"></div>
-  </div>
-  <div class="laser-status"><span class="laser-dot" style="width:6px;height:6px"></span><span class="laser-status-text" id="laser-status-text">Iniciando...</span></div>
-  <div class="laser-footer">
-    <button class="laser-btn" id="laser-open-btn" onclick="window.open(window._laserUrl,'_blank')">ðŸŒ Abrir</button>
-    <button class="laser-btn laser-btn-primary" id="laser-deploy-btn">ðŸš€ Publicar</button>
-  </div>
-</div>
 
   <!-- â•â•â•â• PUSH: CRM PIPELINE â•â•â•â• -->
   <div class="screen" id="s-crm">
@@ -1615,6 +1667,32 @@ body.light-mode #app{background:#F8F7F5!important}
     <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">â†</button><h1>Organigrama IA</h1></div>
     <div style="flex:1;overflow-y:auto;padding:16px" id="org-body"></div>
   </div>
+
+</div><!-- /app -->
+
+<!-- SPLIT DRAG HANDLE (desktop only) -->
+<div id="split-handle" title="Arrastra para redimensionar"></div>
+
+<!-- LASER REVEAL OVERLAY -->
+<div id="laser-overlay" class="hidden">
+  <div class="laser-header">
+    <div class="laser-title"><span class="laser-dot"></span><span id="laser-title-text">Generando sitio...</span></div>
+    <button class="laser-close" id="laser-close-btn" onclick="closeLaserOverlay()" style="display:none">âœ•</button>
+  </div>
+  <div id="laser-quick-actions" style="display:none;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.06);gap:6px;flex-wrap:wrap;flex-shrink:0"></div>
+  <div class="laser-stage">
+    <div class="laser-narrative" id="laser-narrative"></div>
+    <div class="laser-iframe-wrap" id="laser-wrap">
+      <iframe id="laser-iframe" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>
+    <div class="laser-beam" id="laser-beam"></div>
+  </div>
+  <div class="laser-status"><span class="laser-dot" style="width:6px;height:6px"></span><span class="laser-status-text" id="laser-status-text">Iniciando...</span></div>
+  <div class="laser-footer">
+    <button class="laser-btn" id="laser-open-btn" onclick="window.open(window._laserUrl,'_blank')">ðŸŒ Abrir</button>
+    <button class="laser-btn laser-btn-primary" id="laser-deploy-btn">ðŸš€ Publicar</button>
+  </div>
+</div>
 
 <!-- â•â•â•â• SHEETS / MODALS â•â•â•â• -->
 <div class="overlay" id="m-model" onclick="closeSheet(this)">
@@ -7207,8 +7285,8 @@ async function _vidChainedPipeline(uid, finalPrompt, model, ar, quality, totalDu
     if(segUrls.length === 1) {
       resEl.innerHTML = '<video src="'+segUrls[0]+'" controls playsinline style="width:100%;border-radius:10px;margin-top:8px;max-height:320px" preload="metadata"></video>'
         + '<div style="display:flex;gap:6px;margin-top:8px">'
-        + '<button onclick="_vidForceDownload(''+segUrls[0]+'')" style="flex:1;background:#6eb4ff;color:#111;border:none;border-radius:10px;padding:9px 8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">↓ Descargar</button>'
-        + '<button onclick="_vidShare(''+segUrls[0]+'')" style="flex:1;background:var(--bg3);color:var(--t1);border:1px solid var(--b);border-radius:10px;padding:9px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">↑ Compartir</button>'
+        + '<button onclick="_vidForceDownload(\''+segUrls[0]+'\')" style="flex:1;background:#6eb4ff;color:#111;border:none;border-radius:10px;padding:9px 8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">↓ Descargar</button>'
+        + '<button onclick="_vidShare(\''+segUrls[0]+'\')" style="flex:1;background:var(--bg3);color:var(--t1);border:1px solid var(--b);border-radius:10px;padding:9px 8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">↑ Compartir</button>'
         + '</div>';
     } else {
       resEl.innerHTML = _vidSeamlessPlayer(uid, segUrls);
@@ -9305,6 +9383,17 @@ const _ED_PRESETS=_ED_FILT;
 
 // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CHAT â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 function getSysPrompt() {
+
+  // ── APP CONTEXT ──
+  const _vProjs = JSON.parse(localStorage.getItem('vib-proyectos')||'[]');
+  const _vCrm = JSON.parse(localStorage.getItem('vib-crm-v2')||'{"contacts":[],"deals":[]}');
+  const _vActs = JSON.parse(localStorage.getItem('vib-actividades')||'[]');
+  const _today = new Date(); const _todayStr = _today.toISOString().slice(0,10);
+  const _actsHoy = _vActs.filter(a => (a.date||'').slice(0,10) === _todayStr);
+  const _projs = _vProjs.filter(p => p.status === 'live' || p.status === 'activo').map(p=>p.name||p.title||'').filter(Boolean);
+  const _contacts = (_vCrm.contacts||[]).slice(0,5).map(c=>c.name||'').filter(Boolean);
+  const _ctxLine = `\n\nCONTEXTO DEL WORKSPACE (datos reales del usuario):\n- Proyectos activos: ${_projs.length ? _projs.join(', ') : 'ninguno'}\n- Pipeline CRM: ${(_vCrm.contacts||[]).length} contactos, ${(_vCrm.deals||[]).length} deals${_contacts.length ? ' (' + _contacts.join(', ') + ')' : ''}\n- Actividades hoy: ${_actsHoy.length}\n- Hora actual: ${_today.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}`;
+
   const base = `Eres Victor IA Brain, el asistente ejecutivo de ${CFG.agencyName||'Victor IA'} â€” agencia de inteligencia artificial de lujo en México. Responde siempre en español de México, de manera directa y concisa. El usuario se llama ${CFG.userName||'Victor'}.
 
 â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
@@ -9399,7 +9488,7 @@ REGLAS ABSOLUTAS:
 10. Español MX. Tono ejecutivo, directo, alta performance.
 11. ANTI-PATRÃ“N PROHIBIDO: "¿Te lo preparo?", "¿Procedo?", "¿Quieres que genere?". Si sabes qué hacer, HAZLO.
 12. POST-EJECUCIÃ“N: NO hagas listas de lo que incluye. NO describas el resultado. Máximo una línea. "Listo âœ“" es suficiente.${CFG.customSysPrompt ? '\n\nINSTRUCCIONES ADICIONALES: '+CFG.customSysPrompt : ''}`;
-  return base;
+  return base + _ctxLine;
 }
 // SYS_PROMPT is now dynamic via getSysPrompt()
 
@@ -9483,7 +9572,7 @@ function formatMd(t) {
 }
 
 function detectPlan(text) {
-  const q = text.toLowerCase().normalize('NFD').replace(/[Ì€-Í¯]/g,'');
+  const q = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const plans = [
     {
       match: /imagen|foto|visual|portada|banner|ilustrac|diseño grafi|render|photograph/,
@@ -9831,7 +9920,7 @@ function removeAttachedImage() {
 }
 
 function offlineChat(text) { return ''; // deprecated
-  const q = text.toLowerCase().normalize('NFD').replace(/[Ì€-Í¯]/g,'');
+  const q = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const today = new Date();
   const todayStr = today.toDateString();
   const actHoy = ACTIVIDADES.filter(a => new Date(a.ts).toDateString() === todayStr);
@@ -10488,7 +10577,8 @@ async function sendChat() {
     // Media fast path â€” just the current message, no history â†’ avoids context overflow
     const _isMedia = /\b(genera|crea|haz|produce|diseña|make|create|filma)\b.{0,40}\b(imagen|foto|image|photo|ilustración|póster|poster|banner|flyer|video|clip|spot|reel|comercial)\b|\b(imagen|foto|video|clip)\b.{0,25}\b(para|de|del|con|del)\b/i.test(text);
     const _ctx = _isMedia ? chatHistory.slice(-2) : chatHistory.slice(-10);
-    await runAgentLoop(_ctx);
+    const _useStream = !CFG.apiKey && !_isMedia && !_needsTools(text);
+    if(_useStream) { await runStreamingResponse(_ctx); } else { await runAgentLoop(_ctx); }
   } catch(e) {
     console.error('sendChat error:', e);
     showToast('âš ï¸ Error: ' + (e?.message || 'desconocido'));
@@ -10706,11 +10796,13 @@ function finishResponse(content, toolHtml='') {
   const bub = div.querySelector('.bub');
   if(hasText && bub) {
     streamText(bub, content, () => {
+      convSave();
       _resetSendBtn();
       if(CFG.autoTTS) autoPlayTTS(content);
       else _onTTSDone(); // sin TTS â†’ reactiva mic directamente
     });
   } else {
+    convSave();
     _resetSendBtn();
     if(CFG.autoTTS && hasText) autoPlayTTS(content);
     else _onTTSDone();
@@ -11798,6 +11890,261 @@ function obBack() {
     document.addEventListener('DOMContentLoaded', applyHash);
   } else { applyHash(); }
 })();
+
+// ── CONVERSATIONS ──────────────────────────────────────────────────
+let convId = null;
+
+function convSave() {
+  if(!chatHistory.length) return;
+  const convs = JSON.parse(localStorage.getItem('vib-convs') || '[]');
+  const firstMsg = chatHistory[0];
+  const title = (typeof firstMsg.content === 'string' ? firstMsg.content : 'Conversacion').slice(0, 50);
+  const now = Date.now();
+  if(convId) {
+    const idx = convs.findIndex(c => c.id === convId);
+    if(idx >= 0) {
+      convs[idx] = { ...convs[idx], messages: [...chatHistory], updatedAt: now };
+    } else {
+      convs.unshift({ id: convId, title, createdAt: now, updatedAt: now, messages: [...chatHistory] });
+    }
+  } else {
+    convId = 'c-' + now;
+    convs.unshift({ id: convId, title, createdAt: now, updatedAt: now, messages: [...chatHistory] });
+  }
+  localStorage.setItem('vib-convs', JSON.stringify(convs.slice(0, 100)));
+  renderConvList();
+}
+
+function convLoad(id) {
+  const convs = JSON.parse(localStorage.getItem('vib-convs') || '[]');
+  const c = convs.find(x => x.id === id);
+  if(!c) return;
+  convId = c.id;
+  chatHistory.length = 0;
+  c.messages.forEach(m => chatHistory.push(m));
+  renderChatMessages();
+  closeConvSidebar();
+}
+
+function convNew() {
+  convId = null;
+  chatHistory.length = 0;
+  renderChatMessages();
+  closeConvSidebar();
+}
+
+function convDelete(id, e) {
+  e && e.stopPropagation();
+  const convs = JSON.parse(localStorage.getItem('vib-convs') || '[]').filter(c => c.id !== id);
+  localStorage.setItem('vib-convs', JSON.stringify(convs));
+  if(convId === id) convNew();
+  renderConvList();
+}
+
+function openConvSidebar() {
+  document.getElementById('conv-sidebar').classList.add('open');
+  document.getElementById('conv-overlay').classList.add('open');
+  renderConvList();
+}
+
+function closeConvSidebar() {
+  document.getElementById('conv-sidebar').classList.remove('open');
+  document.getElementById('conv-overlay').classList.remove('open');
+}
+
+function renderConvList() {
+  const list = document.getElementById('conv-list');
+  if(!list) return;
+  const convs = JSON.parse(localStorage.getItem('vib-convs') || '[]');
+  if(!convs.length) {
+    list.innerHTML = '<div style="color:var(--t3);font-size:13px;padding:20px;text-align:center">Sin conversaciones aun</div>';
+    return;
+  }
+  list.innerHTML = convs.map(c => {
+    const active = c.id === convId ? 'conv-item-active' : '';
+    const d = new Date(c.updatedAt);
+    const dateStr = d.toLocaleDateString('es-MX', {month:'short', day:'numeric'});
+    return `<div class="conv-item ${active}" onclick="convLoad('${c.id}')">
+      <div class="conv-title">${escHtml(c.title)}</div>
+      <div class="conv-meta">${dateStr} · ${c.messages.length} msgs</div>
+      <button class="conv-del" onclick="convDelete('${c.id}',event)">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+// ── END CONVERSATIONS ───────────────────────────────────────────────
+// ── REAL SSE STREAMING ──
+async function runStreamingResponse(messages) {
+  const _sys = getSysPrompt();
+  const agentSys = activeAgent.sys ? _sys + '\n\nROL ACTIVO: ' + activeAgent.sys : _sys;
+  const loopModel = activeAgent.model || CFG.model || 'gemini-3.5-flash';
+  const loopTokens = CFG.maxTokens || 4096;
+
+  // Cleanup thinking bubble
+  _progStop('thinking','thinking-bar','thinking-pct');
+  const tb = document.getElementById('thinking-bubble');
+  if(tb) tb.remove();
+
+  // Create bubble immediately
+  const msgs = document.getElementById('chat-msgs');
+  const label = getModelLabel();
+  const bubId = 'sb-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'ma';
+  div.innerHTML = `
+    <div class="ma-hd">
+      <div class="av"><svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M5.5 10.5C3.8 9.7 3 8.5 3 7 3 5.2 4.5 4 6.5 4c.8 0 1.5.2 2 .6.5-.4 1.2-.6 2-.6C12.5 4 14 5.2 14 7c0 1.5-.8 2.7-2.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5.5 10.5c-.6 1-.6 2.1 0 3C6.3 14.6 7.5 15 9 15s2.7-.4 3.5-1.5c.6-.9.6-2 0-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="1.8" fill="#3B82F6"/></svg></div>
+      <span style="font-size:13px;font-weight:600">${activeAgent.name||'Victor IA Brain'}</span>
+      <span class="atag">${label}</span>
+    </div>
+    <div class="bub" id="${bubId}"><div class="stream-text-body"><span class="stream-cursor"></span></div></div>
+  `;
+  if(msgs) { msgs.appendChild(div); msgs.scrollTop = msgs.scrollHeight; }
+  const textContainer = div.querySelector('.stream-text-body');
+
+  let fullText = '';
+  let didFallback = false;
+
+  try {
+    const resp = await fetch('/api/chat?stream=1', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-stream': '1' },
+      body: JSON.stringify({
+        model: loopModel,
+        max_tokens: loopTokens,
+        system: agentSys,
+        messages
+      })
+    });
+
+    if(!resp.ok || !resp.body) throw new Error('stream ' + resp.status);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while(true) {
+      const { done, value } = await reader.read();
+      if(done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for(const line of lines) {
+        if(!line.startsWith('data: ')) continue;
+        const raw = line.slice(6).trim();
+        if(raw === '[DONE]') continue;
+        try {
+          const evt = JSON.parse(raw);
+          if(evt.type === 'content_block_delta' && evt.delta?.type === 'text_delta' && evt.delta.text) {
+            fullText += evt.delta.text;
+            textContainer.innerHTML = formatMd(fullText) + '<span class="stream-cursor"></span>';
+            if(msgs) msgs.scrollTop = msgs.scrollHeight;
+          }
+        } catch(_e) {}
+      }
+    }
+
+    // Final render — remove cursor
+    textContainer.innerHTML = formatMd(fullText);
+    if(msgs) msgs.scrollTop = msgs.scrollHeight;
+
+  } catch(e) {
+    console.warn('[stream] error, falling back to non-stream:', e.message);
+    div.remove();
+    didFallback = true;
+    _accToolHtml = '';
+    await runAgentLoop(messages);
+    return;
+  }
+
+  if(!didFallback) {
+    // Save to history + cleanup
+    if(fullText.trim()) chatHistory.push({ role: 'assistant', content: fullText });
+    localStorage.setItem('vib-chat', JSON.stringify(chatHistory.slice(-40)));
+    updateQuickChips();
+    convSave();
+    _resetSendBtn();
+    if(CFG.autoTTS && fullText.trim()) autoPlayTTS(fullText);
+    else _onTTSDone();
+  }
+}
+
+// Detect if message needs tools (routes to non-streaming runAgentLoop)
+function _needsTools(text) {
+  return /\b(genera|crea|haz|produce|diseña|make|create|filma|imagen|foto|video|clip|spot|reel|comercial|registra|registro|log|deploy|publica|sube|busca en internet|busca online|web search|lee la url|lee el sitio|sintetiza|habla|audio|voz|presentation|presentacion|pdf|doc|documento|plan|propuesta)\b/i.test(text);
+}
+
+
+// ── ARTIFACT PANEL ──
+let _artifactCode = '';
+let _artifactLang = '';
+
+function openArtifact(code, lang, label) {
+  _artifactCode = code;
+  _artifactLang = lang;
+  document.getElementById('artifact-label').textContent = label || 'Preview';
+  // Render in iframe
+  const iframe = document.getElementById('artifact-iframe');
+  const isHtml = /html|css|javascript|js/i.test(lang);
+  if(isHtml) {
+    iframe.srcdoc = code;
+    iframe.style.display = '';
+    document.getElementById('artifact-code-view').style.display = 'none';
+  } else {
+    iframe.style.display = 'none';
+    document.getElementById('artifact-code-view').textContent = code;
+    document.getElementById('artifact-code-view').style.display = '';
+  }
+  document.getElementById('artifact-panel').classList.add('open');
+  artifactTab('preview');
+}
+
+function closeArtifact() {
+  document.getElementById('artifact-panel').classList.remove('open');
+}
+
+function artifactTab(tab) {
+  const iframe = document.getElementById('artifact-iframe');
+  const codeView = document.getElementById('artifact-code-view');
+  document.getElementById('atab-preview').classList.toggle('on', tab === 'preview');
+  document.getElementById('atab-code').classList.toggle('on', tab === 'code');
+  if(tab === 'preview') {
+    const isHtml = /html|css|javascript|js/i.test(_artifactLang);
+    iframe.style.display = isHtml ? '' : 'none';
+    codeView.textContent = _artifactCode;
+    codeView.style.display = isHtml ? 'none' : '';
+  } else {
+    iframe.style.display = 'none';
+    codeView.textContent = _artifactCode;
+    codeView.style.display = '';
+  }
+}
+
+// Patch formatMd to add Preview buttons on code blocks
+(function() {
+  const _origFormatMd = formatMd;
+  window.formatMd = function(text) {
+    const result = _origFormatMd(text);
+    // Add preview buttons to code blocks in the rendered HTML
+    // We do this by post-processing the HTML string
+    return result.replace(
+      /<pre><code class="language-([a-z]+)">([\s\S]*?)<\/code><\/pre>/gi,
+      function(match, lang, codeEscaped) {
+        const code = codeEscaped.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+        const label = lang === 'html' ? 'HTML' : lang === 'css' ? 'CSS' : lang === 'javascript' || lang === 'js' ? 'JavaScript' : lang.toUpperCase();
+        const showBtn = /html|css|javascript|js|python|json|sql|bash|sh/i.test(lang);
+        if(!showBtn) return match;
+        const encoded = encodeURIComponent(code);
+        const btn = `<div><button class="preview-btn" onclick="openArtifact(decodeURIComponent('${encoded}'),'${lang}','${label}')"><svg width="12" height="12" fill="none" viewBox="0 0 12 12"><path d="M2 6s1.5-3 4-3 4 3 4 3-1.5 3-4 3-4-3-4-3z" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6" r="1.5" fill="currentColor"/></svg>Abrir preview</button></div>`;
+        return match + btn;
+      }
+    );
+  };
+})();
+
 </script>
 
 </body>

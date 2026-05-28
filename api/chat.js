@@ -5,7 +5,7 @@ export const config = { maxDuration: 60 };
 
 const OR_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const FB_URL = 'https://firestore.googleapis.com/v1/projects/victor-ia-tracker/databases/(default)/documents';
-const CODEX_MODEL = 'openai/gpt-5.3-codex';
+const CODEX_MODEL = 'openai/gpt-4.1';
 
 const PLAN_TOKEN_LIMITS = {
   starter: 100000, pro: 1000000, agency: 5000000, enterprise: 99999999
@@ -174,7 +174,176 @@ function smartRoute(body) {
     return 'anthropic/claude-sonnet-4-6';
 
   // Default → Gemini 2.5 Flash (fast, free, capable)
-  return 'google/gemini-2.5-flash-preview';
+  return 'google/gemini-2.5-flash';
+}
+
+// ─── SSE HELPERS ───
+
+function sseEvent(res, event, data) {
+  res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+}
+
+function sseLine(res, line) {
+  res.write(`${line}\n\n`);
+}
+
+// ─── STREAMING HANDLER ───
+
+async function handleStreaming(req, res, body, modelRaw, messages, key, uid, idToken) {
+  // Set SSE headers
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.status(200);
+
+  const orBody = {
+    model: modelRaw,
+    max_tokens: body.max_tokens || 4096,
+    messages,
+    stream: true,
+    // No tools, no tool_choice for streaming path
+  };
+
+  let outputTokens = 0;
+  const msgId = `msg_stream_${Date.now()}`;
+
+  try {
+    const resp = await fetch(OR_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://victor-ia-brain-tracker.vercel.app',
+        'X-Title': 'Victor IA Brain Tracker',
+      },
+      body: JSON.stringify(orBody),
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text().catch(() => 'upstream error');
+      sseEvent(res, 'content_block_delta', {
+        type: 'content_block_delta', index: 0,
+        delta: { type: 'text_delta', text: `⚠️ Error ${resp.status}: ${errText}` }
+      });
+      sseEvent(res, 'message_stop', { type: 'message_stop' });
+      res.end();
+      return;
+    }
+
+    // Emit opening events
+    sseEvent(res, 'message_start', {
+      type: 'message_start',
+      message: {
+        id: msgId, type: 'message', role: 'assistant',
+        content: [], model: modelRaw,
+      }
+    });
+    sseEvent(res, 'content_block_start', {
+      type: 'content_block_start', index: 0,
+      content_block: { type: 'text', text: '' }
+    });
+    sseEvent(res, 'ping', { type: 'ping' });
+
+    // Read SSE stream from OpenRouter
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      // Keep last (possibly incomplete) line in buffer
+      buffer = lines.pop() || '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed === ':') continue; // keep-alive or empty
+
+        if (trimmed.startsWith('data: ')) {
+          const raw = trimmed.slice(6).trim();
+
+          if (raw === '[DONE]') {
+            // Stream finished — emit closing events
+            sseEvent(res, 'content_block_stop', { type: 'content_block_stop', index: 0 });
+            sseEvent(res, 'message_delta', {
+              type: 'message_delta',
+              delta: { stop_reason: 'end_turn', stop_sequence: null },
+              usage: { output_tokens: outputTokens }
+            });
+            sseEvent(res, 'message_stop', { type: 'message_stop' });
+            res.end();
+
+            // Fire-and-forget token tracking
+            if (uid && idToken && outputTokens > 0) {
+              incrementTokenUsage(uid, idToken, outputTokens);
+            }
+            return;
+          }
+
+          let chunk;
+          try { chunk = JSON.parse(raw); } catch { continue; }
+
+          // Extract token from delta
+          const choice = chunk.choices?.[0];
+          if (choice) {
+            const text = choice.delta?.content;
+            if (typeof text === 'string' && text.length > 0) {
+              outputTokens += 1; // approximate; overwritten by usage field if present
+              sseEvent(res, 'content_block_delta', {
+                type: 'content_block_delta', index: 0,
+                delta: { type: 'text_delta', text }
+              });
+            }
+
+            // Some providers include finish_reason: stop
+            if (choice.finish_reason === 'stop' && chunk.usage) {
+              outputTokens = chunk.usage.completion_tokens || outputTokens;
+            }
+          }
+
+          // Top-level usage (some OpenRouter models send it here)
+          if (chunk.usage?.completion_tokens) {
+            outputTokens = chunk.usage.completion_tokens;
+          }
+        }
+      }
+    }
+
+    // If we exit the loop without hitting [DONE] (shouldn't happen, but be safe)
+    sseEvent(res, 'content_block_stop', { type: 'content_block_stop', index: 0 });
+    sseEvent(res, 'message_delta', {
+      type: 'message_delta',
+      delta: { stop_reason: 'end_turn', stop_sequence: null },
+      usage: { output_tokens: outputTokens }
+    });
+    sseEvent(res, 'message_stop', { type: 'message_stop' });
+    res.end();
+
+    if (uid && idToken && outputTokens > 0) {
+      incrementTokenUsage(uid, idToken, outputTokens);
+    }
+
+  } catch (e) {
+    // Best-effort: emit error as a text delta then close
+    try {
+      sseEvent(res, 'content_block_delta', {
+        type: 'content_block_delta', index: 0,
+        delta: { type: 'text_delta', text: `⚠️ Streaming error: ${e.message}` }
+      });
+      sseEvent(res, 'content_block_stop', { type: 'content_block_stop', index: 0 });
+      sseEvent(res, 'message_delta', {
+        type: 'message_delta',
+        delta: { stop_reason: 'end_turn', stop_sequence: null },
+        usage: { output_tokens: outputTokens }
+      });
+      sseEvent(res, 'message_stop', { type: 'message_stop' });
+    } catch (_) {}
+    res.end();
+  }
 }
 
 // ─── MAIN HANDLER ───
@@ -208,6 +377,16 @@ export default async function handler(req, res) {
 
   const messages = anthropicToOpenAI(body);
   const tools = body.tools?.length ? anthropicToolsToOpenAI(body.tools) : undefined;
+
+  // ─── STREAMING PATH ───
+  // Activate when x-stream: 1 header OR ?stream=1 query param
+  // Skip if tools are present (tool-use requires JSON response)
+  const wantsStream = req.headers['x-stream'] === '1' || req.query?.stream === '1';
+  if (wantsStream && !tools?.length) {
+    return handleStreaming(req, res, body, modelRaw, messages, key, uid, idToken);
+  }
+
+  // ─── NON-STREAMING PATH (unchanged) ───
 
   const orBody = {
     model: modelRaw,

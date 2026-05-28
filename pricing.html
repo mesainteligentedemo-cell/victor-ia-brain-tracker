@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Precios — Victor IA Brain Tracker</title>
 <meta name="description" content="El centro de comando IA para agencias modernas. Planes desde gratis hasta Enterprise con tokens, agentes y workspaces ilimitados.">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#060609">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ─── RESET & BASE ─────────────────────────────── */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -488,7 +489,11 @@ body{
 ::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
-</style>
+
+/* ── VICTOR IA BRAND VARS ── */
+:root{--accent:#3B82F6;--accent2:#D8B4FE}
+body{background:#060609;font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -1052,6 +1057,7 @@ body{
 </script>
 
 <!-- ═══ PAYMENT SUCCESS BANNER ═══════════════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 #payment-toast{
   position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
@@ -1061,6 +1067,10 @@ body{
   z-index:999;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;
 }
 #payment-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* === Victor IA Brand Override === */
+body { background: #060609 !important; font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important; }
+h1, h2, h3, .hero-title, .plan-name, .pricing-title { font-family: 'Plus Jakarta Sans', sans-serif !important; letter-spacing: -0.03em !important; }
+#site-header { background: rgba(6,6,9,.92) !important; }
 </style>
 <div id="payment-toast">✓ Pago exitoso — tu plan se activa en unos segundos</div>
 <script>

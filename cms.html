@@ -1,18 +1,32 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#060609">
 <title>Victor IA CMS</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0E0F12;--ink2:#16181d;--ink3:#1e2026;--ink4:#252830;
-  --warm:#F8F7F5;--bone:#F2EEE5;--gold:#FFAA17;--gold2:#e69900;
-  --muted:rgba(248,247,245,.45);--rule:rgba(255,255,255,.06);
-  --green:#52c078;--red:#e05252;--blue:#5294e0;--purple:#9c52e0;
-  --sans:'Space Grotesk',sans-serif;--serif:'Instrument Serif',serif;
+  /* Victor IA Brand — dark mode (alineado con index.html) */
+  --bg:#060609;--bg1:#0C0C12;--bg2:#131317;--bg3:#1b1b1f;
+  --b:rgba(255,255,255,.09);--b2:rgba(255,255,255,.2);
+  --p:#FFFFFF;--p2:#F0F0F0;
+  --t1:#e5e1e7;--t2:rgba(229,225,231,.58);--t3:rgba(229,225,231,.32);
+  --accent:#3B82F6;--accent2:#D8B4FE;
+  --green:#22C55E;--red:#f87171;--blue:#3B82F6;--gold:#D8B4FE;
+  --r:16px;--r2:20px;
+  --font-display:'Plus Jakarta Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  /* Legacy aliases usados en el CSS heredado */
+  --ink:#0C0C12;--ink2:#131317;--ink3:#1b1b1f;--ink4:#22222a;
+  --warm:#e5e1e7;--bone:rgba(229,225,231,.08);
+  --muted:rgba(229,225,231,.45);--rule:rgba(255,255,255,.09);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --serif:'Plus Jakarta Sans',sans-serif;
 }
 html,body{height:100%;overflow:hidden;font-family:var(--sans);background:var(--ink);color:var(--warm);font-size:13px}
 button{font-family:var(--sans);cursor:pointer;border:none;outline:none}
@@ -193,6 +207,57 @@ input,select,textarea{font-family:var(--sans);outline:none}
 .sug-edit{padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--warm);font-size:.68rem;border:1px solid var(--rule);cursor:pointer;font-family:var(--sans);transition:.1s}
 .sug-edit:hover{background:rgba(255,255,255,.14)}
 .sug-x{padding:4px 8px;border-radius:6px;background:transparent;color:var(--muted);font-size:.68rem;border:none;cursor:pointer}
+
+/* ══════════════════════════════════════════════════
+   VICTOR IA BRAND OVERRIDES — alineado con index.html
+   Reemplaza dorado (#FFAA17) por azul (#3B82F6)
+══════════════════════════════════════════════════ */
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#060609;color:#e5e1e7;-webkit-font-smoothing:antialiased}
+#sidebar{background:#0C0C12;border-color:rgba(255,255,255,.09)}
+.sidebar-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.95rem;border-color:rgba(255,255,255,.09)}
+.sidebar-logo em{color:#3B82F6;font-style:normal}
+.nav-item.active{background:rgba(59,130,246,.12);color:#3B82F6;border-left-color:#3B82F6}
+.nav-item .badge{background:rgba(59,130,246,.18);color:#3B82F6}
+.user-av{background:linear-gradient(135deg,#3B82F6,#D8B4FE);color:#fff}
+#topbar{background:#0C0C12;border-color:rgba(255,255,255,.09)}
+.topbar-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}
+.top-btn.primary{background:#3B82F6;color:#fff;border-color:#3B82F6;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600}
+.top-btn.primary:hover{background:#2563eb;border-color:#2563eb;box-shadow:0 4px 16px rgba(59,130,246,.35)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.1);outline:none}
+#ai-txt-cms:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.1);outline:none}
+.mini-bar .b{background:rgba(59,130,246,.3)}
+.mini-bar .b:hover{background:rgba(59,130,246,.7)}
+.media-item:hover{border-color:rgba(59,130,246,.4)}
+.media-item.sel{border-color:#3B82F6}
+.media-check{background:#3B82F6;color:#fff}
+#ai-fab{background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#fff}
+#ai-fab:hover{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.aim.u{background:#3B82F6;color:#fff}
+.aim .ai-cursor{color:#3B82F6}
+.aq{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);color:#3B82F6}
+.aq:hover{background:rgba(59,130,246,.2)}
+.action-chip-ai{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.25);color:#3B82F6}
+.action-chip-ai:hover{background:rgba(59,130,246,.16)}
+.ai-chip{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#3B82F6}
+.ai-chip:hover{background:rgba(59,130,246,.2);border-color:rgba(59,130,246,.55)}
+.ai-sug{background:rgba(59,130,246,.04);border-color:rgba(59,130,246,.18)}
+.sug-ok{background:#3B82F6;color:#fff}
+.sug-ok:hover{background:#2563eb}
+.stat-card{transition:border-color .2s,box-shadow .2s}
+.stat-card:hover{border-color:rgba(59,130,246,.3);box-shadow:0 4px 20px rgba(59,130,246,.1)}
+.stat-card .value{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em}
+.card{border-radius:var(--r)}
+.card-title a{color:#3B82F6}
+#modal h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+.m-ok{background:#3B82F6;color:#fff}
+.m-ok:hover{background:#2563eb}
+#toast .ti{color:#3B82F6}
+#toast{border-color:rgba(59,130,246,.25)}
+.tag.lead{background:rgba(59,130,246,.15);color:#3B82F6}
+.pipe-deal .dval{color:#3B82F6}
+.contact-card:hover,.pipe-deal:hover{border-color:rgba(59,130,246,.3);box-shadow:0 2px 12px rgba(59,130,246,.08)}
+/* Font override for labels and captions */
+.nav-section,.stat-card .label,.card-title,.data-table th,.form-section h3,.field label{font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
 </style>
 </head>
 <body>

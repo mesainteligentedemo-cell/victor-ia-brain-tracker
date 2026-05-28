@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Admin — Brain Tracker</title>
-<meta name="theme-color" content="#0A0A0A">
+<title>Admin — Victor IA Brain Tracker</title>
+<meta name="theme-color" content="#060609">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#0A0A0A;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
-:root{--bg:#0A0A0A;--bg1:#0A0A0A;--bg2:#111;--bg3:#1A1A1A;--b:rgba(255,255,255,.09);--b2:rgba(255,255,255,.2);--t1:#fff;--t2:rgba(255,255,255,.58);--t3:rgba(255,255,255,.32);--t4:rgba(255,255,255,.12);--r:14px;--r2:20px}
+html,body{height:100%;background:#060609;color:#e5e1e7;font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+:root{--bg:#060609;--bg1:#0C0C12;--bg2:#131317;--bg3:#1b1b1f;--b:rgba(255,255,255,.09);--b2:rgba(255,255,255,.2);--t1:#e5e1e7;--t2:rgba(229,225,231,.58);--t3:rgba(229,225,231,.32);--t4:rgba(229,225,231,.12);--accent:#3B82F6;--accent2:#D8B4FE;--r:16px;--r2:20px}
 a{color:inherit;text-decoration:none}
 
 /* LAYOUT */
@@ -118,6 +121,22 @@ select.tinput{cursor:pointer}
 .color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .cswatch{width:28px;height:28px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
 .cswatch.on{border-color:#fff}
+
+/* ══ VICTOR IA BRAND OVERRIDES ══ */
+.btn-primary{background:linear-gradient(135deg,#3B82F6,#8B5CF6);color:#fff;border:none;border-radius:var(--r);padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(59,130,246,.35);font-family:'Plus Jakarta Sans',sans-serif}
+.btn-primary:hover{opacity:.9;box-shadow:0 6px 24px rgba(59,130,246,.45)}
+.page-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.03em}
+.kpi-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.04em}
+.sk-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.03em}
+.sk-label{font-family:'JetBrains Mono',monospace}
+.sk-item.on{background:rgba(59,130,246,.12);color:#3B82F6;border-color:rgba(59,130,246,.25)}
+.tinput:focus{border-color:rgba(59,130,246,.65);box-shadow:0 0 0 4px rgba(59,130,246,.1)}
+.kpi{position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(59,130,246,.7),transparent);opacity:0;transition:opacity .3s}
+.kpi:hover::after{opacity:1}
+.kpi:hover{border-color:rgba(255,255,255,.2);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+th{font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.b-enterprise{background:linear-gradient(135deg,#3B82F6,#D8B4FE);color:#fff}
 </style>
 </head>
 <body>

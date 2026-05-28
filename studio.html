@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
+﻿<!DOCTYPE html>
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#060609">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Victor IA Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pptxgenjs@3.12.0/libs/pptxgen.bundle.js"></script>
@@ -417,9 +419,22 @@ function setFrame(html) {
   const headExtra = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
 
   const doc = `<!DOCTYPE html><html><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="theme-color" content="#060609"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${linkTags}
-<style>${styleBlocks}</style>
+<style>${styleBlocks}
+/* ══ VICTOR IA BRAND OVERRIDE ══ */
+:root{
+  --ink:#0C0C12;--ink2:#131317;--ink3:#1b1b1f;--ink4:#22222a;
+  --warm:#e5e1e7;--bone:rgba(229,225,231,.08);
+  --gold:#D8B4FE;--gold2:#c084fc;
+  --muted:rgba(229,225,231,.45);--rule:rgba(255,255,255,.09);
+  --accent:#3B82F6;--accent2:#D8B4FE;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --serif:'Plus Jakarta Sans',sans-serif;
+}
+html,body{background:#060609 !important}
+</style>
 </head><body>${body}</body></html>`;
 
   frame.srcdoc = doc;

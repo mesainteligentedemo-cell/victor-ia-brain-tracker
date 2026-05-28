@@ -1013,6 +1013,22 @@ body.light-mode #app{background:#F8F7F5!important}
 .model-pill{transition:background .15s,border-color .15s}
 .model-pill:hover{background:var(--bg3);border-color:var(--b2)}
 
+
+/* ── mtile premium hover ── */
+.mtile{transition:border-color .2s,box-shadow .22s,transform .22s}
+.mtile:hover{border-color:rgba(59,130,246,.35)!important;box-shadow:0 8px 32px rgba(59,130,246,.12);transform:translateY(-2px)}
+
+/* ── stile premium hover ── */
+.stile{transition:border-color .2s,box-shadow .22s,transform .22s}
+.stile:hover{border-color:rgba(59,130,246,.4)!important;box-shadow:0 8px 28px rgba(59,130,246,.14);transform:translateY(-2px)}
+
+/* ── ag-hero premium hover ── */
+.ag-hero{transition:border-color .2s,box-shadow .22s,transform .2s}
+.ag-hero:hover{border-color:rgba(59,130,246,.4)!important;box-shadow:0 8px 32px rgba(59,130,246,.15);transform:translateY(-2px)}
+
+/* ── ces-card premium hover ── */
+.ces-card{transition:background .18s,border-color .18s,transform .18s}
+.ces-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(59,130,246,.12)}
 /* ── FAB micro animation ── */
 .fab{transition:transform .18s,box-shadow .18s}
 .fab:hover{transform:scale(1.06);box-shadow:0 8px 32px rgba(255,255,255,.2)}
@@ -1556,7 +1572,7 @@ body { height: 100%; height: 100dvh; overscroll-behavior: none; }
     </div>
     <div class="sb-body" id="mag-body">
       <div class="sec" style="margin-bottom:8px">Tarea para todos los agentes</div>
-      <textarea class="mag-task-area" id="mag-task" placeholder="Describe la tarea — todos los agentes seleccionados la trabajarán en paralelo..."></textarea>
+      <textarea class="mag-task-area" id="mag-task" placeholder="¿Qué logro quieres alcanzar? Los agentes trabajan en paralelo..."></textarea>
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
         <div class="sec" style="margin-bottom:0">Sub-agentes <span id="mag-sel-count" style="color:var(--t3);font-weight:400;font-size:11px"></span></div>
@@ -1610,7 +1626,7 @@ body { height: 100%; height: 100dvh; overscroll-behavior: none; }
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1>Configuración</h1>
+      <h1>Mi cuenta</h1>
       <div style="width:36px"></div>
     </div>
     <div class="sb-body" id="config-body"></div>
@@ -3002,7 +3018,7 @@ body { height: 100%; height: 100dvh; overscroll-behavior: none; }
 <div class="overlay" id="m-log-activity" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">⏱ Registrar actividad</div>
+    <div class="sheet-title">⏱ ¿Qué hiciste?</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tipo</label>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="act-type-row">
       <div class="pill on" onclick="selActType(this,'ia')">Agente IA</div>
@@ -3509,7 +3525,7 @@ function renderHomeDashboard(view) {
       <span onclick="showSheet('m-log-activity');initActProjSelect()" style="font-size:12px;background:#0E0F12;color:#F8F7F5;padding:5px 11px;border-radius:20px;cursor:pointer">+ Registrar</span>
     </div>`;
     if(!todayActs.length){
-      html+=`<div class="empty"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M20 12v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>Sin actividad registrada hoy.<br>Toca + para registrar.</p></div>`;
+      html+=`<div class="empty"><svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M20 12v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>Nada aún — ¿qué hiciste hoy?</p></div>`;
     } else {
       html+=`<div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:4px 14px">
         ${todayActs.slice(0,25).map(a=>`<div class="act-row">
@@ -3693,6 +3709,7 @@ function filterProj(f, el) {
 function renderProjects(filter) {
   const el = document.getElementById('proj-list');
   const items = filter === 'todos' ? PROYECTOS : PROYECTOS.filter(p => p.estado === filter);
+  if(!items.length){el.innerHTML='<div class="empty" style="min-height:260px"><p>Ningún proyecto aquí.<br>¿Arrancamos uno nuevo?</p></div>';return;}
   el.innerHTML = items.map(p => `
     <div class="proj-card" onclick="openProject('${p.id}')">
       <div class="proj-meta">
@@ -3733,7 +3750,7 @@ function openProject(id) {
         ${p.url ? `<span class="badge b-gray">${p.url}</span>` : ''}
       </div>
     </div>
-    <div class="sec">Acciones rápidas</div>
+    <div class="sec">¿Qué hacemos?</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
       ${p.url ? `<div class="chip" onclick="window.open('https://${p.url}','_blank')">🔗 Ver sitio</div>` : ''}
       <div class="chip" onclick="openChatWithProject('${id}')">✨ Tarea IA</div>
@@ -3744,7 +3761,7 @@ function openProject(id) {
       <div class="crow2"><span class="cl">Estado</span><span class="cv"><span class="badge ${p.estado==='activo'?'b-green':'b-gold'}">${p.estado}</span></span></div>
       <div class="crow2"><span class="cl">Carpeta</span><span class="cv" style="font-size:12px">${p.carpeta||'—'}</span></div>
       <div class="crow2"><span class="cl">URL live</span><span class="cv" style="font-size:12px">${p.url||'—'}</span></div>
-      <div class="crow2"><span class="cl">Última actualización</span><span class="cv">${p.lastUpdate}</span></div>
+      <div class="crow2"><span class="cl">Última vez</span><span class="cv">${p.lastUpdate}</span></div>
     </div>
     ${notas.length ? `<div class="sec">Notas</div>${notas.map(n=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="font-size:12px;color:var(--t3);margin-top:6px">${n.fecha}</div></div>`).join('')}` : ''}
   `;
@@ -3795,7 +3812,7 @@ function renderClients(filter) {
       </div>
       <svg width="7" height="12" fill="none" class="chev"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     </div>
-  `).join('') : `<div class="empty"><p>Sin clientes en esta etapa.</p></div>`;
+  `).join('') : `<div class="empty"><p>Nadie aquí todavía.</p></div>`;
 }
 
 function filterClients(f, el) {
@@ -3830,7 +3847,7 @@ function openClient(id) {
     <div class="sec">Notas del cliente</div>
     <div class="card" style="margin-bottom:8px"><div style="font-size:14px;line-height:1.6;color:var(--t2)">${c.nota}</div></div>
     ${notas.map(n=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="font-size:12px;color:var(--t3);margin-top:6px">${n.fecha}</div></div>`).join('')}
-    <div class="sec">Acciones</div>
+    <div class="sec">¿Qué hacemos?</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
       <div class="chip" onclick="openChatWithClient('${id}')">✨ Tarea IA</div>
       ${c.estado==='propuesta'?`<div class="chip" onclick="advanceClient('${id}')">✅ Marcar autorizado</div>`:''}
@@ -4379,7 +4396,7 @@ function renderConfig() {
       <div style="font-size:16px;font-weight:600">Centro de Comando IA</div>
       <div style="font-size:12px;opacity:.5;margin-top:4px">Acceso directo · Todo en localStorage</div>
     </div>
-    <div class="sec">Perfil y agencia</div>
+    <div class="sec">Mi perfil</div>
     <div class="csec">
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Tu nombre</span>
@@ -4456,7 +4473,7 @@ function renderConfig() {
         <textarea class="tinput" id="cfg-sysprompt" rows="3" placeholder="Instrucciones adicionales para el sistema..." style="resize:none" oninput="saveCfg()">${CFG.customSysPrompt}</textarea>
       </div>
     </div>
-    <div class="sec">Comportamiento del agente</div>
+    <div class="sec">Comportamiento</div>
     <div class="csec">
       <div class="crow2">
         <div>
@@ -4661,7 +4678,7 @@ function renderTareas() {
   const el = document.getElementById('tareas-body');
   if(!el) return;
   if(!TAREAS.length) {
-    el.innerHTML = `<div class="empty" style="min-height:300px"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="28" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v8M30 4v8M6 18h32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>Sin tareas.<br>Toca + para crear una.</p></div>`;
+    el.innerHTML = `<div class="empty" style="min-height:300px"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="28" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M14 4v8M30 4v8M6 18h32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>Sin tareas aún.<br>¿Arrancamos?</p></div>`;
     return;
   }
   // Summary header
@@ -4772,7 +4789,7 @@ function renderDeepLearning() {
         <div style="font-size:18px;font-weight:700">${a.avg}★</div>
       </div>`;
     }).join('')}
-  </div>` : '<div class="empty"><p>Sin calificaciones aún.<br>Usa el chat y califica cada respuesta<br>tocando las estrellas ★★★★★</p></div>'}
+  </div>` : '<div class="empty"><p>Nada calificado todavía.<br>Toca las estrellas ★★★★★ en el chat.</p></div>'}
   ${RATINGS.length ? `
   <div class="sec" style="margin:16px 0 10px">Historial reciente</div>
   <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:4px 14px">
@@ -4959,7 +4976,7 @@ function renderTracker(filter='hoy') {
     <div class="kpi"><div class="kpi-n">${aiActs.length}</div><div class="kpi-l">Acciones IA</div><div class="kpi-sub">${aiActs.reduce((s,a)=>s+a.hrs,0).toFixed(1)}h · $${aiActs.reduce((s,a)=>s+a.cost,0).toFixed(0)}</div></div>
     <div class="kpi"><div class="kpi-n">${clientActs.length}</div><div class="kpi-l">Interact. clientes</div><div class="kpi-sub">${clientActs.reduce((s,a)=>s+a.hrs,0).toFixed(1)}h trabajadas</div></div>
     <div class="kpi"><div class="kpi-n">${[...new Set(acts.filter(a=>a.tool).map(a=>a.tool))].length}</div><div class="kpi-l">Tools usadas</div><div class="kpi-sub">${[...new Set(acts.map(a=>a.tool))].filter(Boolean).slice(0,2).join(', ')||'—'}</div></div>
-    <div class="kpi"><div class="kpi-n">${[...new Set(acts.filter(a=>a.proj).map(a=>a.proj))].length}</div><div class="kpi-l">Proyectos activos</div><div class="kpi-sub">${(totalHrs/Math.max(acts.length,1)).toFixed(1)}h prom/act</div></div>
+    <div class="kpi"><div class="kpi-n">${[...new Set(acts.filter(a=>a.proj).map(a=>a.proj))].length}</div><div class="kpi-l">En producción</div><div class="kpi-sub">${(totalHrs/Math.max(acts.length,1)).toFixed(1)}h prom/act</div></div>
   </div>`;
 
   // Skills usage chart
@@ -4990,14 +5007,14 @@ function renderTracker(filter='hoy') {
 
   // Activity feed
   html += `<div style="display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px">
-    <span class="sec" style="margin:0">Actividad reciente <span style="font-size:11px;color:var(--t3);font-weight:400">(${acts.length} eventos)</span></span>
+    <span class="sec" style="margin:0">Registros <span style="font-size:11px;color:var(--t3);font-weight:400">(${acts.length} eventos)</span></span>
     <div style="display:flex;gap:8px">
       <a href="https://victor-ia-dashboard.vercel.app" target="_blank" style="font-size:11px;color:#3B82F6;text-decoration:none;opacity:.8">Dashboard ↗</a>
       <a href="https://tracker.victor-ia.xyz" target="_blank" style="font-size:11px;color:var(--t2);text-decoration:none">Tracker ↗</a>
     </div>
   </div>
   <div style="background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);padding:4px 14px">
-  ${acts.length === 0 ? `<div style="padding:24px 0;text-align:center;color:var(--t3);font-size:14px">Sin actividad · toca Sync para cargar desde n8n.</div>` :
+  ${acts.length === 0 ? `<div style="padding:24px 0;text-align:center;color:var(--t3);font-size:14px">Sin actividad todavía. ¿Arrancamos?</div>` :
     acts.slice(0,50).map(a=>{
       const swTags = (a.sw||[]).slice(0,2).map(s=>`<span style="font-size:9px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;margin-left:3px">${s}</span>`).join('');
       const catColor = {Desarrollo:'#4A90D9','IA/Automatización':'#D4A843',Deploy:'#4CAF7D',Diseño:'#8B7355',Investigación:'#9B59B6',Operaciones:'#6B6660','CRM/Marketing':'#16A085'}[a.cat]||'var(--t3)';
@@ -6228,7 +6245,7 @@ function renderOrganigrama(){
 
 // ═══ ACTIVIDAD IA — AUDIT TRAIL ══════════════════════════
 const ACT_LOG_KEY='vib-actlog-v1';
-let _actLogData=null,_actRangeF='todo',_actGroupF='none',_actSearchQ='';
+let _actLogData=null,_actRangeF='hoy',_actGroupF='none',_actSearchQ='';
 const ACT_LOG_SEED={entries:[
   {id:'al001',ts:Date.now()-7200000,quien:'Victor',agente:'Claude Opus 4.7',tipo:'código',desc:'Hero section Victor IA Website — water trail reveal canvas',proj:'Victor IA Website',durMin:52,progreso:100,costo:1.24,tokens:4800,prompt:'Necesito el hero section de la landing page de Victor IA. Tiene que tener un canvas effect de water trail cuando el usuario mueve el mouse. Estilo: dark luxury, tipografía Cormorant Garamond, colores: fondo #050507, acento dorado #B89A6A. El hero debe tener: logo arriba, headline grande, subtitle, 2 CTAs y el canvas de fondo. Mobile-first y performance óptimo.',respuesta:'Generé el canvas water-trail con requestAnimationFrame y partículas que siguen el cursor con physics de spring. Hero completo con tipografía Cormorant, gradientes sutiles y animación de entrada escalonada. CTAs con hover states activos. Canvas 100% viewport como background. CSS responsive optimizado para móvil. Desplegado en Vercel.',tags:['web','diseño','canvas'],resultado:'completado'},
   {id:'al002',ts:Date.now()-18000000,quien:'Victor',agente:'Claude Opus 4.7',tipo:'estrategia',desc:'Propuesta comercial ROES & Co — SEO + Web 4.0 $68,000 MXN',proj:'ROES & Co',durMin:38,progreso:100,costo:0.88,tokens:3200,prompt:'Necesito propuesta comercial completa para ROES & Co. Cliente: Lilia Solís, Directora General. Oferta: auditoría SEO técnica + rediseño web Web 4.0 (Three.js, GSAP, animaciones premium). Precio $68,000 MXN. Incluir: diagnóstico actual, propuesta de valor vs competencia, 3 fases con fechas, ROI estimado, casos de éxito.',respuesta:'Propuesta 14 secciones: diagnóstico SEO (DA 12, 0 keywords top 10), arquitectura nueva web Three.js+GSAP, cronograma 3 fases (mes 1: auditoría, mes 2: desarrollo, mes 3: deploy), análisis 3 competidores, ROI 340% en 12 meses (0→3,200 visitas/mes orgánico). Precio $68,000 MXN con opción financiamiento 50/50.',tags:['propuesta','crm','seo'],resultado:'completado'},
@@ -6253,7 +6270,7 @@ function renderActividadDetalle(){
   const kEl=document.getElementById('act-kpis');
   if(kEl)kEl.innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px"><div style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:10px;text-align:center"><div style="font-size:19px;font-weight:700;color:var(--t1)">${fil.length}</div><div style="font-size:10px;color:var(--t3)">Acciones</div></div><div style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:10px;text-align:center"><div style="font-size:19px;font-weight:700;color:#3B82F6">${totalMin>=60?(totalMin/60).toFixed(1)+'h':totalMin+'m'}</div><div style="font-size:10px;color:var(--t3)">Tiempo</div></div><div style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:10px;text-align:center"><div style="font-size:19px;font-weight:700;color:#10b981">$${totalCosto.toFixed(2)}</div><div style="font-size:10px;color:var(--t3)">Costo IA</div></div><div style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:10px;text-align:center"><div style="font-size:19px;font-weight:700;color:#f97316">${agents.length}</div><div style="font-size:10px;color:var(--t3)">Agentes</div></div></div><div style="display:flex;gap:6px;padding:0 0 6px;overflow-x:auto;scrollbar-width:none">${agents.slice(0,6).map(a=>`<span style="font-size:10px;padding:3px 9px;border-radius:20px;background:var(--bg2);border:1px solid var(--b);color:var(--t2);white-space:nowrap;flex-shrink:0">${escHtml(a)}</span>`).join('')}</div>`;
   const lEl=document.getElementById('act-list');if(!lEl)return;
-  if(!fil.length){lEl.innerHTML='<div style="padding:48px 24px;text-align:center;color:var(--t3)"><div style="font-size:36px;margin-bottom:12px">📋</div>Sin actividad en este período</div>';return;}
+  if(!fil.length){lEl.innerHTML='<div style="padding:48px 24px;text-align:center;color:var(--t3)"><div style="font-size:36px;margin-bottom:12px">📋</div>Nada en este período</div>';return;}
   const TC={'código':'#3B82F6','diseño':'#8b5cf6','video':'#f472b6','audio':'#34d399','seo':'#60a5fa','estrategia':'#fbbf24','automatización':'#84cc16','ia':'#a78bfa'};
   const TI={'código':'⚡','diseño':'🎨','video':'🎬','audio':'🎙️','seo':'🔍','estrategia':'📋','automatización':'🤖','ia':'🧠'};
   const RC={'completado':'#10b981','en-progreso':'#3B82F6','revisión':'#f59e0b'};const RL={'completado':'✓ Listo','en-progreso':'En curso','revisión':'Revisión'};
@@ -6558,7 +6575,7 @@ async function executeTool(name, input) {
     }
     case 'trigger_n8n': {
       const url=CFG.n8nUrl;
-      if(!url) return {error:'No hay n8n URL configurada. Ve a Más → Configuración.'};
+      if(!url) return {error:'No tienes n8n configurado. Ve a Mi cuenta.'};
       try {
         await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workflow:input.workflow,...(input.data||{}),source:'brain-tracker',agent:activeAgent.id,ts:new Date().toISOString()})});
         showToast('✅ Workflow ejecutado: '+input.workflow);
@@ -6851,7 +6868,7 @@ function _libDoRender(){
     web:'<svg width="28" height="28" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" opacity=".4"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="1.3" opacity=".4"/></svg>'
   };
   if(!files.length){
-    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--t3);font-size:13px">No hay resultados.<br><span style="font-size:11px;opacity:.6">Genera contenido en el chat.</span></div>';
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--t3);font-size:13px">Nada aquí todavía.<br><span style="font-size:11px;opacity:.6">Genera algo desde el chat.</span></div>';
     return;
   }
   grid.innerHTML=files.map(f=>{
@@ -7120,7 +7137,7 @@ function _recurCalcNext(r){
 function _recurRender(){
   const body=document.getElementById('recur-body');if(!body)return;
   const arr=_recurGetAll();
-  if(!arr.length){body.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--t3);font-size:13px">No hay tareas recurrentes.<br><span style="font-size:11px;opacity:.6">Usa el + para crear una.</span></div>';return;}
+  if(!arr.length){body.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--t3);font-size:13px">Sin rutinas aún.<br><span style="font-size:11px;opacity:.6">Toca + para crear la primera.</span></div>';return;}
   const fl={diario:'Diario',semanal:'Semanal',quincenal:'Quincenal',mensual:'Mensual'};
   body.innerHTML=arr.map(r=>{
     const next=_recurCalcNext(r);
@@ -11051,7 +11068,7 @@ function offlineChat(text) { return ''; // deprecated
 
   // Proyectos
   if(q.match(/proyecto|proyect/)) {
-    if(!projActivos.length) return 'No tienes proyectos activos registrados.';
+    if(!projActivos.length) return 'Ningún proyecto activo todavía.';
     return `**Proyectos activos (${projActivos.length}):**\n${projActivos.map(p=>`• **${p.nombre}** — ${p.url||'sin URL'}`).join('\n')}`;
   }
   // Clientes / pipeline
@@ -11062,7 +11079,7 @@ function offlineChat(text) { return ''; // deprecated
   }
   // Actividad hoy
   if(q.match(/hoy|actividad|hice|trabaj|horas? hoy/)) {
-    if(!actHoy.length) return `Sin actividad registrada hoy. Toca **+ Registrar** en Tracker para agregar.`;
+    if(!actHoy.length) return `Nada registrado hoy. Toca **+ Registrar** en Tracker para empezar.`;
     return `**Hoy — ${hrsHoy}h trabajadas:**\n${actHoy.slice(0,10).map(a=>`• ${a.desc}${a.hrs?' ('+a.hrs+'h)':''}`).join('\n')}`;
   }
   // Semana
@@ -11085,7 +11102,7 @@ function offlineChat(text) { return ''; // deprecated
   if(q.match(/^(hola|buenos|buenas|hey|hi|que tal|qué tal|como estas)/)) {
     const hrs = today.getHours();
     const saludo = hrs<12?'Buenos días':hrs<18?'Buenas tardes':'Buenas noches';
-    return `${saludo}, Victor. ${actHoy.length?`Llevas ${hrsHoy}h hoy.`:'Sin actividad registrada hoy.'} ¿En qué te ayudo?`;
+    return `${saludo}, Victor. ${actHoy.length?`Llevas ${hrsHoy}h hoy.`:'Nada todavía.'} ¿En qué te ayudo?`;
   }
   // Ayuda
   if(q.match(/ayuda|help|que puedes|comandos/)) {
@@ -12520,7 +12537,7 @@ function renderCustomAgentsList() {
   const el = document.getElementById('ab-saved-list');
   if(!el) return;
   const stored = JSON.parse(localStorage.getItem('vib-custom-agents')||'[]');
-  if(!stored.length) { el.innerHTML = '<div style="font-size:12px;color:var(--t3);text-align:center;padding:16px">No hay agentes personalizados todavía</div>'; return; }
+  if(!stored.length) { el.innerHTML = '<div style="font-size:12px;color:var(--t3);text-align:center;padding:16px">Sin agentes personalizados aún</div>'; return; }
   el.innerHTML = `<div style="font-size:12px;color:var(--t3);margin-bottom:8px;font-weight:600">AGENTES GUARDADOS</div>`
     + stored.map(a=>`
     <div style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--b);border-radius:10px;margin-bottom:6px;background:var(--bg2)">

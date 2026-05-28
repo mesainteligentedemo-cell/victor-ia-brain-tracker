@@ -1,10 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
+﻿<!DOCTYPE html>
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#060609">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Victor IA — Video Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -168,6 +171,18 @@ input,select,textarea{font-family:var(--sans);outline:none;border:none}
 .audio-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
 .audio-chip span{font-size:.65rem;color:#c8e8c8;flex:1}
 .audio-chip button{font-size:.6rem;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--muted)}
+
+/* ══ VICTOR IA BRAND OVERRIDE ══ */
+:root{
+  --ink:#0C0C12;--ink2:#131317;--ink3:#1b1b1f;--ink4:#22222a;
+  --warm:#e5e1e7;--bone:rgba(229,225,231,.08);
+  --gold:#D8B4FE;--gold2:#c084fc;
+  --muted:rgba(229,225,231,.45);--rule:rgba(255,255,255,.09);
+  --accent:#3B82F6;--accent2:#D8B4FE;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --serif:'Plus Jakarta Sans',sans-serif;
+}
+html,body{background:#060609 !important}
 </style>
 </head>
 <body>

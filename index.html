@@ -1042,6 +1042,106 @@ body.light-mode #app{background:#F8F7F5!important}
 .preview-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:7px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;transition:background .15s}
 .preview-btn:hover{background:rgba(59,130,246,.22)}
 .preview-btn svg{flex-shrink:0}
+
+/* ====== BRAIN TRACKER — RESPONSIVE ALL DEVICES ====== */
+/* Dynamic viewport height (handles mobile URL bar) */
+html { height: 100%; height: 100dvh; }
+body { height: 100%; height: 100dvh; overscroll-behavior: none; }
+#app { min-height: 100dvh; }
+
+/* Safe area insets (iPhone notch/home bar) */
+#bnav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ── TABLET 600–899px ── */
+@media(min-width:600px) and (max-width:899px){
+  #app{max-width:100%!important;margin:0!important}
+  .ibar{margin:8px 20px 14px!important;border-radius:14px!important}
+  .msgs{padding:12px 20px 8px!important}
+  .mu,.ma{max-width:72%!important}
+  .sb-body{padding:0 20px 20px!important}
+  .nh{padding:14px 20px 12px!important}
+  .gh{padding:16px 20px 14px!important}
+  .mgrid{grid-template-columns:repeat(3,1fr)!important}
+  .studio-grid{grid-template-columns:repeat(3,1fr)!important}
+  .ag-grid{grid-template-columns:repeat(2,1fr)!important}
+  .trk-kpi{grid-template-columns:repeat(3,1fr)!important}
+  .overlay{align-items:center!important;justify-content:center!important}
+  .sheet{max-width:520px!important;border-radius:16px!important;max-height:85dvh!important}
+  .sheet-handle{display:none!important}
+}
+
+/* ── IMAGE EDITOR — fills all available space ── */
+#s-img-editor{overflow:hidden}
+#ed-canvas-area{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+#ed-canvas{image-rendering:pixelated}
+@media(min-width:900px){
+  #ed-right-panel{width:260px!important}
+  #ed-tools-sidebar{width:52px!important}
+}
+@media(min-width:1400px){
+  #ed-right-panel{width:300px!important}
+}
+@media(max-width:599px){
+  #ed-right-panel{display:none!important}
+  #ed-tools-sidebar{width:36px!important}
+}
+
+/* ── MODAL — mobile/tablet responsive ── */
+@media(max-width:599px){
+  .overlay{align-items:flex-end!important}
+  .sheet{
+    max-height:92dvh!important;
+    border-radius:20px 20px 0 0!important;
+    padding:20px 16px!important;
+  }
+}
+@media(min-width:600px) and (max-width:899px){
+  .overlay{align-items:center!important;justify-content:center!important}
+  .sheet{max-height:88dvh!important}
+}
+
+/* ── HOME DASHBOARD — responsive columns ── */
+@media(max-width:1100px){
+  .hm-row{grid-template-columns:1fr!important}
+}
+
+/* ── LANDSCAPE MOBILE ── */
+@media(max-height:500px) and (orientation:landscape){
+  .gh-title{font-size:22px!important}
+  .nh h1{font-size:15px!important}
+  .nh{padding:6px 16px!important}
+  #s-img-editor > div:first-child{height:36px!important}
+}
+
+/* ── BACK BTN consistent sizing ── */
+.back-btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:32px!important;
+  height:32px!important;
+}
+
+/* ── IMG CFG MODAL — full height small screens ── */
+@media(max-width:480px){
+  #m-img-cfg .sheet{max-height:96dvh!important;padding:16px 14px!important}
+}
+
+/* ── DESKTOP LARGE (1440px+) ── */
+@media(min-width:1440px){
+  #deskbar{width:280px!important}
+  #app{margin-left:280px!important}
+  .sheet{max-width:700px!important}
+  .msgs{padding:20px 40px 12px!important}
+  .mu{max-width:55%!important}
+  .ma{max-width:65%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1603,23 +1703,23 @@ body.light-mode #app{background:#F8F7F5!important}
 
   <!-- â•â•â•â• PUSH: CRM PIPELINE â•â•â•â• -->
   <div class="screen" id="s-crm">
-    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">âœ•</div></div>
-    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">â†</button><h1>CRM Pipeline</h1></div>
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>CRM Pipeline</h1></div>
     <div style="flex:1;overflow-y:auto" id="view-crm"></div>
   </div>
 
   <!-- â•â•â•â• PUSH: IMAGE EDITOR PHOTOSHOP/ILLUSTRATOR â•â•â•â• -->
   <div class="screen" id="s-img-editor">
     <div style="height:44px;display:flex;align-items:center;padding:0 8px;gap:5px;border-bottom:1px solid var(--b);flex-shrink:0;background:var(--bg2)">
-      <button class="back-btn" onclick="popScreen()" style="font-size:15px;padding:4px 9px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;cursor:pointer">â†</button>
+      <button class="back-btn" onclick="popScreen()" style="display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
       <span style="font-size:12px;font-weight:700;color:var(--t1)" id="ed-title">Editor</span>
-      <button onclick="_edUndo()" title="Ctrl+Z" style="background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:13px;flex-shrink:0">â†©</button>
-      <button onclick="_edRedo()" title="Ctrl+Y" style="background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:13px;flex-shrink:0">â†ª</button>
+      <button onclick="_edUndo()" title="Ctrl+Z" style="display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button>
+      <button onclick="_edRedo()" title="Ctrl+Y" style="display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg></button>
       <span id="ed-zoom-label" style="font-size:10px;color:var(--t3);min-width:34px;text-align:center">100%</span>
       <div style="flex:1"></div>
-      <button onclick="_edTogglePanel()" id="ed-panel-toggle" style="background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:14px;flex-shrink:0">â˜°</button>
-      <button onclick="_edShare()" style="background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:9px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0">â†‘ Publicar</button>
-      <button onclick="_edExportAndDownload()" style="background:var(--p);color:var(--bg);border:none;border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0">â¬‡ Guardar</button>
+      <button onclick="_edTogglePanel()" id="ed-panel-toggle" style="display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--b);color:var(--t2);border-radius:7px;width:28px;height:28px;cursor:pointer;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <button onclick="_edShare()" style="display:inline-flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:9px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Publicar</button>
+      <button onclick="_edExportAndDownload()" style="display:inline-flex;align-items:center;gap:5px;background:#3B82F6;color:#fff;border:none;border-radius:9px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Guardar</button>
     </div>
     <div style="height:40px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid var(--b);background:var(--bg2);overflow-x:auto;scrollbar-width:none;flex-shrink:0" id="ed-options-bar"></div>
     <div style="flex:1;display:flex;overflow:hidden;min-height:0">
@@ -1644,8 +1744,8 @@ body.light-mode #app{background:#F8F7F5!important}
 
   <!-- â•â•â•â• PUSH: KPIs AVANZADOS â•â•â•â• -->
   <div class="screen" id="s-kpis">
-    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">âœ•</div></div>
-    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">â†</button><h1>KPIs & Performance</h1></div>
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>KPIs & Performance</h1></div>
     <div style="flex:1;overflow-y:auto">
       <div class="kpi-grid-bt" id="kpi-cards-bt"></div>
       <div style="padding:12px 16px"><div style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:10px">Por categoría</div><div id="kpi-cats-chart" style="display:flex;flex-direction:column;gap:6px"></div></div>
@@ -1654,8 +1754,8 @@ body.light-mode #app{background:#F8F7F5!important}
 
   <!-- â•â•â•â• PUSH: SOFTWARE & APIS â•â•â•â• -->
   <div class="screen" id="s-software">
-    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">âœ•</div></div>
-    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">â†</button><h1>Software & APIs</h1></div>
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>Software & APIs</h1></div>
     <div style="flex:1;overflow-y:auto">
       <div id="sw-grid-bt" class="sw-grid-bt"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--b)"><span style="font-size:11px;color:var(--t3)">Costo total mensual</span><span id="sw-total-bt" style="font-size:18px;font-weight:700;color:#3B82F6"></span></div>
@@ -1663,8 +1763,8 @@ body.light-mode #app{background:#F8F7F5!important}
   </div>
 
   <div class="screen" id="s-organigrama">
-    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()">âœ•</div></div>
-    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()">â†</button><h1>Organigrama IA</h1></div>
+    <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>Organigrama IA</h1></div>
     <div style="flex:1;overflow-y:auto;padding:16px" id="org-body"></div>
   </div>
 
@@ -7662,49 +7762,49 @@ const _imgArOpts = ['1:1','16:9','9:16','4:3','3:2','21:9','2:3'];
 const _imgQOpts  = ['1K','2K','4K'];
 const _imgNOpts  = [1,2,3,4,6,8,9,12,16];
 const _imgStyleOpts = [
-  {id:'brand',   label:'ðŸ·ï¸ Tu Marca',    suffix:''},
-  {id:'luxury',  label:'âœ¨ Luxury',       suffix:'luxury gold dark tones sophisticated minimalism high-end editorial'},
-  {id:'tech',    label:'ðŸ”µ Tech',         suffix:'tech digital clean geometric gradient futuristic professional'},
-  {id:'minimal', label:'ðŸ¤ Minimal',      suffix:'minimalist generous white space clean typography neutral palette'},
-  {id:'dark',    label:'ðŸŒ‘ Dark Bold',    suffix:'dark bold high contrast dramatic cinematic deep shadows powerful'},
-  {id:'colorful',label:'ðŸŽ¨ Colorful',     suffix:'vibrant saturated palette energetic bold dynamic composition'},
-  {id:'photo',   label:'ðŸ“· Foto Real',    suffix:'hyperrealistic professional studio lighting sharp 8K cinematic'},
-  {id:'illustr', label:'ðŸ–¼ Ilustración',  suffix:'illustrated artistic creative hand-crafted expressive painterly'},
+  {id:'brand',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Tu Marca',    suffix:''},
+  {id:'luxury',  label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Luxury',       suffix:'luxury gold dark tones sophisticated minimalism high-end editorial'},
+  {id:'tech',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/><circle cx="12" cy="12" r="3"/></svg>Tech',         suffix:'tech digital clean geometric gradient futuristic professional'},
+  {id:'minimal', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><line x1="3" y1="8" x2="21" y2="8"/><line x1="6" y1="14" x2="18" y2="14"/></svg>Minimal',      suffix:'minimalist generous white space clean typography neutral palette'},
+  {id:'dark',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Dark Bold',    suffix:'dark bold high contrast dramatic cinematic deep shadows powerful'},
+  {id:'colorful',label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>Colorful',     suffix:'vibrant saturated palette energetic bold dynamic composition'},
+  {id:'photo',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Foto Real',    suffix:'hyperrealistic professional studio lighting sharp 8K cinematic'},
+  {id:'illustr', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>Ilustración',  suffix:'illustrated artistic creative hand-crafted expressive painterly'},
 ];
 const _imgAgeOpts = [
-  {id:'genz',   label:'16â€“24',    suffix:'Gen Z target audience, youthful trendy digital-native TikTok aesthetic'},
-  {id:'millen', label:'25â€“35',    suffix:'Millennial target, aspirational modern lifestyle work-life balance'},
-  {id:'genx',   label:'36â€“50',    suffix:'Gen X target, professional established premium quality trust'},
+  {id:'genz',   label:'16–24',    suffix:'Gen Z target audience, youthful trendy digital-native TikTok aesthetic'},
+  {id:'millen', label:'25–35',    suffix:'Millennial target, aspirational modern lifestyle work-life balance'},
+  {id:'genx',   label:'36–50',    suffix:'Gen X target, professional established premium quality trust'},
   {id:'boom',   label:'50+',      suffix:'Boomer target, trustworthy classic premium heritage established'},
   {id:'all',    label:'Universal',suffix:'broad universal demographic all ages inclusive appeal'},
 ];
 const _imgPersonaOpts = [
-  {id:'exec',      label:'ðŸ‘” Ejecutivo',   suffix:'executive professional persona formal authoritative results-driven'},
-  {id:'creative',  label:'ðŸŽ¨ Creativo',    suffix:'creative professional artistic expressive innovative bold'},
-  {id:'entre',     label:'ðŸš€ Emprendedor', suffix:'entrepreneur ambitious dynamic growth-mindset disruptive'},
-  {id:'lifestyle', label:'âœ¨ Lifestyle',   suffix:'lifestyle aspirational premium experiences luxury living'},
-  {id:'tech',      label:'ðŸ’» Tech',        suffix:'tech-savvy innovator digital forward-thinking modern'},
-  {id:'family',    label:'ðŸ‘¨â€ðŸ‘©â€ðŸ‘§ Familiar',  suffix:'family-oriented warm inclusive approachable trustworthy'},
-  {id:'analitico', label:'ðŸ” Analítico',   suffix:'analytical data-driven detail-oriented logical systematic precision'},
-  {id:'driver',    label:'âš¡ Driver',       suffix:'driver personality results-oriented dominant decisive fast-paced leader'},
-  {id:'amiable',   label:'ðŸ¤— Amiable',     suffix:'amiable warm empathetic supportive collaborative relationship-focused'},
-  {id:'expresivo', label:'ðŸ’« Expresivo',   suffix:'expressive enthusiastic optimistic social creative spontaneous vibrant'},
+  {id:'exec',      label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>Ejecutivo',   suffix:'executive professional persona formal authoritative results-driven'},
+  {id:'creative',  label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>Creativo',    suffix:'creative professional artistic expressive innovative bold'},
+  {id:'entre',     label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>Emprendedor', suffix:'entrepreneur ambitious dynamic growth-mindset disruptive'},
+  {id:'lifestyle', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/><circle cx="6.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg>Lifestyle',   suffix:'lifestyle aspirational premium experiences luxury living'},
+  {id:'tech',      label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Tech',        suffix:'tech-savvy innovator digital forward-thinking modern'},
+  {id:'family',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Familiar',  suffix:'family-oriented warm inclusive approachable trustworthy'},
+  {id:'analitico', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analítico',   suffix:'analytical data-driven detail-oriented logical systematic precision'},
+  {id:'driver',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Driver',       suffix:'driver personality results-oriented dominant decisive fast-paced leader'},
+  {id:'amiable',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Amiable',     suffix:'amiable warm empathetic supportive collaborative relationship-focused'},
+  {id:'expresivo', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z"/></svg>Expresivo',   suffix:'expressive enthusiastic optimistic social creative spontaneous vibrant'},
 ];
 const _imgMoodOpts = [
-  {id:'trust',   label:'ðŸ¤ Confianza',   suffix:'mood: trust reliability credibility stability solid'},
-  {id:'inspire', label:'âš¡ Inspiración', suffix:'mood: inspiration motivation aspiration empowerment uplifting'},
-  {id:'energy',  label:'ðŸ”¥ Energía',     suffix:'mood: energy excitement dynamic powerful bold impactful'},
-  {id:'calm',    label:'ðŸŒ¿ Serenidad',   suffix:'mood: calm serenity peace mindfulness tranquility balance'},
-  {id:'mystery', label:'ðŸŒ‘ Misterio',    suffix:'mood: mystery intrigue sophistication depth allure tension'},
-  {id:'joy',     label:'â˜€ï¸ Optimismo',   suffix:'mood: joy optimism positivity warmth celebratory bright'},
+  {id:'trust',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Confianza',   suffix:'mood: trust reliability credibility stability solid'},
+  {id:'inspire', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Inspiración', suffix:'mood: inspiration motivation aspiration empowerment uplifting'},
+  {id:'energy',  label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z"/></svg>Energía',     suffix:'mood: energy excitement dynamic powerful bold impactful'},
+  {id:'calm',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M2 22a10 10 0 0 1 10-10 10 10 0 0 0 10-10"/><path d="M6 22C6 17 9.5 13 14 12"/><path d="M10 22c0-3 1.5-4.5 5-6"/></svg>Serenidad',   suffix:'mood: calm serenity peace mindfulness tranquility balance'},
+  {id:'mystery', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Misterio',    suffix:'mood: mystery intrigue sophistication depth allure tension'},
+  {id:'joy',     label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>Optimismo',   suffix:'mood: joy optimism positivity warmth celebratory bright'},
 ];
 const _imgShotOpts = [
-  {id:'closeup', label:'ðŸ” Close-up',  suffix:'extreme close-up tight framing intimate detail'},
-  {id:'portrait',label:'ðŸ–¼ Portrait',  suffix:'portrait medium shot subject centered balanced composition'},
-  {id:'wide',    label:'ðŸŒ„ Wide',      suffix:'wide establishing shot environmental storytelling context'},
-  {id:'overhead',label:'ðŸ“ Cenital',   suffix:'overhead bird-eye top-down flat lay symmetrical'},
-  {id:'minimal', label:'â¬œ Minimal',   suffix:'minimal composition negative space isolation clean'},
-  {id:'dynamic', label:'âš¡ Dinámico',  suffix:'dynamic diagonal composition movement action energy kinetic'},
+  {id:'closeup', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Close-up',  suffix:'extreme close-up tight framing intimate detail'},
+  {id:'portrait',label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="2" width="18" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M6 20c0-3.31 2.69-6 6-6s6 2.69 6 6"/></svg>Portrait',  suffix:'portrait medium shot subject centered balanced composition'},
+  {id:'wide',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Wide',      suffix:'wide establishing shot environmental storytelling context'},
+  {id:'overhead',label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/></svg>Cenital',   suffix:'overhead bird-eye top-down flat lay symmetrical'},
+  {id:'minimal', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="2"/></svg>Minimal',   suffix:'minimal composition negative space isolation clean'},
+  {id:'dynamic', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><line x1="5" y1="17" x2="19" y2="7"/><polyline points="14 5 19 7 17 12"/></svg>Dinámico',  suffix:'dynamic diagonal composition movement action energy kinetic'},
 ];
 const _imgModelOpts = [
   {id:'auto',            label:'âœ¦ Auto',         desc:'Selección inteligente según filtros',  badge:''},
@@ -7723,23 +7823,23 @@ const _imgModelOpts = [
   {id:'topaz',           label:'Topaz',            desc:'High-resolution upscaler',            badge:''},
 ];
 const _imgPlatformOpts = [
-  {id:'ig',   label:'ðŸ“¸ Instagram', suffix:'Instagram thumb-stopping scroll-stopper high-engagement feed post'},
-  {id:'fb',   label:'ðŸ‘¥ Facebook',  suffix:'Facebook warm approachable viral shareable organic reach'},
-  {id:'li',   label:'ðŸ’¼ LinkedIn',  suffix:'LinkedIn professional authority clean premium B2B thought leadership'},
-  {id:'tt',   label:'ðŸŽµ TikTok',    suffix:'TikTok Gen Z viral bold high-contrast hook first-frame retention'},
-  {id:'tw',   label:'ð• Twitter',   suffix:'Twitter/X impactful minimalist instant visual impact'},
-  {id:'yt',   label:'â–¶ï¸ YouTube',   suffix:'YouTube thumbnail high-contrast bold text readable at small size CTR'},
-  {id:'pin',  label:'ðŸ“Œ Pinterest', suffix:'Pinterest vertical inspirational lifestyle aspirational saves'},
+  {id:'ig',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>Instagram', suffix:'Instagram thumb-stopping scroll-stopper high-engagement feed post'},
+  {id:'fb',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Facebook',  suffix:'Facebook warm approachable viral shareable organic reach'},
+  {id:'li',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn',  suffix:'LinkedIn professional authority clean premium B2B thought leadership'},
+  {id:'tt',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>TikTok',    suffix:'TikTok Gen Z viral bold high-contrast hook first-frame retention'},
+  {id:'tw',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>Twitter',   suffix:'Twitter/X impactful minimalist instant visual impact'},
+  {id:'yt',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>YouTube',   suffix:'YouTube thumbnail high-contrast bold text readable at small size CTR'},
+  {id:'pin',  label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M12 2a9 9 0 0 1 3.6 17.2c-.1-.9-.2-2.3.1-3.3l1.1-4.7s.3-.6.3-1.4c0-1.3-.8-2.3-1.9-2.3-.9 0-1.3.7-1.3 1.5 0 .9.6 2.2.6 3.4 0 1.4-1 2.6-2.5 2.6-1.8 0-2.8-1.5-2.8-3.2 0-2.7 1.9-6.5 1.9-6.5s-3.1 1.3-3.1 5.2c0 .5.1 1.1.3 1.6-.9 3.8-.7 5.9-.7 5.9A9 9 0 0 1 12 2z"/></svg>Pinterest', suffix:'Pinterest vertical inspirational lifestyle aspirational saves'},
 ];
 const _imgFormatoOpts = [
-  {id:'post',     label:'ðŸ“± Post',     suffix:'single image post optimized composition clear focal point'},
-  {id:'carousel', label:'ðŸŽ  Carrusel', suffix:'carousel first slide hook, swipe-inducing visual design'},
-  {id:'story',    label:'âš¡ Story',    suffix:'story vertical 9:16 full-screen immersive design'},
-  {id:'reel',     label:'ðŸŽ¬ Reel',     suffix:'reel thumbnail first-frame cinematic hook cover'},
-  {id:'poster',   label:'ðŸ–¼ Poster',   suffix:'poster high-impact typography print-quality layout'},
-  {id:'flyer',    label:'ðŸ“„ Flyer',    suffix:'promotional flyer clear hierarchy CTA marketing'},
-  {id:'mockup',   label:'ðŸ“¦ Mockup',   suffix:'product mockup photorealistic lifestyle placement context'},
-  {id:'merch',    label:'ðŸ‘• Merch',    suffix:'merchandise product design wearable branding apparel'},
+  {id:'post',     label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Post',     suffix:'single image post optimized composition clear focal point'},
+  {id:'carousel', label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="2" y="5" width="6" height="14" rx="1"/><rect x="9" y="3" width="6" height="18" rx="1"/><rect x="16" y="5" width="6" height="14" rx="1"/></svg>Carrusel', suffix:'carousel first slide hook, swipe-inducing visual design'},
+  {id:'story',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/></svg>Story',    suffix:'story vertical 9:16 full-screen immersive design'},
+  {id:'reel',     label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Reel',     suffix:'reel thumbnail first-frame cinematic hook cover'},
+  {id:'poster',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/></svg>Poster',   suffix:'poster high-impact typography print-quality layout'},
+  {id:'flyer',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Flyer',    suffix:'promotional flyer clear hierarchy CTA marketing'},
+  {id:'mockup',   label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Mockup',   suffix:'product mockup photorealistic lifestyle placement context'},
+  {id:'merch',    label:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>Merch',    suffix:'merchandise product design wearable branding apparel'},
 ];
 
 const _imgArSuffix = {

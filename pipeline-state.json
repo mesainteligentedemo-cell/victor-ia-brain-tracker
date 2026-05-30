@@ -1,0 +1,70 @@
+{
+  "actualizado": "2026-05-30T18:01:05",
+  "columnas": {
+    "Lead": [],
+    "Propuesta": [
+      {
+        "id": "aldo_rendon",
+        "nombre": "Aldo Rendón",
+        "empresa": "Remi Creative",
+        "tipo": "diseño web / branding",
+        "valor": 0,
+        "etapa": "propuesta",
+        "etapa_label": "Propuesta enviada",
+        "prob": 0.4,
+        "dias_en_etapa": 19,
+        "necesita_seguimiento": true,
+        "fecha_contacto": "2026-05-09"
+      },
+      {
+        "id": "roes_&_co",
+        "nombre": "ROES & CO",
+        "empresa": "inversionesconplusvalia.com.mx",
+        "tipo": "auditoría SEO + propuesta de optimización",
+        "valor": 68000,
+        "etapa": "propuesta",
+        "etapa_label": "Propuesta enviada",
+        "prob": 0.4,
+        "dias_en_etapa": 10,
+        "necesita_seguimiento": true,
+        "fecha_contacto": "2026-05-20"
+      },
+      {
+        "id": "seabird_hyatt",
+        "nombre": "Seabird Ocean Resort & Spa",
+        "empresa": "Hyatt",
+        "tipo": "diseño web / sitio web luxury",
+        "valor": 0,
+        "etapa": "propuesta",
+        "etapa_label": "Propuesta enviada",
+        "prob": 0.4,
+        "dias_en_etapa": 10,
+        "necesita_seguimiento": true,
+        "fecha_contacto": "2026-05-20"
+      },
+      {
+        "id": "rosa_laura_ubeda",
+        "nombre": "Rosa Laura Ubeda",
+        "empresa": "Propiedad particular Puebla",
+        "tipo": "Video y foto inmobiliaria",
+        "valor": 0,
+        "etapa": "propuesta",
+        "etapa_label": "Propuesta enviada",
+        "prob": 0.4,
+        "dias_en_etapa": 8,
+        "necesita_seguimiento": true,
+        "fecha_contacto": "2026-05-22"
+      }
+    ],
+    "Negociacion": [],
+    "Ganado": [],
+    "Perdido": []
+  },
+  "kpis": {
+    "pipeline_total": 68000,
+    "pipeline_ponderado": 27200,
+    "ganado": 0,
+    "clientes_activos": 4,
+    "seguimientos_hoy": 4
+  }
+}

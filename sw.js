@@ -1,4 +1,4 @@
-const CACHE = 'vib-v90';
+﻿const CACHE = 'vib-v135';
 const ASSETS = ['./', './index.html', './studio.html', './manifest.json'];
 
 self.addEventListener('install', e => {
@@ -29,3 +29,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
   }
 });
+
+
+
+
+
+
+
+
+

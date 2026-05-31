@@ -1,4 +1,4 @@
-﻿const CACHE = 'vib-v137';
+﻿const CACHE = 'vib-v138';
 const ASSETS = ['./', './index.html', './studio.html', './manifest.json'];
 
 self.addEventListener('install', e => {

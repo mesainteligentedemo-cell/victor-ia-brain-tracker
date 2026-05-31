@@ -184,16 +184,16 @@
   function flush(urgent) {
     var body = JSON.stringify(payload(false));
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon(COLLECTOR, new Blob([body], { type: "application/json" }));
-      else fetch(COLLECTOR, { method: "POST", body: body, headers: { "Content-Type": "application/json" }, keepalive: true });
+      if (navigator.sendBeacon) navigator.sendBeacon(COLLECTOR, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+      else fetch(COLLECTOR, { method: "POST", body: body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, keepalive: true });
     } catch (e) {}
   }
 
   function flushFinal() {
     var body = JSON.stringify(payload(true));
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon(COLLECTOR, new Blob([body], { type: "application/json" }));
-      else fetch(COLLECTOR, { method: "POST", body: body, headers: { "Content-Type": "application/json" }, keepalive: true });
+      if (navigator.sendBeacon) navigator.sendBeacon(COLLECTOR, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+      else fetch(COLLECTOR, { method: "POST", body: body, headers: { "Content-Type": "text/plain;charset=UTF-8" }, keepalive: true });
     } catch (e) {}
   }
 

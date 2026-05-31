@@ -1,0 +1,21 @@
+{
+  "shots": [
+    {
+      "site": "victor-ia-website",
+      "slug": "/",
+      "file": "victor_ia_website__root.png",
+      "url": "https://victor-ia-website.vercel.app/",
+      "w": 1440,
+      "h": 10459
+    },
+    {
+      "site": "victor-ia.xyz",
+      "slug": "/prueba",
+      "file": "victor_ia_xyz__prueba.png",
+      "url": "https://victor-ia.xyz/prueba",
+      "w": 1440,
+      "h": 900
+    }
+  ],
+  "count": 2
+}

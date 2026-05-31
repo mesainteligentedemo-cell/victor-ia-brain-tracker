@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heatmap & Analytics · Victor IA</title>
+<style>
+  :root{ --bg:#08080c; --panel:#101018; --panel2:#16161f; --b:rgba(255,255,255,.08);
+         --t1:#eef0f6; --t2:#a4a8b6; --t3:#6c7080; --blue:#3B82F6; --pur:#8B5CF6; --grn:#22c55e; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t1);
+       -webkit-font-smoothing:antialiased}
+  .top{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--b);
+       position:sticky;top:0;background:rgba(8,8,12,.85);backdrop-filter:blur(14px);z-index:20}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:16px;background:linear-gradient(135deg,var(--blue),var(--pur));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .top .tag{font-size:11px;letter-spacing:.15em;color:var(--t3)}
+  select{background:var(--panel2);color:var(--t1);border:1px solid var(--b);border-radius:10px;
+         padding:8px 12px;font-size:13px;font-family:inherit;outline:none;cursor:pointer}
+  select:focus{border-color:var(--blue)}
+  .wrap{display:flex;gap:0;min-height:calc(100vh - 61px)}
+  .side{width:300px;flex-shrink:0;border-right:1px solid var(--b);padding:18px;overflow-y:auto;max-height:calc(100vh - 61px)}
+  .main{flex:1;padding:22px;overflow:auto}
+  .lbl{font-size:10px;letter-spacing:.14em;color:var(--t3);margin:16px 0 7px;text-transform:uppercase}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+  .kpi{background:var(--panel);border:1px solid var(--b);border-radius:14px;padding:13px 14px}
+  .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+          background:linear-gradient(135deg,var(--blue),var(--pur));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .kpi .k{font-size:10.5px;color:var(--t2);margin-top:2px}
+  .seg{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chip{font-size:11px;padding:5px 10px;border-radius:18px;border:1px solid var(--b);background:var(--panel2);
+        color:var(--t2);cursor:pointer;transition:.15s}
+  .chip.on{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.4);color:#bcd4ff}
+  .stage{position:relative;display:inline-block;border-radius:14px;overflow:hidden;border:1px solid var(--b);
+         box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:100%}
+  .stage img{display:block;width:100%;height:auto}
+  .stage canvas{position:absolute;inset:0;pointer-events:none}
+  .empty{color:var(--t3);font-size:14px;text-align:center;padding:80px 20px;line-height:1.7}
+  .top-list .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:7px 0;border-bottom:1px solid var(--b)}
+  .top-list .row b{color:var(--t1);font-weight:600}
+  .top-list .row span{color:var(--t3);font-variant-numeric:tabular-nums}
+  .journey{margin-top:6px}
+  .jstep{display:flex;gap:10px;align-items:flex-start;padding:8px 0;position:relative}
+  .jdot{width:9px;height:9px;border-radius:50%;background:var(--blue);margin-top:5px;flex-shrink:0;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+  .jstep .s{font-size:12.5px;color:var(--t1)}
+  .jstep .m{font-size:10.5px;color:var(--t3)}
+  .pill-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--grn)}
+  .pill-live i{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn);animation:pp 1.8s infinite}
+  @keyframes pp{0%,100%{opacity:1}50%{opacity:.35}}
+  .hint{font-size:11px;color:var(--t3);margin-top:10px;line-height:1.6}
+  a.btn{display:inline-block;margin-top:10px;font-size:12px;color:#bcd4ff;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">VICTOR IA</div>
+    <div class="tag">HEATMAP · ANALYTICS</div>
+    <span class="pill-live" style="margin-left:auto"><i></i> en vivo</span>
+  </div>
+  <div class="wrap">
+    <aside class="side">
+      <div class="lbl">Sitio</div>
+      <select id="selSite" style="width:100%"></select>
+      <div class="lbl">Página (slug)</div>
+      <select id="selSlug" style="width:100%"></select>
+      <div class="lbl">Usuario</div>
+      <select id="selUser" style="width:100%"><option value="">Todos los usuarios</option></select>
+      <div class="lbl">Métricas</div>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kVisits">—</div><div class="k">Visitas</div></div>
+        <div class="kpi"><div class="v" id="kClicks">—</div><div class="k">Clics</div></div>
+        <div class="kpi"><div class="v" id="kTime">—</div><div class="k">Tiempo medio</div></div>
+        <div class="kpi"><div class="v" id="kScroll">—</div><div class="k">Scroll medio</div></div>
+      </div>
+      <div class="lbl">Top clics (qué tocaron)</div>
+      <div class="top-list" id="topClicks"></div>
+      <div class="lbl">Recorrido del usuario</div>
+      <div class="journey" id="journey"><div class="hint">Elige un usuario para ver su recorrido.</div></div>
+      <a class="btn" href="./index.html">← Volver al Brain Tracker</a>
+    </aside>
+    <main class="main">
+      <div id="stageWrap"><div class="empty" id="emptyMsg">Cargando datos…</div></div>
+    </main>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/heatmap.js@2.0.5/build/heatmap.min.js"></script>
+<script>
+const N8N = "https://n8n.srv1013903.hstgr.cloud/webhook";
+const SHOTS = "./heatmaps";
+let DATA = null, MANIFEST = {shots:[]}, hm = null;
+
+const $ = id => document.getElementById(id);
+const sanitize = s => (s||"").replace(/[^a-zA-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60) || "root";
+const fmtTime = ms => { const s=Math.round(ms/1000); return s<60? s+"s" : Math.floor(s/60)+"m "+(s%60)+"s"; };
+
+async function load(){
+  try{
+    const [a, m] = await Promise.all([
+      fetch(N8N+"/analytics?t="+Date.now()).then(r=>r.json()).catch(()=>({sessions:[],slugs:{}})),
+      fetch(SHOTS+"/manifest.json?t="+Date.now()).then(r=>r.ok?r.json():{shots:[]}).catch(()=>({shots:[]}))
+    ]);
+    DATA = a; MANIFEST = m;
+    buildSites();
+  }catch(e){ $("emptyMsg").textContent = "No se pudo cargar /analytics."; }
+}
+
+function sessions(){ return (DATA && DATA.sessions) || []; }
+function sites(){ const s=new Set(); sessions().forEach(x=>x.site&&s.add(x.site)); return [...s]; }
+
+function buildSites(){
+  const ss = sites();
+  if(!ss.length){ $("emptyMsg").innerHTML = "Aún no hay tráfico registrado.<br>En cuanto alguien visite tus sitios, el heatmap aparece aquí."; return; }
+  $("selSite").innerHTML = ss.map(s=>`<option>${s}</option>`).join("");
+  $("selSite").onchange = buildSlugs;
+  buildSlugs();
+}
+function slugsFor(site){ const set=new Set(); sessions().filter(s=>s.site===site).forEach(s=>{Object.keys(s.pages||{}).forEach(k=>set.add(k));(s.slugsVisited||[]).forEach(k=>set.add(k));}); return [...set]; }
+function usersFor(site){ const set=new Set(); sessions().filter(s=>s.site===site).forEach(s=>s.visitorId&&set.add(s.visitorId)); return [...set]; }
+
+function buildSlugs(){
+  const site = $("selSite").value;
+  $("selSlug").innerHTML = slugsFor(site).map(s=>`<option>${s}</option>`).join("") || "<option>/</option>";
+  $("selUser").innerHTML = '<option value="">Todos los usuarios</option>' + usersFor(site).map((u,i)=>`<option value="${u}">Usuario ${i+1} · ${u.slice(-6)}</option>`).join("");
+  $("selSlug").onchange = render;
+  $("selUser").onchange = render;
+  render();
+}
+
+function collectClicks(site, slug, user){
+  const cl=[];
+  sessions().filter(s=>s.site===site && (!user || s.visitorId===user)).forEach(s=>{
+    const p=(s.pages||{})[slug]; if(p&&p.clicks) cl.push(...p.clicks);
+  });
+  return cl;
+}
+function pageStats(site, slug, user){
+  let visits=0, timeSum=0, scrollSum=0, n=0, clicks=0;
+  sessions().filter(s=>s.site===site && (!user||s.visitorId===user)).forEach(s=>{
+    const p=(s.pages||{})[slug]; if(!p) return;
+    visits+=p.views||1; timeSum+=p.activeMs||0; scrollSum+=p.maxScroll||0; clicks+=(p.clicks||[]).length; n++;
+  });
+  return {visits, avgTime:n?timeSum/n:0, avgScroll:n?Math.round(scrollSum/n):0, clicks};
+}
+
+function render(){
+  const site=$("selSite").value, slug=$("selSlug").value, user=$("selUser").value;
+  const st = pageStats(site,slug,user);
+  $("kVisits").textContent = st.visits; $("kClicks").textContent = st.clicks;
+  $("kTime").textContent = st.avgTime?fmtTime(st.avgTime):"—"; $("kScroll").textContent = st.avgScroll+"%";
+  // top clics
+  const clicks = collectClicks(site,slug,user);
+  const byTxt={}; clicks.forEach(c=>{ const k=(c.txt||c.sel||"(elemento)").slice(0,32); byTxt[k]=(byTxt[k]||0)+1; });
+  $("topClicks").innerHTML = Object.entries(byTxt).sort((a,b)=>b[1]-a[1]).slice(0,8)
+    .map(([k,v])=>`<div class="row"><b>${k||"·"}</b><span>${v}</span></div>`).join("") || '<div class="hint">Sin clics en esta página.</div>';
+  // journey
+  renderJourney(site,user);
+  // screenshot + heatmap
+  const shot = MANIFEST.shots.find(s=>s.site===site && s.slug===slug);
+  const wrap = $("stageWrap");
+  if(!shot){
+    wrap.innerHTML = `<div class="empty">No hay screenshot de <b>${site}${slug}</b> todavía.<br>Corre <code>py heatmap-shots.py</code> y haz deploy para capturarlo.<br><br>Mientras, los clics registrados son: <b>${clicks.length}</b></div>`;
+    return;
+  }
+  wrap.innerHTML = `<div class="stage" id="stage"><img id="shotImg" src="${SHOTS}/${shot.file}?t=${Date.now()}"></div>`;
+  const img = $("shotImg");
+  img.onload = ()=>paintHeat(clicks, img);
+}
+
+function paintHeat(clicks, img){
+  const stage = $("stage");
+  // limpiar canvas previo
+  stage.querySelectorAll("canvas").forEach(c=>c.remove());
+  const w = img.clientWidth, h = img.clientHeight;
+  const cont = document.createElement("div");
+  cont.style.cssText = `position:absolute;inset:0;width:${w}px;height:${h}px`;
+  stage.appendChild(cont);
+  const inst = h337.create({ container:cont, radius:36, maxOpacity:.7, minOpacity:0, blur:.85,
+    gradient:{".3":"#1e3a8a",".55":"#3B82F6",".75":"#a855f7",".9":"#f59e0b","1":"#ef4444"} });
+  const pts = clicks.map(c=>({ x:Math.round((c.px||0)*w), y:Math.round((c.py||0)*h), value:1 }));
+  inst.setData({ max: Math.max(3, Math.round(pts.length/8)), data: pts });
+}
+
+function renderJourney(site,user){
+  const j=$("journey");
+  if(!user){ j.innerHTML='<div class="hint">Elige un usuario para ver su recorrido paso a paso.</div>'; return; }
+  const s = sessions().find(x=>x.site===site && x.visitorId===user);
+  if(!s){ j.innerHTML='<div class="hint">Sin datos.</div>'; return; }
+  const steps = (s.slugsVisited||Object.keys(s.pages||{}));
+  j.innerHTML = steps.map(sl=>{ const p=(s.pages||{})[sl]||{};
+    return `<div class="jstep"><div class="jdot"></div><div><div class="s">${sl}</div><div class="m">${p.activeMs?fmtTime(p.activeMs):"—"} · ${(p.clicks||[]).length} clics · scroll ${p.maxScroll||0}%</div></div></div>`;
+  }).join("");
+}
+
+load();
+setInterval(load, 30000); // refresco en vivo cada 30s
+</script>
+</body>
+</html>

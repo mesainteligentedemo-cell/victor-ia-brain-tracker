@@ -1,6 +1,14 @@
 {
   "shots": [
     {
+      "site": "demo",
+      "slug": "/demo-heatmap.html",
+      "file": "demo__demo_heatmap_html.png",
+      "url": "https://victor-ia-brain-tracker.vercel.app/demo-heatmap.html",
+      "w": 1440,
+      "h": 2645
+    },
+    {
       "site": "victor-ia-website",
       "slug": "/",
       "file": "victor_ia_website__root.png",
@@ -15,7 +23,15 @@
       "url": "https://victor-ia.xyz/prueba",
       "w": 1440,
       "h": 900
+    },
+    {
+      "site": "vtc-capacitacion",
+      "slug": "/",
+      "file": "vtc_capacitacion__root.png",
+      "url": "https://vtc-capacitacion-deploy.vercel.app/",
+      "w": 1440,
+      "h": 95348
     }
   ],
-  "count": 2
+  "count": 4
 }

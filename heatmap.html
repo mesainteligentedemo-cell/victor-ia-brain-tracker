@@ -107,9 +107,11 @@ async function load(){
 function sessions(){ return (DATA && DATA.sessions) || []; }
 function sites(){ const s=new Set(); sessions().forEach(x=>x.site&&s.add(x.site)); return [...s]; }
 
+function clicksForSite(site){ let n=0; sessions().filter(s=>s.site===site).forEach(s=>n+=s.totalClicks||0); return n; }
 function buildSites(){
-  const ss = sites();
+  let ss = sites();
   if(!ss.length){ $("emptyMsg").innerHTML = "Aún no hay tráfico registrado.<br>En cuanto alguien visite tus sitios, el heatmap aparece aquí."; return; }
+  ss = ss.sort((a,b)=>clicksForSite(b)-clicksForSite(a)); // primero el sitio con más clics
   $("selSite").innerHTML = ss.map(s=>`<option>${s}</option>`).join("");
   $("selSite").onchange = buildSlugs;
   buildSlugs();
@@ -163,21 +165,37 @@ function render(){
   }
   wrap.innerHTML = `<div class="stage" id="stage"><img id="shotImg" src="${SHOTS}/${shot.file}?t=${Date.now()}"></div>`;
   const img = $("shotImg");
-  img.onload = ()=>paintHeat(clicks, img);
+  const go = ()=>paintHeat(clicks, img);
+  img.onload = go;
+  if(img.complete && img.naturalWidth) setTimeout(go, 30); // si ya estaba lista (caché)
 }
 
 function paintHeat(clicks, img){
   const stage = $("stage");
-  // limpiar canvas previo
-  stage.querySelectorAll("canvas").forEach(c=>c.remove());
-  const w = img.clientWidth, h = img.clientHeight;
+  if(!stage) return;
+  stage.querySelectorAll(".heat").forEach(c=>c.remove());
+  const w = img.clientWidth || img.naturalWidth, h = img.clientHeight || img.naturalHeight;
   const cont = document.createElement("div");
-  cont.style.cssText = `position:absolute;inset:0;width:${w}px;height:${h}px`;
+  cont.className = "heat";
+  cont.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;z-index:5;pointer-events:none`;
   stage.appendChild(cont);
-  const inst = h337.create({ container:cont, radius:36, maxOpacity:.7, minOpacity:0, blur:.85,
-    gradient:{".3":"#1e3a8a",".55":"#3B82F6",".75":"#a855f7",".9":"#f59e0b","1":"#ef4444"} });
   const pts = clicks.map(c=>({ x:Math.round((c.px||0)*w), y:Math.round((c.py||0)*h), value:1 }));
-  inst.setData({ max: Math.max(3, Math.round(pts.length/8)), data: pts });
+  const radius = Math.max(28, Math.round(w*0.035));
+  if(window.h337){
+    try{
+      const inst = h337.create({ container:cont, radius, maxOpacity:.75, minOpacity:0, blur:.82,
+        gradient:{".3":"#1e3a8a",".55":"#3B82F6",".75":"#a855f7",".9":"#f59e0b","1":"#ef4444"} });
+      inst.setData({ max: Math.max(2, Math.round(pts.length/6)), data: pts });
+      return;
+    }catch(e){ /* fallback abajo */ }
+  }
+  // fallback: canvas con halos radiales si heatmap.js no cargó
+  const cv = document.createElement("canvas"); cv.width=w; cv.height=h;
+  cv.style.cssText="position:absolute;inset:0"; cont.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  pts.forEach(p=>{ const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);
+    g.addColorStop(0,"rgba(239,68,68,.55)"); g.addColorStop(.5,"rgba(168,85,247,.35)"); g.addColorStop(1,"rgba(59,130,246,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,radius,0,7); ctx.fill(); });
 }
 
 function renderJourney(site,user){

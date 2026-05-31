@@ -1,4 +1,4 @@
-﻿const CACHE = 'vib-v136';
+﻿const CACHE = 'vib-v137';
 const ASSETS = ['./', './index.html', './studio.html', './manifest.json'];
 
 self.addEventListener('install', e => {
@@ -15,18 +15,27 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Network-first para index.html, cache-first para el resto
+// Network-first para index.html, cache-first para el resto.
+// IMPORTANTE: NO tocar peticiones que no sean GET del mismo origen
+// (deja pasar beacons de tracking, POST a n8n, cross-origin, etc.)
 self.addEventListener('fetch', e => {
-  if (e.request.url.includes('index.html') || e.request.url.endsWith('/')) {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  let sameOrigin = false;
+  try { sameOrigin = new URL(req.url).origin === self.location.origin; } catch (_) {}
+  if (!sameOrigin) return;
+  // no cachear el tracker ni el heatmap (queremos siempre la versión fresca)
+  if (req.url.includes('vi-track.js') || req.url.includes('heatmap')) {
+    e.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
+  if (req.url.includes('index.html') || req.url.endsWith('/')) {
     e.respondWith(
-      fetch(e.request).then(r => {
-        const clone = r.clone();
-        caches.open(CACHE).then(c => c.put(e.request, clone));
-        return r;
-      }).catch(() => caches.match(e.request))
+      fetch(req).then(r => { const clone = r.clone(); caches.open(CACHE).then(c => c.put(req, clone)); return r; })
+        .catch(() => caches.match(req))
     );
   } else {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    e.respondWith(caches.match(req).then(r => r || fetch(req)));
   }
 });
 

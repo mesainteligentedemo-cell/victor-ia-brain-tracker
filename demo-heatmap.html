@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Heatmap · Victor IA</title>
+<script>window.VI_TRACK={site:"demo"};</script>
+<script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="demo"></script>
+<style>
+  :root{--bg:#07070b;--p:#101019;--b:rgba(255,255,255,.09);--t1:#eef0f6;--t2:#a4a8b6;--t3:#6c7080;--blue:#3B82F6;--pur:#8B5CF6;--grn:#22c55e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a,button{cursor:pointer;font-family:inherit}
+  .nav{position:sticky;top:0;display:flex;align-items:center;gap:26px;padding:16px 7vw;background:rgba(7,7,11,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--b);z-index:10}
+  .brand{font-weight:800;background:linear-gradient(135deg,var(--blue),var(--pur));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav a{color:var(--t2);text-decoration:none;font-size:14px}
+  .nav a:hover{color:var(--t1)}
+  .nav .cta{margin-left:auto;background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff;padding:9px 18px;border-radius:10px;border:none;font-weight:600;font-size:14px}
+  section{padding:80px 7vw;border-bottom:1px solid var(--b)}
+  .hero{text-align:center;padding:110px 7vw}
+  .hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+  .hero h1 span{background:linear-gradient(135deg,var(--blue),var(--pur));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{color:var(--t2);font-size:18px;margin:20px auto 34px;max-width:560px}
+  .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;border:none}
+  .btn.primary{background:linear-gradient(135deg,var(--blue),var(--pur));color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--b);color:var(--t1)}
+  h2{font-size:30px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:10px}
+  .sub{color:var(--t2);text-align:center;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1000px;margin:0 auto}
+  .card{background:var(--p);border:1px solid var(--b);border-radius:16px;padding:26px;transition:.18s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.4)}
+  .card .ic{font-size:30px}
+  .card h3{margin:12px 0 6px;font-size:18px}
+  .card p{color:var(--t2);font-size:14px}
+  .card a{display:inline-block;margin-top:14px;color:#93c5fd;text-decoration:none;font-size:13px;font-weight:600}
+  .price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:820px;margin:0 auto}
+  .plan{background:var(--p);border:1px solid var(--b);border-radius:18px;padding:28px;text-align:center}
+  .plan.feat{border-color:rgba(139,92,246,.5);box-shadow:0 20px 60px rgba(139,92,246,.12)}
+  .plan .amt{font-size:38px;font-weight:800;margin:8px 0}
+  .plan button{width:100%;margin-top:18px;padding:12px;border-radius:10px}
+  .faq{max-width:680px;margin:0 auto}
+  .q{background:var(--p);border:1px solid var(--b);border-radius:12px;padding:16px 20px;margin-bottom:10px;cursor:pointer}
+  .q b{font-size:15px}
+  .q p{color:var(--t2);font-size:14px;margin-top:8px;display:none}
+  .q.open p{display:block}
+  footer{padding:50px 7vw;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;color:var(--t3);font-size:13px}
+  footer a{color:var(--t2);text-decoration:none;display:block;margin:6px 0}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--p);border:1px solid var(--b);padding:12px 20px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;z-index:50}
+  .toast.show{opacity:1}
+  .banner{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(139,92,246,.12));border:1px solid rgba(59,130,246,.25);border-radius:14px;padding:14px 20px;max-width:760px;margin:0 auto 30px;text-align:center;font-size:14px;color:#bcd4ff}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <span class="brand">VICTOR IA</span>
+    <a href="#servicios" onclick="t('Nav: Servicios')">Servicios</a>
+    <a href="#precios" onclick="t('Nav: Precios')">Precios</a>
+    <a href="#faq" onclick="t('Nav: FAQ')">FAQ</a>
+    <button class="cta" onclick="t('CTA navbar: Empezar')">Empezar ahora</button>
+  </nav>
+
+  <div class="hero">
+    <div class="banner">🧪 Página de prueba — haz clic en todo, navega, scrollea. Tu mapa de calor se está midiendo.</div>
+    <h1>Inteligencia artificial<br><span>que vende por ti</span></h1>
+    <p>Automatiza tus conversiones, llamadas y seguimiento con agentes IA de Victor IA.</p>
+    <div class="row">
+      <button class="btn primary" onclick="t('HERO: Solicitar demo')">Solicitar demo gratis</button>
+      <button class="btn ghost" onclick="t('HERO: Ver video')">▶ Ver video</button>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <h2>Nuestros servicios</h2>
+    <p class="sub">Haz clic en el que más te interese</p>
+    <div class="grid">
+      <div class="card" onclick="t('Card: Sitios Web')"><div class="ic">🌐</div><h3>Sitios Web 4.0</h3><p>Webs premium que convierten visitantes en clientes.</p><a>Saber más →</a></div>
+      <div class="card" onclick="t('Card: Agentes IA')"><div class="ic">🤖</div><h3>Agentes IA</h3><p>Chatbots y llamadas con voz IA 24/7.</p><a>Saber más →</a></div>
+      <div class="card" onclick="t('Card: Video IA')"><div class="ic">🎬</div><h3>Video con IA</h3><p>Comerciales y contenido generado con IA.</p><a>Saber más →</a></div>
+      <div class="card" onclick="t('Card: Automatización')"><div class="ic">⚙️</div><h3>Automatización</h3><p>n8n + IA para tus procesos.</p><a>Saber más →</a></div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <h2>Planes</h2>
+    <p class="sub">Elige el tuyo</p>
+    <div class="price">
+      <div class="plan"><h3>Starter</h3><div class="amt">$5k</div><p style="color:var(--t2);font-size:13px">Para empezar</p><button class="btn ghost" onclick="t('Plan: Starter')">Elegir Starter</button></div>
+      <div class="plan feat"><h3>Pro ⭐</h3><div class="amt">$15k</div><p style="color:var(--t2);font-size:13px">El más popular</p><button class="btn primary" onclick="t('Plan: Pro')">Elegir Pro</button></div>
+      <div class="plan"><h3>Enterprise</h3><div class="amt">$40k</div><p style="color:var(--t2);font-size:13px">A medida</p><button class="btn ghost" onclick="t('Plan: Enterprise')">Contactar ventas</button></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">Toca para abrir</p>
+    <div class="faq">
+      <div class="q" onclick="this.classList.toggle('open');t('FAQ: tiempo')"><b>¿Cuánto tarda un proyecto?</b><p>Entre 1 y 4 semanas según el alcance.</p></div>
+      <div class="q" onclick="this.classList.toggle('open');t('FAQ: soporte')"><b>¿Incluye soporte?</b><p>Sí, todos los planes incluyen soporte.</p></div>
+      <div class="q" onclick="this.classList.toggle('open');t('FAQ: pagos')"><b>¿Cómo son los pagos?</b><p>50% al inicio, 50% a la entrega.</p></div>
+    </div>
+    <div class="row" style="margin-top:36px">
+      <button class="btn primary" onclick="t('FAQ CTA: Hablar con asesor')">Hablar con un asesor</button>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="brand">VICTOR IA</span><p style="margin-top:8px;max-width:260px">IA que vende por ti.</p></div>
+    <div><a href="#" onclick="t('Footer: Nosotros')">Nosotros</a><a href="#" onclick="t('Footer: Blog')">Blog</a><a href="#" onclick="t('Footer: Contacto')">Contacto</a></div>
+    <div><a href="https://wa.me/521" onclick="t('Footer: WhatsApp')">WhatsApp</a><a href="mailto:info@victor-ia.com.mx" onclick="t('Footer: Email')">info@victor-ia.com.mx</a><a href="#" onclick="t('Footer: Instagram')">Instagram</a></div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+<script>
+  function t(msg){ const el=document.getElementById('toast'); el.textContent='✓ Registrado: '+msg; el.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>el.classList.remove('show'),1400); }
+</script>
+</body>
+</html>

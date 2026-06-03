@@ -8,6 +8,7 @@
     { "source": "/dashboard",    "destination": "/dashboard.html" },
     { "source": "/admin",        "destination": "/admin.html" },
     { "source": "/plan",         "destination": "/plan.html" },
-    { "source": "/pricing",      "destination": "/pricing.html" }
+    { "source": "/pricing",      "destination": "/pricing.html" },
+    { "source": "/(.*)",         "destination": "/index.html" }
   ]
 }

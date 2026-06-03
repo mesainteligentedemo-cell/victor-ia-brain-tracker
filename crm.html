@@ -214,6 +214,7 @@ textarea.form-input{resize:vertical;min-height:72px}
 @keyframes orbDrift2{0%,100%{transform:translate(0,0)}35%{transform:translate(-55px,35px)}70%{transform:translate(40px,-45px)}}
 #app-content{position:relative;z-index:1}
 </style>
+<script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="victor-ia-brain-tracker"></script>
 </head>
 <body>
 <div id="orbs">
@@ -986,7 +987,7 @@ function openContactDetail(id){
           </div>
           ${!a.done?`<button onclick="toggleDone('${a.id}')" style="font-size:10px;padding:3px 8px;border-radius:7px;background:rgba(59,130,246,.1);color:var(--accent);border:none;cursor:pointer;white-space:nowrap;font-family:inherit">✓ Listo</button>`:''}
         </div>
-      `).join('') : '<div style="font-size:13px;color:var(--t3);padding:8px 0">Sin actividades</div>'}
+      `).join('') : '<div style="font-size:13px;color:var(--t3);padding:8px 0">Sin actividades aún.</div>'}
     </div>
   `;
   document.getElementById('dp-footer').innerHTML = `

@@ -1,15 +1,115 @@
 // Proxy: Browser → Vercel → OpenRouter (Claude/others)
 // Gemini directo eliminado permanentemente — thought_signature bug irresoluble
+// Firebase token validation: JWT verification with Firebase Admin SDK or manual verification
 
 export const config = { maxDuration: 60 };
 
 const OR_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const FB_URL = 'https://firestore.googleapis.com/v1/projects/victor-ia-tracker/databases/(default)/documents';
 const CODEX_MODEL = 'openai/gpt-4.1';
+const FB_PROJECT_ID = 'victor-ia-tracker';
 
 const PLAN_TOKEN_LIMITS = {
   starter: 100000, pro: 1000000, agency: 5000000, enterprise: 99999999
 };
+
+// ─── FIREBASE TOKEN VALIDATION ───
+
+/**
+ * Validates Firebase ID token by verifying signature and claims
+ * SECURITY: Rejects any request without a valid token
+ * DO NOT trust x-user-uid header — verify against token claims
+ *
+ * @param {string} idToken - Firebase ID token from x-firebase-token header
+ * @returns {Promise<{uid: string, email: string, valid: boolean, error?: string}>}
+ */
+async function validateFirebaseToken(idToken) {
+  // Validate token format
+  if (!idToken || typeof idToken !== 'string') {
+    return { valid: false, error: 'No token provided', uid: null };
+  }
+
+  // Token must be non-empty and contain JWT structure (3 dot-separated parts)
+  const parts = idToken.trim().split('.');
+  if (parts.length !== 3) {
+    return { valid: false, error: 'Invalid token format', uid: null };
+  }
+
+  try {
+    // Try to verify using Google's public keys
+    // Firebase ID tokens are signed with Google's private key
+    // Verification requires fetching Google's public certificates
+    const certUrl = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+
+    // Decode header (don't trust yet)
+    const header = JSON.parse(Buffer.from(parts[0], 'base64').toString());
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString());
+
+    // Validate claims BEFORE signature verification
+    if (!payload.uid) {
+      return { valid: false, error: 'Token missing uid claim', uid: null };
+    }
+
+    if (payload.iss !== `https://securetoken.google.com/${FB_PROJECT_ID}`) {
+      return { valid: false, error: 'Invalid token issuer', uid: null };
+    }
+
+    if (payload.aud !== FB_PROJECT_ID) {
+      return { valid: false, error: 'Invalid token audience', uid: null };
+    }
+
+    // Check token expiration (time in seconds)
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.exp && payload.exp < now) {
+      return { valid: false, error: 'Token expired', uid: null };
+    }
+
+    if (payload.iat && payload.iat > now + 60) {
+      // Allow 60s clock skew
+      return { valid: false, error: 'Token issued in the future', uid: null };
+    }
+
+    // Fetch Google's public keys
+    const certRes = await fetch(certUrl);
+    if (!certRes.ok) {
+      console.error('Failed to fetch Google public keys');
+      return { valid: false, error: 'Token validation service unavailable', uid: null };
+    }
+
+    const certs = await certRes.json();
+    const keyId = header.kid;
+
+    if (!keyId || !certs[keyId]) {
+      return { valid: false, error: 'Token signing key not found', uid: null };
+    }
+
+    // Import the certificate and verify signature
+    // Using Node.js crypto module for verification
+    const crypto = require('crypto');
+    const pubKey = certs[keyId];
+
+    const verified = crypto.createVerify('SHA256').update(parts.slice(0, 2).join('.')).verify(
+      pubKey,
+      Buffer.from(parts[2], 'base64')
+    );
+
+    if (!verified) {
+      return { valid: false, error: 'Token signature verification failed', uid: null };
+    }
+
+    // Token is valid — extract uid
+    return {
+      valid: true,
+      uid: payload.uid,
+      email: payload.email || null,
+      error: null
+    };
+
+  } catch (e) {
+    console.error('Firebase token validation error:', e.message);
+    return { valid: false, error: `Token validation failed: ${e.message}`, uid: null };
+  }
+}
 
 async function getFirestoreUser(uid, idToken) {
   try {
@@ -352,9 +452,47 @@ export default async function handler(req, res) {
   if (req.method === 'GET') return res.status(200).json({ version: 'v3-openrouter-only', gemini: false });
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
+  // ─── FIREBASE TOKEN VALIDATION (SECURITY-CRITICAL) ───
   const idToken = (req.headers['x-firebase-token'] || '').trim();
-  const uid = (req.headers['x-user-uid'] || '').trim();
+  const headerUid = (req.headers['x-user-uid'] || '').trim();
 
+  // Validate token first (rejects all unauthenticated requests)
+  if (!idToken) {
+    return res.status(401).json({
+      error: 'Unauthorized',
+      message: 'Firebase authentication token required in x-firebase-token header',
+      authenticated: false
+    });
+  }
+
+  // Verify token signature and claims — DO NOT TRUST headerUid
+  const tokenValidation = await validateFirebaseToken(idToken);
+  if (!tokenValidation.valid) {
+    return res.status(401).json({
+      error: 'Unauthorized',
+      message: tokenValidation.error,
+      authenticated: false
+    });
+  }
+
+  // Extract uid from validated token, not from header
+  const uid = tokenValidation.uid;
+  if (!uid) {
+    return res.status(401).json({
+      error: 'Unauthorized',
+      message: 'Token does not contain valid uid claim',
+      authenticated: false
+    });
+  }
+
+  // Cross-check: if headerUid was provided, it must match the token uid
+  // (optional security layer for debugging)
+  if (headerUid && headerUid !== uid) {
+    console.warn(`Security warning: x-user-uid mismatch. Header: ${headerUid}, Token: ${uid}`);
+    // Don't fail here — use token uid as source of truth
+  }
+
+  // Now check usage limits (token is valid)
   if (uid && idToken) {
     const userData = await getFirestoreUser(uid, idToken);
     if (userData) {

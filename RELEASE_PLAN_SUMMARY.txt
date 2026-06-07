@@ -1,0 +1,472 @@
+VICTOR IA BRAIN TRACKER — RELEASE PLAN SUMMARY
+App Store / Google Play Launch (June 7-21, 2026)
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Project:          Brain Tracker (Luxury Dark SaaS - Mental Wellness)
+Target Version:   1.0.0
+Timeline:         Weeks 7-8 (June 7-21, 2026)
+Platforms:        iOS (App Store) + Android (Google Play) + Web
+Team:             QA + Dev + Product + Comms
+Launch Date:      Sunday, June 21, 2026
+
+Success Metrics:
+✓ Zero critical bugs at launch
+✓ Both apps live in stores
+✓ Crash rate < 0.05%
+✓ 100+ users on day 1
+✓ 40%+ day-1 retention
+✓ 3.5+ star rating on both stores
+
+================================================================================
+WEEK-BY-WEEK BREAKDOWN
+================================================================================
+
+SEMANA 7 — TESTING WEEK (June 7-14)
+────────────────────────────────────────────────────────────────────────────
+
+Mon-Tue (Days 1-2):   Testing Infrastructure Setup
+  • TestFlight iOS deployment (beta testers)
+  • Android internal testing setup (team)
+  • Testing matrix created (devices, OS, testers)
+  Status: All testing channels live
+
+Wed-Thu (Days 3-5):   Daily Test Cycles (8-hour days)
+  MORNING (9am-11am):   Complete user journey testing
+  AFTERNOON (1pm-5pm):  Fix critical bugs, deploy new builds
+  END OF DAY (5pm):     Document bugs, status update
+
+  Test focus areas:
+  - Authentication & security (login, tokens, sessions)
+  - Data sync & persistence (Firebase, offline mode)
+  - Analytics & AI (calculations, predictions)
+  - Push notifications (timing, content, delivery)
+  - UI/UX consistency (design vs. code)
+  - Accessibility (WCAG AA, screen reader)
+  - Performance (load times, memory, battery)
+
+Fri (Day 6):          Final Polish & Team Prep
+  • Performance optimization (Lighthouse 90+)
+  • Documentation updates (in-app help, FAQ)
+  • Team incident response drill (1 hour)
+  • Release candidate sign-offs (all 4 stakeholders)
+  Status: Ready for release (zero known critical bugs)
+
+DELIVERABLES (Semana 7):
+  ✓ Zero critical bugs
+  ✓ All sign-offs collected
+  ✓ TestFlight & Android ready
+  ✓ Team trained for incidents
+
+
+SEMANA 8 — RELEASE WEEK (June 15-21)
+────────────────────────────────────────────────────────────────────────────
+
+Mon-Tue (Days 1-2):   Final Testing & Sign-Off
+  • Final test run on both platforms
+  • Verify all Semana 7 bugs fixed
+  • Collect final sign-offs from QA/Dev/Product/Release
+  Gate: "Ready for release?" → YES (or extend)
+
+Tue-Wed (Days 2-3):   Build 1.0.0 Release Version
+  iOS:
+    Xcode → Set version 1.0.0, build 1
+    Product → Archive
+    Organizer → Distribute App → App Store
+    .ipa generated & ready
+
+  Android:
+    Gradle → Set versionCode 1, versionName "1.0.0"
+    ./gradlew bundleRelease
+    .aab signed & ready
+
+Wed (Day 3):          iOS App Store Submission
+  App Store Connect:
+    • Fill all metadata (description, keywords, category)
+    • Upload app icon & 5 screenshots (1170x2532 px)
+    • Complete age rating questionnaire
+    • Provide privacy policy, terms, support contact
+    • Provide test account credentials
+    • Select build 1.0.0
+  Submit for Review
+
+  Expected review time: 24-48 hours
+  Expected approval: Thursday-Friday (June 18-19)
+
+Thu (Day 4):          Android Google Play Submission
+  Google Play Console:
+    • Fill store listing (title, description, keywords)
+    • Upload graphics (icon, feature image, screenshots)
+    • Complete content rating questionnaire
+    • Set pricing (Free), distribution (Worldwide)
+    • Select build & release notes
+  Review & Roll Out to Production
+
+  Expected review time: 2-6 hours
+  Expected approval: Thursday-Friday (June 18-19)
+
+Fri-Sat (Days 5-6):   Approval Monitoring
+  Daily checks (9am & 5pm):
+    iOS: Check App Store Connect status
+    Android: Check Google Play status
+
+  If rejected:
+    - Read rejection reason
+    - Implement fix (1-4 hours)
+    - Resubmit same day with explanation
+
+  Expected both approvals by Friday evening
+  Fallback: Continue monitoring Saturday, launch Monday if needed
+
+
+Sun (Day 8):          LAUNCH DAY
+────────────────────────────────────────────────────────────────────────────
+
+8:00 AM   Team standup (all clear?)
+9:00 AM   iOS manual release (App Store)
+9:15 AM   Verify iOS appears in search (30-60 min)
+9:30 AM   Confirm Android live in Google Play
+10:00 AM  Send press release to media
+10:30 AM  Post social media announcements (Twitter, LinkedIn)
+11:00 AM  Email to waitlist/beta testers
+12:00 PM  BEGIN MONITORING (continue 48+ hours)
+
+Monitoring (Every 15-30 min):
+  • Crash rate (target: < 0.05%)
+  • New signups (celebrate!)
+  • App Store & Play Store reviews
+  • Support emails
+  • Feature functionality
+  • Server load & API response
+
+================================================================================
+KEY DELIVERABLES & DOCUMENTS
+================================================================================
+
+1. SEMANA_7-8_RELEASE_ROADMAP.md (100 pages)
+   → Comprehensive day-by-day roadmap
+   → Testing checklist with severity guidelines
+   → Approval monitoring procedures
+   → Launch coordination plan
+   → Post-launch monitoring (48 hours + 1 month)
+   → Emergency procedures for common issues
+
+2. RELEASE_CHECKLIST_QUICK_REFERENCE.md (20 pages)
+   → Printable checklist for Slack
+   → Daily testing checklist
+   → iOS submission steps
+   → Android submission steps
+   → Launch day timeline
+   → Success metrics
+
+3. APP_STORE_SUBMISSION_DETAILS.md (60 pages)
+   → Step-by-step iOS App Store instructions
+   → App Store Connect setup & metadata
+   → Screenshot guidelines & templates
+   → Review guidelines & common rejections
+   → Step-by-step Google Play instructions
+   → Google Play Console setup & metadata
+   → Content rating & graphics
+   → Common issues & solutions
+
+================================================================================
+TESTING WEEK FOCUS AREAS
+================================================================================
+
+CRITICAL (Must test daily):
+□ App crashes on launch → BLOCKER
+□ Login/signup broken → BLOCKER
+□ Data loss on sync → BLOCKER
+□ Core features non-functional → BLOCKER
+□ Security vulnerability → BLOCKER
+
+HIGH (Fix before submission):
+□ Feature partially broken (e.g., missing chart data)
+□ Significant UI mismatch vs. design
+□ Performance >5s load time
+□ Data sync delays >30 seconds
+□ Wrong numbers in analytics
+
+MEDIUM (Fix if time):
+□ Minor UI polish (spacing, colors)
+□ Animation glitch (non-blocking)
+□ Edge case handling
+□ Optional feature broken
+
+LOW (Post-launch):
+□ Typos or copy issues
+□ Nice-to-have animations missing
+□ Future feature requests
+
+================================================================================
+APP STORE SUBMISSION CHECKLIST
+================================================================================
+
+iOS (App Store Connect)
+─────────────────────
+□ App name: "Victor IA Brain Tracker"
+□ Subtitle: "Your AI-powered mental wellness companion"
+□ Description: [Final copy, 4000 char limit]
+□ Keywords: mental health, brain dump, mood tracking, etc.
+□ Category: Health & Fitness
+□ Age rating: 4+ (complete questionnaire)
+□ Support URL: [Valid, responding with 200 OK]
+□ Privacy Policy URL: [Valid, accessible]
+□ Terms of Service URL: [Valid, accessible]
+□ App icon: 1024x1024 PNG
+□ Screenshots: 5 total (1170x2532 px each)
+  - Onboarding
+  - Brain Dump
+  - Daily Check-in
+  - Analytics Dashboard
+  - AI Insights
+□ App preview video: 30 sec, MP4 (optional)
+□ Test account email: [demo@test.com]
+□ Test account password: [documented]
+□ Build 1.0.0 selected
+□ Reviewer notes: [External services explained]
+
+Android (Google Play Console)
+──────────────────────────────
+□ Title: "Victor IA Brain Tracker"
+□ Short description: [80 char max]
+□ Full description: [4000 char max]
+□ Category: Health & Fitness
+□ Feature image: 1024x500 px
+□ App icon: 512x512 PNG
+□ Screenshots: 4-8 (1080x1920 or 2560x1440 px)
+□ Content rating questionnaire: [Complete]
+□ Privacy policy URL: [Valid]
+□ Pricing: Free
+□ Min API: 23, Target API: 34
+□ Build .aab uploaded
+□ Release notes: [Prepared]
+□ Deployment: Scheduled release (or staged rollout)
+
+================================================================================
+APPROVAL TIMELINE EXPECTATIONS
+================================================================================
+
+iOS App Store:
+   Wed Jun 17:   Submit
+   Thu-Fri:      "In Review" (24-48 hours)
+   Fri-Sat:      "Ready for Sale" (APPROVED)
+
+   If rejected:  Fix → Resubmit same day → Approval 24-48 hours later
+   Latest: Saturday evening (fallback: Monday launch)
+
+Android Google Play:
+   Thu Jun 18:   Submit
+   Thu evening:  "Rolled out" (APPROVED, typically 2-4 hours)
+
+   If rejected:  Fix → Resubmit same day → Approval 2-6 hours later
+   Latest: Friday afternoon
+
+================================================================================
+REJECTION QUICK FIXES (30 min - 2 hours)
+================================================================================
+
+iOS Common Rejections:
+  Privacy violation         → Add privacy policy link + update description
+  Incomplete feature        → Hide/remove incomplete features
+  Design spam             → Update description to highlight unique value
+  Crash on launch         → Fix crash + extensive TestFlight testing
+  Beta features detected  → Disable beta features, update description
+
+Android Common Rejections:
+  Suspicious behavior     → Remove restricted APIs, review permissions
+  Privacy policy missing  → Add privacy policy link + complete questionnaire
+  Content rating invalid  → Update content rating questionnaire
+  App crashes            → Fix crash + re-test internally
+  Broken features        → Fix features + verify functionality
+
+Response Template:
+  "We have reviewed and addressed the feedback regarding [ISSUE].
+   We have:
+   1. [Fix 1]
+   2. [Fix 2]
+   3. [Fix 3]
+
+   We believe the app now complies with all guidelines.
+   Please review the updated submission."
+
+================================================================================
+LAUNCH DAY CHECKLIST
+================================================================================
+
+Pre-Launch (Saturday):
+□ Both apps approved & ready
+□ Store listings reviewed one more time
+□ Support email tested & working
+□ Press release copy finalized
+□ Social media posts ready to publish
+□ Team briefed on launch plan
+□ Crash monitoring setup tested
+□ Analytics tracking verified
+
+Launch Sequence (Sunday):
+□ 8:00 AM   — Team standup
+□ 9:00 AM   — iOS manual release
+□ 9:15 AM   — Verify iOS in App Store
+□ 9:30 AM   — Confirm Android live
+□ 10:00 AM  — Send press release
+□ 10:30 AM  — Social media posts
+□ 11:00 AM  — Email to users
+□ 12:00 PM  — BEGIN 48-HOUR MONITORING
+
+Monitoring (48 hours):
+□ Every 15 min: Crash rate check
+□ Every 30 min: User signups, reviews
+□ Every 1 hour: Support emails, API status
+□ Every 2 hours: Social sentiment
+
+Success Metrics (48 hours):
+□ Both apps live ✓
+□ Zero critical crashes ✓
+□ Crash rate < 0.05% ✓
+□ 100+ signups ✓
+□ Positive reviews > 80% ✓
+□ No data loss reports ✓
+
+================================================================================
+POST-LAUNCH (First Week)
+================================================================================
+
+MONDAY (Day 2):
+□ Review all 1-star reviews
+□ Respond to crash reports
+□ Check analytics (retention, session length)
+□ Create list of bugs for v1.0.1
+
+TUESDAY-THURSDAY (Days 3-5):
+□ Daily: Monitor reviews & respond
+□ Daily: Fix high-impact bugs
+□ Mid-week: Plan v1.0.1 (3-5 bug fixes)
+□ Thursday: v1.0.1 ready for submission
+
+FRIDAY (Day 6):
+□ Submit v1.0.1 to both stores
+□ Expected approval: 24-48 hours
+□ Weekly metrics review
+□ Document lessons learned
+□ Plan v1.1 release (new features)
+
+Target Metrics (First Week):
+□ D1 retention > 40% ✓
+□ D7 retention > 25% ✓
+□ Avg session > 3 min ✓
+□ Crash rate < 0.05% sustained ✓
+□ v1.0.1 released ✓
+
+================================================================================
+EMERGENCY PROCEDURES
+================================================================================
+
+IF APP REJECTED BEFORE LAUNCH:
+  1. Identify rejection reason (5 min)
+  2. Estimate fix time (30 min - 8 hours)
+  3. Implement fix immediately
+  4. Test thoroughly (2-4 hours)
+  5. Resubmit within 24 hours (with explanation)
+  6. If 2nd resubmission fails → Escalate to App Store/Google Play support
+
+IF CRITICAL CRASH POST-LAUNCH:
+  1. Announce in-app (notification)
+  2. Page all hands (Slack #incidents)
+  3. Create fix (< 2 hours)
+  4. Build hotfix version
+  5. Submit expedited review
+  6. Expected approval: 2-4 hours
+  7. Deploy hotfix
+  8. Follow up with public apology + confirmation
+
+IF DATA LOSS OCCURS:
+  1. Immediately stop data modifications
+  2. Isolate affected users
+  3. Investigate root cause (database logs)
+  4. Attempt data recovery (from backups)
+  5. Email affected users (transparency + timeline)
+  6. Offer compensation (premium features unlock)
+  7. Post-mortem document
+
+================================================================================
+TEAM ROLES & CONTACTS
+================================================================================
+
+Role                  Person          Responsibility              Phone
+─────────────────────────────────────────────────────────────────────────
+Release Lead          [Your name]     Coordinates releases        [____]
+Dev Lead              [Dev name]      Code fixes, builds          [____]
+QA Lead               [QA name]       Testing, bug triage         [____]
+Comms Lead            [Name]          Social, press, users        [____]
+
+Critical Issues:
+  • Page ALL HANDS immediately
+  • Slack channel: #incidents
+  • Response time: 15 minutes
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+LAUNCH SUCCESS (48 hours):
+✓ Both apps live in stores
+✓ Zero critical crashes
+✓ Zero data loss reports
+✓ 100+ users acquired
+✓ Positive sentiment (> 80% positive reviews)
+✓ No security incidents
+✓ Support response < 24 hours
+
+FIRST WEEK SUCCESS:
+✓ 1,000+ downloads
+✓ D1 retention > 40%
+✓ D7 retention > 25%
+✓ Crash rate sustained < 0.05%
+✓ v1.0.1 released (bug fixes)
+✓ Active community emerging
+
+FIRST MONTH SUCCESS:
+✓ 5,000+ downloads
+✓ 3.5+ star rating
+✓ < 0.5% crash rate
+✓ Avg session > 5 min
+✓ Roadmap features in progress
+✓ Regular releases (v1.1+)
+
+================================================================================
+DOCUMENT LINKS
+================================================================================
+
+Main Roadmap (100 pages):
+  C:\Users\inbou\victor-ia-brain-tracker\SEMANA_7-8_RELEASE_ROADMAP.md
+
+Quick Reference Checklist (20 pages):
+  C:\Users\inbou\victor-ia-brain-tracker\RELEASE_CHECKLIST_QUICK_REFERENCE.md
+
+App Store Details (60 pages):
+  C:\Users\inbou\victor-ia-brain-tracker\APP_STORE_SUBMISSION_DETAILS.md
+
+This Summary:
+  C:\Users\inbou\victor-ia-brain-tracker\RELEASE_PLAN_SUMMARY.txt
+
+================================================================================
+FINAL NOTES
+================================================================================
+
+✓ This roadmap covers June 7 - June 21 (Semana 7-8) in detail
+✓ Post-launch monitoring continues through first month
+✓ All timelines are conservative (buffers built in)
+✓ Team incident response drill on Friday (Semana 7)
+✓ Launch day fully coordinated (iOS + Android + comms)
+✓ Emergency procedures documented for common issues
+✓ Success metrics defined and measurable
+
+STATUS: READY FOR EXECUTION
+NEXT REVIEW: Daily during Semana 7-8
+
+Questions? See full roadmap or contact Release Lead.
+
+Last Updated: June 7, 2026

@@ -1,8 +1,16 @@
 {
   "name": "victor-ia-brain-tracker",
   "version": "1.0.0",
+  "scripts": {
+    "audit": "node tests/audit/lighthouse.js",
+    "audit:ci": "node tests/audit/lighthouse-ci.js"
+  },
   "dependencies": {
     "stripe": "^14.0.0",
     "@react-google-analytics/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "lighthouse": "^11.4.0",
+    "puppeteer": "^22.0.0"
   }
 }

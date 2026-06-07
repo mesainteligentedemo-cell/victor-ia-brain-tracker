@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-06-07T18:35:37.548Z",
+  "url": "http://localhost:3000",
+  "version": "1.0.0",
+  "scores": {
+    "performance": 0,
+    "accessibility": 0,
+    "best-practices": 0,
+    "seo": 0
+  },
+  "thresholds": {
+    "performance": 85,
+    "accessibility": 95,
+    "best-practices": 90,
+    "seo": 90
+  },
+  "notes": [
+    "Initial baseline — run `npm run audit` to establish actual scores",
+    "This baseline is used for regression detection in CI/CD pipelines",
+    "Update only after successful optimization and team approval"
+  ]
+}

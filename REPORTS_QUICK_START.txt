@@ -1,0 +1,239 @@
+================================================================================
+REPORTS DASHBOARD — QUICK START GUIDE
+================================================================================
+
+INSTALLATION
+================================================================================
+
+1. Copy components to project:
+   cp src/components/Report*.jsx src/components/Report*.css src/components/Reports.index.js
+
+2. Verify files exist:
+   - ReportBuilder.jsx
+   - ReportBuilder.module.css
+   - ReportsList.jsx
+   - ReportsList.module.css
+   - ReportView.jsx
+   - ReportView.module.css
+   - Reports.index.js
+
+ROUTING
+================================================================================
+
+Add these routes to your app:
+
+/reports/create       → <ReportBuilder />
+/reports              → <ReportsList />
+/reports/:id          → <ReportView reportId={params.id} />
+/reports/:id/edit     → <ReportBuilder reportId={params.id} /> (modify for edit)
+
+MINIMAL EXAMPLE
+================================================================================
+
+App.jsx:
+```jsx
+import { ReportBuilder, ReportsList, ReportView } from './components/Reports.index';
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/reports/create" element={<ReportBuilder />} />
+      <Route path="/reports" element={<ReportsList />} />
+      <Route path="/reports/:id" element={<ReportView reportId={id} />} />
+    </Routes>
+  );
+}
+```
+
+API ENDPOINTS (Minimum Required)
+================================================================================
+
+POST /api/reports
+├─ Body: { name, metrics, chartType, dateRange, segments, scheduled?, scheduleFrequency? }
+└─ Response: { id, name, createdAt, status, nextRun }
+
+GET /api/reports
+├─ Query: sort, status
+└─ Response: { reports: [...], total, limit, offset }
+
+GET /api/reports/:id
+├─ Query: dateRange
+└─ Response: { id, name, kpis, charts, ... }
+
+DELETE /api/reports/:id
+└─ Response: 204 No Content
+
+GET /api/reports/:id/export?format=pdf|csv
+└─ Response: Binary file
+
+DATA STRUCTURE
+================================================================================
+
+Report:
+{
+  id: string,
+  name: string,
+  description: string,
+  metrics: string[],
+  chartType: 'line'|'bar'|'pie'|'area',
+  dateRange: '7d'|'30d'|'90d'|'365d',
+  segments: string,
+  status: 'active'|'paused'|'failed',
+  scheduled: boolean,
+  scheduleFrequency: 'daily'|'weekly'|'biweekly'|'monthly',
+  createdAt: Date,
+  updatedAt: Date,
+  lastRun: Date,
+  nextRun: Date,
+  kpis: [{ id, label, value, delta, trend }],
+  charts: [{ title, note, data }]
+}
+
+CSS CUSTOMIZATION
+================================================================================
+
+Override in your main CSS:
+:root {
+  --accent: #00d9ff;          /* Cyan primary */
+  --bg: #0a0b0f;              /* Dark background */
+  --surface2: #16192a;        /* Card background */
+  --text-primary: #f5f5f7;    /* Main text */
+}
+
+Or create a theme file and import before components.
+
+COMMON TASKS
+================================================================================
+
+1. Add Create Report Button:
+   <a href="/reports/create" className="btn-primary">Create Report</a>
+
+2. List Reports in Sidebar:
+   import { ReportsList } from './components/Reports.index';
+   <ReportsList />
+
+3. Show Report in Dashboard:
+   import { ReportView } from './components/Reports.index';
+   <ReportView reportId="report_123" />
+
+4. Customize Colors:
+   Edit :root variables in styles.css
+
+5. Change Font:
+   Update --font-display CSS variable
+
+DEBUGGING
+================================================================================
+
+Console Errors:
+- Check API endpoints are returning correct format
+- Verify authentication headers
+- Ensure reportId prop is passed to ReportView
+
+Layout Issues:
+- Check CSS is loaded (inspect <head>)
+- Verify CSS custom properties are defined
+- Clear browser cache (Ctrl+Shift+R)
+
+Missing Data:
+- Check API response format
+- Verify fetch is returning 200 status
+- Log API response in browser console
+
+Performance Issues:
+- Check React DevTools Profiler
+- Verify large lists use virtualization
+- Check network tab for slow API calls
+
+TROUBLESHOOTING
+================================================================================
+
+"Module not found" error:
+→ Verify all 7 files are in /src/components/
+→ Check import paths are correct
+
+Components not styling:
+→ Verify CSS Modules are imported
+→ Check --bg, --surface2, etc. are defined in :root
+→ Clear browser cache
+
+API not connecting:
+→ Check /api/reports endpoint exists
+→ Verify authentication headers
+→ Check CORS settings
+→ Test endpoint with Postman/curl
+
+Export not working:
+→ Implement GET /api/reports/:id/export
+→ Verify Content-Type header is set
+→ Check file is being generated on server
+
+ACCESSIBILITY TESTING
+================================================================================
+
+Keyboard:
+- Tab through all elements
+- Enter activates buttons
+- Space checks checkboxes
+- Escape closes dropdowns
+
+Screen Reader (NVDA):
+- All inputs have labels
+- Buttons have descriptive text
+- Tables are properly structured
+
+Color:
+- Text contrast ≥ 4.5:1
+- Info not conveyed by color alone
+- Focus indicators visible
+
+Motion:
+- Animations smooth
+- No rapid flashing
+- Respects reduced motion preference
+
+PERFORMANCE CHECKLIST
+================================================================================
+
+✓ Bundle size < 100KB (gzipped)
+✓ Initial render < 100ms
+✓ No layout shifts (CLS < 0.1)
+✓ Keyboard response < 50ms
+✓ Smooth scroll 60fps
+✓ Images optimized
+✓ No console errors
+
+DEPLOYMENT
+================================================================================
+
+Build:
+npm run build
+
+Test:
+npm run test
+npm run lint
+
+Deploy:
+git add .
+git commit -m "feat: Add Reports Dashboard UI"
+git push origin main
+
+Verify:
+- Check /reports/create loads
+- Check /reports shows list
+- Check /reports/:id shows dashboard
+- Verify responsive on mobile
+- Test dark/light mode switching
+
+SUPPORT
+================================================================================
+
+Documentation:
+- Reports.index.js       → API contracts + integration
+- REPORTS_DASHBOARD_INTEGRATION.txt  → Full technical spec
+- REPORTS_DASHBOARD_README.txt       → Complete reference
+- This file              → Quick start
+
+For detailed API specs, see Reports.index.js embedded documentation.
+
+================================================================================

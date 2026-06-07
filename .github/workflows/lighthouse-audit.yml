@@ -1,0 +1,175 @@
+name: Lighthouse Audit
+
+on:
+  # Run on pull requests that modify performance-related files
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'tests/**'
+      - 'package.json'
+      - '.github/workflows/lighthouse-audit.yml'
+
+  # Run on push to main
+  push:
+    branches:
+      - main
+      - master
+
+  # Run weekly on Monday at 8am UTC
+  schedule:
+    - cron: '0 8 * * MON'
+
+  # Manual trigger via GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      audit_url:
+        description: 'URL to audit (default: staging)'
+        required: false
+        default: 'https://staging.victor-ia.xyz'
+
+jobs:
+  lighthouse-audit:
+    name: Lighthouse Performance Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Determine audit URL
+        id: audit_url
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            URL="${{ github.event.inputs.audit_url }}"
+          elif [[ "${{ github.ref }}" == "refs/heads/main" || "${{ github.ref }}" == "refs/heads/master" ]]; then
+            URL="https://brain-tracker.victor-ia.app"
+          else
+            URL="https://staging.victor-ia.xyz"
+          fi
+          echo "url=$URL" >> $GITHUB_OUTPUT
+          echo "URL to audit: $URL"
+
+      - name: Run Lighthouse Audit
+        id: audit
+        run: npm run audit:ci
+        env:
+          AUDIT_URL: ${{ steps.audit_url.outputs.url }}
+        continue-on-error: true
+
+      - name: Upload Lighthouse Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: reports/
+          retention-days: 30
+
+      - name: Comment PR with Audit Results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            // Find latest audit report
+            const reportsDir = path.join(process.cwd(), 'reports');
+            if (!fs.existsSync(reportsDir)) {
+              console.log('No reports directory found');
+              return;
+            }
+
+            const files = fs.readdirSync(reportsDir)
+              .filter(f => f.startsWith('audit-') && f.endsWith('.json'))
+              .sort()
+              .reverse();
+
+            if (files.length === 0) {
+              console.log('No audit reports found');
+              return;
+            }
+
+            const latestReport = JSON.parse(
+              fs.readFileSync(path.join(reportsDir, files[0]), 'utf-8')
+            );
+
+            const scoreTable = `
+| Category | Score | Status |
+|----------|-------|--------|
+| Performance | ${latestReport.scores.performance}/100 | ${latestReport.scores.performance >= 85 ? '✅' : '⚠️'} |
+| Accessibility | ${latestReport.scores.accessibility}/100 | ${latestReport.scores.accessibility >= 95 ? '✅' : '⚠️'} |
+| Best Practices | ${latestReport.scores['best-practices']}/100 | ${latestReport.scores['best-practices'] >= 90 ? '✅' : '⚠️'} |
+| SEO | ${latestReport.scores.seo}/100 | ${latestReport.scores.seo >= 90 ? '✅' : '⚠️'} |
+`;
+
+            const comment = `## ⚡ Lighthouse Audit Results
+
+${scoreTable}
+
+🔗 [View full report](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+`;
+
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Check audit thresholds
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "❌ Lighthouse audit failed to meet thresholds"
+          echo "Review the artifact reports for details"
+          exit 1
+
+  # Optional: Send metrics to monitoring service
+  send-metrics:
+    name: Send Metrics to Monitoring
+    needs: lighthouse-audit
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: reports/
+
+      - name: Extract latest scores
+        id: scores
+        run: |
+          LATEST=$(ls -t reports/audit-*.json 2>/dev/null | head -1)
+          if [ -f "$LATEST" ]; then
+            PERF=$(jq '.scores.performance' "$LATEST")
+            ACCB=$(jq '.scores.accessibility' "$LATEST")
+            echo "performance=$PERF" >> $GITHUB_OUTPUT
+            echo "accessibility=$ACCB" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Send to Datadog (optional)
+        if: env.DATADOG_API_KEY != ''
+        run: |
+          curl -X POST "https://api.datadoghq.com/api/v1/series" \
+            -H "DD-API-KEY: ${{ secrets.DATADOG_API_KEY }}" \
+            -d "{
+              \"series\": [{
+                \"metric\": \"lighthouse.performance\",
+                \"points\": [[$TIMESTAMP, ${{ steps.scores.outputs.performance }}]],
+                \"tags\": [\"service:brain-tracker\"]
+              }]
+            }"
+        env:
+          TIMESTAMP: ${{ github.event.head_commit.timestamp }}

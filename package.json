@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "scripts": {
     "audit": "node tests/audit/lighthouse.js",
-    "audit:ci": "node tests/audit/lighthouse-ci.js"
+    "audit:ci": "node tests/audit/lighthouse-ci.js",
+    "audit:init": "node tests/audit/init-baseline.js"
   },
   "dependencies": {
-    "stripe": "^14.0.0",
-    "@react-google-analytics/core": "^1.0.0"
+    "stripe": "^14.0.0"
   },
   "devDependencies": {
+    "chrome-launcher": "^1.2.1",
     "lighthouse": "^11.4.0",
     "puppeteer": "^22.0.0"
   }

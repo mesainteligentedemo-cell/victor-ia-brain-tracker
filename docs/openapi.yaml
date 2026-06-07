@@ -1,0 +1,739 @@
+openapi: 3.0.0
+info:
+  title: Victor IA Brain Tracker API v2
+  description: RESTful API for managing AI projects, chats, and analytics
+  version: 2.0.0
+  contact:
+    name: Victor IA Support
+    email: support@victor-ia.com
+  license:
+    name: MIT
+
+servers:
+  - url: https://victor-ia-brain-tracker.vercel.app/api/v2
+    description: Production
+  - url: http://localhost:3000/api/v2
+    description: Local Development
+
+tags:
+  - name: Health
+    description: Service health checks
+  - name: Projects
+    description: Project management endpoints
+  - name: Chats
+    description: Chat and conversation endpoints
+  - name: Analytics
+    description: Analytics and usage data
+  - name: Users
+    description: User profile and preferences
+
+components:
+  securitySchemes:
+    BearerToken:
+      type: http
+      scheme: bearer
+      bearerFormat: Firebase ID Token
+      description: Firebase ID token passed via X-Firebase-Token header
+
+  schemas:
+    Error:
+      type: object
+      required:
+        - status
+        - error
+      properties:
+        status:
+          type: string
+          example: error
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              example: INVALID_REQUEST
+            message:
+              type: string
+              example: Project name is required
+            details:
+              type: object
+              nullable: true
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    ResponseMeta:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        version:
+          type: string
+          example: "2.0"
+
+    SuccessResponse:
+      type: object
+      required:
+        - status
+        - data
+        - meta
+      properties:
+        status:
+          type: string
+          example: success
+        data:
+          type: object
+        meta:
+          $ref: '#/components/schemas/ResponseMeta'
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+          example: proj_1
+        owner_id:
+          type: string
+          example: user_123
+        name:
+          type: string
+          example: Marketing Campaign
+        description:
+          type: string
+          example: Q2 marketing automation project
+        color:
+          type: string
+          example: "#6366f1"
+        icon:
+          type: string
+          example: "📊"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        stats:
+          type: object
+          properties:
+            total_chats:
+              type: integer
+              example: 5
+            total_tokens_used:
+              type: integer
+              example: 125000
+            last_activity:
+              type: string
+              format: date-time
+              nullable: true
+
+    Chat:
+      type: object
+      properties:
+        id:
+          type: string
+          example: chat_42
+        owner_id:
+          type: string
+          example: user_123
+        project_id:
+          type: string
+          example: proj_1
+        title:
+          type: string
+          example: Product brainstorm
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        message_count:
+          type: integer
+          example: 15
+        tokens_used:
+          type: integer
+          example: 8400
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+          nullable: true
+
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+          example: msg_101
+        chat_id:
+          type: string
+          example: chat_42
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          example: How do I improve engagement?
+        created_at:
+          type: string
+          format: date-time
+        tokens:
+          type: integer
+          example: 12
+
+    User:
+      type: object
+      properties:
+        uid:
+          type: string
+          example: user_123
+        email:
+          type: string
+          example: user@example.com
+        display_name:
+          type: string
+          nullable: true
+        photo_url:
+          type: string
+          nullable: true
+        auth_provider:
+          type: string
+          example: google.com
+        created_at:
+          type: string
+          format: date-time
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+        total:
+          type: integer
+          example: 42
+        total_pages:
+          type: integer
+          example: 5
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: healthCheck
+      tags:
+        - Health
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  timestamp:
+                    type: string
+                  version:
+                    type: string
+
+  /projects:
+    get:
+      summary: List all projects
+      operationId: listProjects
+      tags:
+        - Projects
+      security:
+        - BearerToken: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created_at, updated_at, name]
+            default: created_at
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Project'
+                      pagination:
+                        $ref: '#/components/schemas/Pagination'
+                  meta:
+                    $ref: '#/components/schemas/ResponseMeta'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      summary: Create new project
+      operationId: createProject
+      tags:
+        - Projects
+      security:
+        - BearerToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  example: My New Project
+                description:
+                  type: string
+                  example: Project description
+                color:
+                  type: string
+                  example: "#6366f1"
+                icon:
+                  type: string
+                  example: "🚀"
+      responses:
+        "201":
+          description: Project created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /projects/{id}:
+    get:
+      summary: Get single project
+      operationId: getProject
+      tags:
+        - Projects
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Project details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Project not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      summary: Update project
+      operationId: updateProject
+      tags:
+        - Projects
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                color:
+                  type: string
+                icon:
+                  type: string
+      responses:
+        "200":
+          description: Project updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+    delete:
+      summary: Delete project
+      operationId: deleteProject
+      tags:
+        - Projects
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Project deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /chats:
+    get:
+      summary: List all chats
+      operationId: listChats
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: project_id
+          in: query
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created_at, updated_at]
+            default: updated_at
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        "200":
+          description: List of chats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Chat'
+                      pagination:
+                        $ref: '#/components/schemas/Pagination'
+
+    post:
+      summary: Create new chat
+      operationId: createChat
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - project_id
+              properties:
+                project_id:
+                  type: string
+                  example: proj_1
+                title:
+                  type: string
+                  example: My Chat
+                initial_message:
+                  type: string
+                  example: Hello, can you help with X?
+      responses:
+        "201":
+          description: Chat created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /chats/{id}:
+    get:
+      summary: Get chat with messages
+      operationId: getChat
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: include_messages
+          in: query
+          schema:
+            type: string
+            enum: [true, false]
+            default: "true"
+      responses:
+        "200":
+          description: Chat details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+    put:
+      summary: Update chat
+      operationId: updateChat
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+      responses:
+        "200":
+          description: Chat updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+    delete:
+      summary: Delete chat
+      operationId: deleteChat
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chat deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /chats/{id}/message:
+    post:
+      summary: Send message to chat
+      operationId: sendMessage
+      tags:
+        - Chats
+      security:
+        - BearerToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                role:
+                  type: string
+                  enum: [user, assistant]
+                  default: user
+                content:
+                  type: string
+                  example: What are the best practices?
+      responses:
+        "201":
+          description: Message created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /analytics/summary:
+    get:
+      summary: Get analytics summary
+      operationId: analyticsSummary
+      tags:
+        - Analytics
+      security:
+        - BearerToken: []
+      responses:
+        "200":
+          description: Analytics summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /analytics/events:
+    get:
+      summary: Get analytics events
+      operationId: analyticsEvents
+      tags:
+        - Analytics
+      security:
+        - BearerToken: []
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 7
+      responses:
+        "200":
+          description: Analytics events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /users/me:
+    get:
+      summary: Get current user profile
+      operationId: getUserProfile
+      tags:
+        - Users
+      security:
+        - BearerToken: []
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+
+  /users/me/preferences:
+    put:
+      summary: Update user preferences
+      operationId: updatePreferences
+      tags:
+        - Users
+      security:
+        - BearerToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                theme:
+                  type: string
+                  enum: [light, dark]
+                notifications_enabled:
+                  type: boolean
+                language:
+                  type: string
+      responses:
+        "200":
+          description: Preferences updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'

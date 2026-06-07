@@ -1,0 +1,39 @@
+# ============================================================================
+# Brain Tracker — Branch Protection Rules
+# ============================================================================
+# To apply these rules, run:
+#   gh api repos/owner/repo/branches/master/protection \
+#     -X PUT --input .github/branch-protection.yml
+#
+# Or use GitHub UI: Settings > Branches > Add rule
+# ============================================================================
+
+required_status_checks:
+  strict: true
+  contexts:
+    - "Test & Audit"
+    - "Lint & Format"
+
+required_pull_request_reviews:
+  dismiss_stale_reviews: true
+  require_code_owner_reviews: false
+  required_approving_review_count: 1
+
+enforce_admins: true
+require_linear_history: false
+allow_force_pushes: false
+allow_deletions: false
+
+# Rules for 'master' branch
+# - Require passing tests before merge
+# - Require at least 1 approval
+# - Dismiss stale reviews when new commits added
+# - Admins cannot bypass checks
+
+# Rules for 'staging' branch
+# - Auto-deploy on push (no manual review needed)
+
+# Rules for 'hotfix/*' branches
+# - Must pass tests
+# - Must have approval
+# - Merge creates automatic deployment

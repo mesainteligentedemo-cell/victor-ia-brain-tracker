@@ -86,6 +86,10 @@ document.addEventListener('DOMContentLoaded', function() {
 <script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="victor-ia-brain-tracker"></script>
 </head>
 <body role="application">
+<a href="#app" class="skip-link">Saltar a contenido principal</a>
+
+<a href="#app" class="skip-link">Saltar a contenido principal</a>
+
 <!-- ARTIFACT PANEL (like Claude) -->
 <aside id="artifact-panel" role="region" aria-label="Panel de Artefactos">
   <div id="artifact-overlay" onclick="closeArtifact()" role="presentation"></div>
@@ -1287,7 +1291,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <!-- TTS pane -->
     <div id="vs-pane-tts">
-      <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Voz</label>
+      <label for="vs-voice-sel" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Voz</label>
       <select class="tinput" id="vs-voice-sel" style="margin-bottom:10px">
         <option value="iDEmt5MnqUotdwCIVplo">🎤 Victor IA (custom)</option>
         <option value="21m00Tcm4TlvDq8ikWAM">Rachel — narración femenina</option>
@@ -1303,7 +1307,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <option value="IKne3meq5aSn9XLyUdCD">Charlotte — narrativa dramática</option>
         <option value="XB0fDUnXU5powFXDhCwa">Charlotte ES — narración español</option>
       </select>
-      <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo</label>
+      <label for="vs-model-sel" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo</label>
       <select class="tinput" id="vs-model-sel" style="margin-bottom:10px">
         <option value="eleven_multilingual_v2">Multilingual v2 — 29 idiomas</option>
         <option value="eleven_turbo_v2_5">Turbo v2.5 — rápido, baja latencia</option>
@@ -1329,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Nuevo proyecto</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
+    <label for="np-nombre" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
     <input class="tinput" id="np-nombre" placeholder="Ej. Sitio web Hotel Luna">
     <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Descripción</label>
     <input class="tinput" id="np-desc" placeholder="Ej. Landing page luxury en Vercel">
@@ -1348,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sheet-title">Nuevo cliente</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
     <input class="tinput" id="nc-nombre" placeholder="Ej. Juan Pérez">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Empresa</label>
+    <label for="nc-empresa" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Empresa</label>
     <input class="tinput" id="nc-empresa" placeholder="Ej. Empresa S.A.">
     <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo de servicio</label>
     <input class="tinput" id="nc-tipo" placeholder="Ej. Website, Video, SEO">
@@ -1360,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Valor del proyecto</label><input class="tinput" id="nc-valor" type="number" min="0" placeholder="Ej. 35000"></div>
       <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Moneda</label><select class="tinput" id="nc-moneda"><option value="MXN">MXN</option><option value="USD">USD</option></select></div>
     </div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">URL propuesta / sitio</label>
+    <label for="nc-url" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">URL propuesta / sitio</label>
     <input class="tinput" id="nc-url" placeholder="Ej. victor-ia.com.mx/propuesta-x">
     <button class="btn-full" style="margin-top:16px" onclick="addClient()">Crear cliente</button>
     <button class="btn-ghost" onclick="cancelClientSheet()">Cancelar</button>
@@ -1437,7 +1441,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <button onclick="dismissField('soc-tema')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--t2);font-size:.7rem;padding:3px 8px;border-radius:6px;cursor:pointer">✕</button>
       </div>
     </div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Tono</label>
+    <label for="soc-tono" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Tono</label>
     <select class="tinput" id="soc-tono"><option>Profesional y sofisticado</option><option>Casual y cercano</option><option>Luxury / premium</option><option>Educativo</option><option>Urgencia / CTA fuerte</option></select>
     <button class="btn-full" style="margin-top:12px" onclick="generateSocial()">✨ Generar post</button>
     <div id="social-result" style="display:none">
@@ -1455,11 +1459,11 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">📊 Crear presentación</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tema / título</label>
+    <label for="sl-tema" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tema / título</label>
     <input class="tinput" id="sl-tema" placeholder="Ej. Propuesta Victor IA para ROES & CO">
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Número de slides</label>
     <select class="tinput" id="sl-num"><option value="6">6 slides</option><option value="8" selected>8 slides</option><option value="10">10 slides</option><option value="12">12 slides</option></select>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Estilo visual</label>
+    <label for="sl-estilo" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Estilo visual</label>
     <select class="tinput" id="sl-estilo"><option>Dark luxury (Victor IA)</option><option>Minimalista blanco</option><option>Corporativo azul</option><option>Gradiente moderno</option></select>
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Contexto adicional</label>
     <textarea class="tinput" id="sl-ctx" rows="2" placeholder="Cliente, objetivo, puntos clave a incluir..." style="resize:none"></textarea>

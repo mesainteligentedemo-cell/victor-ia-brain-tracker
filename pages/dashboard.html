@@ -1,0 +1,91 @@
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Refresh">🔄</button>
+    <button class="icon-btn" title="Menu">⋯</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Greeting KPI -->
+  <div class="kpi-card">
+    <div style="font-size:14px;color:var(--t3);margin-bottom:8px;">Hola, Victor</div>
+    <div class="kpi-value">8 chats</div>
+    <div class="kpi-label">Conversaciones activas hoy</div>
+  </div>
+
+  <!-- KPI Grid -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="kpi-card">
+      <div class="kpi-value">42</div>
+      <div class="kpi-label">Tickets abiertos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">5</div>
+      <div class="kpi-label">Proyectos activos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">94%</div>
+      <div class="kpi-label">Tasa de respuesta</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">$12k</div>
+      <div class="kpi-label">MRR este mes</div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div style="margin-bottom:12px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">¿Qué hacemos?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="card card-tap" style="padding:12px;text-align:center;cursor:pointer;">
+        <div style="font-size:18px;margin-bottom:6px;">💬</div>
+        <div style="font-size:13px;font-weight:500;">Nuevo chat</div>
+      </div>
+      <div class="card card-tap" style="padding:12px;text-align:center;cursor:pointer;">
+        <div style="font-size:18px;margin-bottom:6px;">📁</div>
+        <div style="font-size:13px;font-weight:500;">Nuevo proyecto</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Feed -->
+  <div style="margin-bottom:12px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Actividad reciente</div>
+
+    <div class="card" style="padding:12px;display:flex;gap:10px;">
+      <div style="width:8px;height:8px;background:var(--green);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);">Roes & Co — Nueva propuesta</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Hace 2 horas</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;gap:10px;">
+      <div style="width:8px;height:8px;background:var(--orange);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);">Seabird — Ticket urgente</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Hace 4 horas</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;gap:10px;">
+      <div style="width:8px;height:8px;background:var(--blue);border-radius:50%;margin-top:5px;flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);">Costa Negra — Actualización web</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Hace 8 horas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/'] = {
+  init() {
+    console.log('Dashboard init');
+    // Preload performance data
+    performance.mark('dashboard-ready');
+  }
+};
+</script>

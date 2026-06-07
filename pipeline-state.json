@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-05-30T20:00:30",
+  "actualizado": "2026-06-03T09:00:02",
   "columnas": {
     "Lead": [],
     "Propuesta": [
@@ -12,7 +12,7 @@
         "etapa": "propuesta",
         "etapa_label": "Propuesta enviada",
         "prob": 0.4,
-        "dias_en_etapa": 19,
+        "dias_en_etapa": 23,
         "necesita_seguimiento": true,
         "fecha_contacto": "2026-05-09"
       },
@@ -25,7 +25,7 @@
         "etapa": "propuesta",
         "etapa_label": "Propuesta enviada",
         "prob": 0.4,
-        "dias_en_etapa": 10,
+        "dias_en_etapa": 14,
         "necesita_seguimiento": true,
         "fecha_contacto": "2026-05-20"
       },
@@ -38,7 +38,7 @@
         "etapa": "propuesta",
         "etapa_label": "Propuesta enviada",
         "prob": 0.4,
-        "dias_en_etapa": 10,
+        "dias_en_etapa": 14,
         "necesita_seguimiento": true,
         "fecha_contacto": "2026-05-20"
       },
@@ -51,7 +51,7 @@
         "etapa": "propuesta",
         "etapa_label": "Propuesta enviada",
         "prob": 0.4,
-        "dias_en_etapa": 8,
+        "dias_en_etapa": 12,
         "necesita_seguimiento": true,
         "fecha_contacto": "2026-05-22"
       }

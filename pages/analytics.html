@@ -1,0 +1,102 @@
+<div class="page-header">
+  <h1>Analytics</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Período">📅</button>
+    <button class="icon-btn" title="Exportar">⬇️</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Date selector -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:8px;">
+    <div style="background:var(--bg2);border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--accent);">Este mes</div>
+    <div style="background:transparent;border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--t2);">Últimos 30d</div>
+    <div style="background:transparent;border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--t2);">Trimestre</div>
+    <div style="background:transparent;border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--t2);">Año</div>
+  </div>
+
+  <!-- Key metrics -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="kpi-card">
+      <div class="kpi-value">42.5k</div>
+      <div class="kpi-label">Impressiones</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">8.2%</div>
+      <div class="kpi-label">CTR promedio</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">156</div>
+      <div class="kpi-label">Leads generados</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value">$45.2k</div>
+      <div class="kpi-label">Ingresos</div>
+    </div>
+  </div>
+
+  <!-- Chart placeholder -->
+  <div class="card" style="padding:20px;height:200px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(59,130,246,.05),rgba(216,180,254,.05));">
+    <div style="text-align:center;">
+      <div style="font-size:40px;margin-bottom:12px;">📊</div>
+      <div style="font-size:13px;color:var(--t3);">Gráfico de tendencias (interactivo)</div>
+      <div style="font-size:11px;color:var(--t4);margin-top:4px;">Renderizar con Chart.js o D3</div>
+    </div>
+  </div>
+
+  <!-- Breakdown table -->
+  <div style="margin-top:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Por fuente</div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Organic</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">45% del tráfico</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:14px;font-weight:700;color:var(--green);">↑ 23%</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Referral</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">28% del tráfico</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:14px;font-weight:700;color:var(--green);">↑ 8%</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Direct</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">16% del tráfico</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:14px;font-weight:700;color:var(--red);">↓ 5%</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Paid</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">11% del tráfico</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:14px;font-weight:700;color:var(--green);">↑ 12%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/analytics'] = {
+  init() {
+    console.log('Analytics init');
+    // Performance mark for load time
+    performance.mark('analytics-ready');
+  }
+};
+</script>

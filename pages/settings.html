@@ -1,0 +1,119 @@
+<div class="page-header">
+  <h1>Configuración</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Ayuda">❓</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Account section -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:12px;padding:0 4px;">Cuenta</div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Mi Perfil</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Victor IA</div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Facturación</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Plan Pro — $99/mes</div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Integraciones</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">5 conectadas</div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+  </div>
+
+  <!-- App settings -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:12px;padding:0 4px;">App</div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Modo oscuro</div>
+      </div>
+      <div style="width:44px;height:26px;background:var(--accent);border-radius:13px;position:relative;">
+        <div style="position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;right:2px;transition:all .2s;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Notificaciones</div>
+      </div>
+      <div style="width:44px;height:26px;background:var(--accent);border-radius:13px;position:relative;">
+        <div style="position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;right:2px;transition:all .2s;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Sonidos</div>
+      </div>
+      <div style="width:44px;height:26px;background:var(--b2);border-radius:13px;position:relative;">
+        <div style="position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;left:2px;transition:all .2s;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:12px;padding:0 4px;">Admin</div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Panel Admin</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">Gestionar usuarios</div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">API Keys</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">3 claves activas</div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <div style="margin-top:20px;">
+    <div class="card card-tap" style="text-align:center;padding:12px;color:var(--red);cursor:pointer;font-weight:500;">
+      Cerrar sesión
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/settings'] = {
+  init() {
+    console.log('Settings init');
+    document.querySelectorAll('[style*="→"]').forEach(item => {
+      const href = item.parentElement;
+      if (href && href.classList.contains('card-tap')) {
+        href.addEventListener('click', () => {
+          const text = item.parentElement.querySelector('[style*="13px"][style*="500"]')?.textContent;
+          if (text === 'Mi Perfil') window.router.navigate('/profile');
+          else if (text === 'Facturación') window.router.navigate('/billing');
+          else if (text === 'Integraciones') window.router.navigate('/integrations');
+          else if (text === 'Panel Admin') window.router.navigate('/admin');
+          else if (text === 'API Keys') window.router.navigate('/api');
+        });
+      }
+    });
+  }
+};
+</script>

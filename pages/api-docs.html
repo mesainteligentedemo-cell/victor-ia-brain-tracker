@@ -1,0 +1,86 @@
+<div class="page-header">
+  <h1>API Docs</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Buscar">🔍</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Quick reference -->
+  <div class="card" style="padding:12px;margin-bottom:16px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);">
+    <div style="font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Base URL</div>
+    <div style="font-family:var(--font-mono);font-size:12px;color:var(--t1);word-break:break-all;">https://api.brain-tracker.io/v1</div>
+  </div>
+
+  <!-- Endpoints -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Endpoints</div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--green);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">GET</span>
+        <span style="font-size:11px;color:var(--t1);">/chat/conversations</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Listar todas las conversaciones</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--blue);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">POST</span>
+        <span style="font-size:11px;color:var(--t1);">/chat/message</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Enviar mensaje a conversación</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--blue);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">POST</span>
+        <span style="font-size:11px;color:var(--t1);">/projects/create</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Crear nuevo proyecto</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--orange);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">PUT</span>
+        <span style="font-size:11px;color:var(--t1);">/projects/:id</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Actualizar proyecto</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--red);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">DELETE</span>
+        <span style="font-size:11px;color:var(--t1);">/projects/:id</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Eliminar proyecto</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;font-family:var(--font-mono);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="background:var(--green);color:#fff;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;">GET</span>
+        <span style="font-size:11px;color:var(--t1);">/analytics/dashboard</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);">Obtener datos de analytics</div>
+    </div>
+  </div>
+
+  <!-- Authentication -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Autenticación</div>
+
+    <div class="card" style="padding:12px;font-size:11px;line-height:1.6;color:var(--t2);">
+      <div style="font-weight:600;margin-bottom:8px;color:var(--t1);">Bearer Token</div>
+      <div style="font-family:var(--font-mono);background:var(--bg3);padding:8px;border-radius:6px;font-size:10px;word-break:break-all;color:var(--t3);">Authorization: Bearer YOUR_API_KEY</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/api'] = {
+  init() {
+    console.log('API Docs init');
+  }
+};
+</script>

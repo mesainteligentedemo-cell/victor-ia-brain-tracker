@@ -1,0 +1,85 @@
+<div class="page-header">
+  <h1>Proyectos</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Filtrar">⚙️</button>
+    <button class="icon-btn" title="Nuevo">➕</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Status pills -->
+  <div style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:8px;">
+    <div style="background:var(--bg2);border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--accent);">Todos</div>
+    <div style="background:transparent;border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--t2);">En progreso</div>
+    <div style="background:transparent;border:1px solid var(--b);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--t2);">Completados</div>
+  </div>
+
+  <!-- Project cards -->
+  <div class="card card-tap" style="display:flex;flex-direction:column;gap:12px;padding:14px;margin-bottom:10px;cursor:pointer;">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <div style="width:40px;height:40px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;">🤖</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--t1);">Roes & CO</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:2px;">Web + Dashboard</div>
+      </div>
+      <div style="font-size:11px;background:rgba(34,197,94,.14);color:var(--green);padding:3px 8px;border-radius:12px;font-weight:600;">Activo</div>
+    </div>
+    <div style="width:100%;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;">
+      <div style="width:70%;height:100%;background:linear-gradient(90deg,#3B82F6,#8B5CF6);"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);">
+      <span>70% completado</span>
+      <span>3 semanas</span>
+    </div>
+  </div>
+
+  <div class="card card-tap" style="display:flex;flex-direction:column;gap:12px;padding:14px;margin-bottom:10px;cursor:pointer;">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <div style="width:40px;height:40px;background:linear-gradient(135deg,#D8B4FE,#EC4899);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;">🏨</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--t1);">Seabird Resort</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:2px;">Propuesta + UX</div>
+      </div>
+      <div style="font-size:11px;background:rgba(238,192,78,.14);color:var(--orange);padding:3px 8px;border-radius:12px;font-weight:600;">Propuesta</div>
+    </div>
+    <div style="width:100%;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;">
+      <div style="width:35%;height:100%;background:linear-gradient(90deg,#D8B4FE,#EC4899);"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);">
+      <span>35% completado</span>
+      <span>2 semanas</span>
+    </div>
+  </div>
+
+  <div class="card card-tap" style="display:flex;flex-direction:column;gap:12px;padding:14px;margin-bottom:10px;cursor:pointer;">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <div style="width:40px;height:40px;background:linear-gradient(135deg,#eec04e,#F59E0B);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0;">🌴</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:600;color:var(--t1);">Costa Negra</div>
+        <div style="font-size:12px;color:var(--t3);margin-top:2px;">Web responsivo QR</div>
+      </div>
+      <div style="font-size:11px;background:rgba(34,197,94,.14);color:var(--green);padding:3px 8px;border-radius:12px;font-weight:600;">Completado</div>
+    </div>
+    <div style="width:100%;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;">
+      <div style="width:100%;height:100%;background:linear-gradient(90deg,#eec04e,#F59E0B);"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t3);">
+      <span>100% completado</span>
+      <span>1 mes</span>
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/projects'] = {
+  init() {
+    console.log('Projects init');
+    document.querySelectorAll('.card-tap').forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        window.router.navigate(`/project/${idx + 1}`);
+      });
+    });
+  }
+};
+</script>

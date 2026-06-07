@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Tracker — Phase 3 Animations Demo</title>
+  <link rel="stylesheet" href="/public/styles.css">
+  <link rel="stylesheet" href="/public/animations-phase3.css">
+  <style>
+    .demo-section {
+      margin-bottom: 48px;
+      padding: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+    }
+
+    .demo-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .demo-subtitle {
+      font-size: 12px;
+      color: var(--t3);
+      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .demo-box {
+      padding: 16px;
+      background: var(--bg3);
+      border: 1px solid var(--b);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--t2);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .demo-box:hover {
+      border-color: var(--accent);
+    }
+
+    /* KPI Demo */
+    .kpi-demo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* Skeleton Demo */
+    .skeleton-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Spinner Demo */
+    .spinner-demo {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress Demo */
+    .progress-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Toast Demo */
+    .toast-demo-btn {
+      padding: 8px 16px;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .toast-demo-btn:hover {
+      opacity: 0.9;
+    }
+
+    .toast-demo-btn:active {
+      opacity: 0.8;
+    }
+
+    /* Cards Stagger Demo */
+    .cards-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .card-demo {
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--t2);
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="background: var(--bg1); color: var(--t1); padding: 24px; max-width: 1200px; margin: 0 auto;">
+
+    <div style="margin-bottom: 32px;">
+      <h1 style="font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.03em;">Phase 3 — Animations Demo</h1>
+      <p style="color: var(--t3); font-size: 13px;">Victor IA Brain Tracker — Micro-interactions & animations showcase</p>
+    </div>
+
+    <!-- 1. KPI CARDS STAGGER -->
+    <div class="demo-section">
+      <div class="demo-title">1. KPI Card Stagger</div>
+      <div class="demo-subtitle">Fade-in with sequential 50ms delays</div>
+      <div class="kpi-demo">
+        <div class="kpi-card" style="background: var(--bg3); padding: 16px; border-radius: 8px; border: 1px solid var(--b);">
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 4px;">1,247</div>
+          <div style="font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em;">Active Users</div>
+        </div>
+        <div class="kpi-card" style="background: var(--bg3); padding: 16px; border-radius: 8px; border: 1px solid var(--b);">
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 4px;">$12.4K</div>
+          <div style="font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em;">Monthly Revenue</div>
+        </div>
+        <div class="kpi-card" style="background: var(--bg3); padding: 16px; border-radius: 8px; border: 1px solid var(--b);">
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 4px;">94.2%</div>
+          <div style="font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em;">Uptime</div>
+        </div>
+        <div class="kpi-card" style="background: var(--bg3); padding: 16px; border-radius: 8px; border: 1px solid var(--b);">
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent); margin-bottom: 4px;">48h</div>
+          <div style="font-size: 10px; color: var(--t3); text-transform: uppercase; letter-spacing: 0.06em;">Avg Response Time</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SKELETON LOADING -->
+    <div class="demo-section">
+      <div class="demo-title">2. Skeleton Loading</div>
+      <div class="demo-subtitle">Shimmer animation for content placeholders</div>
+      <div class="skeleton-demo">
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text" style="width: 75%;"></div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <div class="skeleton skeleton-avatar"></div>
+          <div style="flex: 1;">
+            <div class="skeleton skeleton-text" style="margin-bottom: 6px;"></div>
+            <div class="skeleton skeleton-text" style="width: 60%;"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+    </div>
+
+    <!-- 3. SPINNER -->
+    <div class="demo-section">
+      <div class="demo-title">3. Spinner</div>
+      <div class="demo-subtitle">Rotating loader with three sizes</div>
+      <div class="spinner-demo">
+        <div>
+          <div class="spinner sm"></div>
+          <div style="font-size: 10px; margin-top: 8px; color: var(--t3);">Small</div>
+        </div>
+        <div>
+          <div class="spinner"></div>
+          <div style="font-size: 10px; margin-top: 8px; color: var(--t3);">Medium</div>
+        </div>
+        <div>
+          <div class="spinner lg"></div>
+          <div style="font-size: 10px; margin-top: 8px; color: var(--t3);">Large</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. PROGRESS BARS -->
+    <div class="demo-section">
+      <div class="demo-title">4. Progress Bars</div>
+      <div class="demo-subtitle">Determinate and indeterminate progress</div>
+      <div class="progress-demo">
+        <div>
+          <div style="font-size: 12px; color: var(--t2); margin-bottom: 6px;">25% Complete</div>
+          <div class="progress-track">
+            <div class="progress-bar" style="width: 25%;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; color: var(--t2); margin-bottom: 6px;">50% Complete</div>
+          <div class="progress-track">
+            <div class="progress-bar" style="width: 50%;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12px; color: var(--t2); margin-bottom: 6px;">Loading...</div>
+          <div class="progress-track">
+            <div class="progress-bar indeterminate"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. TOASTS -->
+    <div class="demo-section">
+      <div class="demo-title">5. Toast Notifications</div>
+      <div class="demo-subtitle">Slide-in messages with auto-dismiss</div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="toast-demo-btn" onclick="showToast('Operation successful!', 'success')">
+          Success Toast
+        </button>
+        <button class="toast-demo-btn" style="background: #ef4444;" onclick="showToast('Something went wrong', 'error')">
+          Error Toast
+        </button>
+        <button class="toast-demo-btn" style="background: #eab308;" onclick="showToast('Please pay attention', 'warning')">
+          Warning Toast
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. PULSE -->
+    <div class="demo-section">
+      <div class="demo-title">6. Pulse Animation</div>
+      <div class="demo-subtitle">Live indicator opacity pulse</div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div class="pulse" style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e;"></div>
+        <span style="color: var(--t2);">Online — Live status indicator</span>
+      </div>
+    </div>
+
+    <!-- 7. UTILITY ANIMATIONS -->
+    <div class="demo-section">
+      <div class="demo-title">7. Utility Animations</div>
+      <div class="demo-subtitle">Bounce, slide, fade, and scale</div>
+      <div class="demo-grid">
+        <div class="demo-box bounce">
+          <div style="font-size: 20px; margin-bottom: 8px;">⬆️</div>
+          Bounce
+        </div>
+        <div class="demo-box slide-up">
+          Slide Up
+        </div>
+        <div class="demo-box fade-in">
+          Fade In
+        </div>
+        <div class="demo-box scale-in">
+          Scale In
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. CARD LIST STAGGER -->
+    <div class="demo-section">
+      <div class="demo-title">8. Card List Stagger</div>
+      <div class="demo-subtitle">Sequential fade-in with automatic delays</div>
+      <div class="cards-demo card-list">
+        <div class="card-demo">Card 1</div>
+        <div class="card-demo">Card 2</div>
+        <div class="card-demo">Card 3</div>
+        <div class="card-demo">Card 4</div>
+        <div class="card-demo">Card 5</div>
+        <div class="card-demo">Card 6</div>
+      </div>
+    </div>
+
+    <!-- 9. LOADING DOTS -->
+    <div class="demo-section">
+      <div class="demo-title">9. Loading Dots</div>
+      <div class="demo-subtitle">Classic three-dot loading indicator</div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="color: var(--t2);">Loading</span>
+        <span class="dot-pulse"></span>
+        <span class="dot-pulse"></span>
+        <span class="dot-pulse"></span>
+      </div>
+    </div>
+
+    <!-- 10. WAVE & ATTENTION SHAKE -->
+    <div class="demo-section">
+      <div class="demo-title">10. Wave & Attention Shake</div>
+      <div class="demo-subtitle">Gesture and error state animations</div>
+      <div style="display: flex; gap: 24px;">
+        <div>
+          <div class="wave" style="font-size: 32px;">👋</div>
+          <div style="font-size: 10px; color: var(--t3); margin-top: 8px;">Wave</div>
+        </div>
+        <div>
+          <div class="attention-shake" style="padding: 8px 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; color: var(--t2);">
+            Error Input
+          </div>
+          <div style="font-size: 10px; color: var(--t3); margin-top: 8px;">Shake</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--b); text-align: center; color: var(--t3); font-size: 12px;">
+      <p>All animations are production-ready and respect <code>prefers-reduced-motion</code> setting.</p>
+      <p style="margin-top: 8px;">Phase 3 Complete ✨</p>
+    </div>
+
+  </div>
+
+  <script>
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type} fade-in`;
+      toast.innerHTML = `
+        <div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+        <p style="margin: 0;">${message}</p>
+        <button class="toast-close">&times;</button>
+      `;
+      document.body.appendChild(toast);
+
+      toast.querySelector('.toast-close').onclick = () => {
+        toast.classList.remove('fade-in');
+        toast.classList.add('fade-out');
+        setTimeout(() => toast.remove(), 300);
+      };
+
+      setTimeout(() => {
+        toast.classList.remove('fade-in');
+        toast.classList.add('fade-out');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>

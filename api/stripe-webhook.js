@@ -75,25 +75,29 @@ export default async function handler(req, res) {
     return res.status(200).json({ received: true, warning: 'No Stripe key configured' });
   }
 
+  // REQUIRED: Webhook secret must be configured for signature validation
+  if (!webhookSecret) {
+    console.error('[stripe-webhook] STRIPE_WEBHOOK_SECRET is required but not set');
+    return res.status(403).json({ error: 'Webhook signature secret not configured' });
+  }
+
+  // REQUIRED: Stripe signature header must be present
+  if (!sig) {
+    console.error('[stripe-webhook] stripe-signature header missing');
+    return res.status(400).json({ error: 'Missing stripe-signature header' });
+  }
+
   const stripe = new Stripe(stripeKey, { apiVersion: '2023-10-16' });
 
   let event;
 
-  if (webhookSecret && sig) {
-    try {
-      event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
-    } catch (err) {
-      console.error('[stripe-webhook] Signature verification failed:', err.message);
-      return res.status(400).json({ error: `Webhook signature invalid: ${err.message}` });
-    }
-  } else {
-    // No webhook secret configured — parse body directly (dev/testing only)
-    console.warn('[stripe-webhook] STRIPE_WEBHOOK_SECRET not set — skipping signature check');
-    try {
-      event = JSON.parse(rawBody);
-    } catch {
-      return res.status(400).json({ error: 'Invalid JSON body' });
-    }
+  // Validate webhook signature using Stripe's constructEvent
+  try {
+    event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret);
+    console.log(`[stripe-webhook] Signature verified for event: ${event.type}`);
+  } catch (err) {
+    console.error('[stripe-webhook] Signature verification failed:', err.message);
+    return res.status(400).json({ error: `Webhook signature invalid: ${err.message}` });
   }
 
   console.log(`[stripe-webhook] Event received: ${event.type}`);

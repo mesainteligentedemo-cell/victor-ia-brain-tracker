@@ -1,0 +1,85 @@
+<div class="page-header">
+  <h1>Mi Perfil</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Editar">✏️</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Avatar & name -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:20px 0;">
+    <div style="width:80px;height:80px;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:16px;">🧠</div>
+    <div style="font-size:18px;font-weight:700;color:var(--t1);">Victor IA</div>
+    <div style="font-size:13px;color:var(--t3);margin-top:4px;">victor@brain-tracker.io</div>
+  </div>
+
+  <!-- Stats -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="card" style="text-align:center;padding:12px;">
+      <div style="font-size:18px;font-weight:700;color:var(--accent);">42</div>
+      <div style="font-size:11px;color:var(--t3);margin-top:4px;">Proyectos</div>
+    </div>
+    <div class="card" style="text-align:center;padding:12px;">
+      <div style="font-size:18px;font-weight:700;color:var(--green);">156</div>
+      <div style="font-size:11px;color:var(--t3);margin-top:4px;">Chats</div>
+    </div>
+  </div>
+
+  <!-- Account info -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Información</div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;">
+      <div style="font-size:11px;color:var(--t3);margin-bottom:4px;">Email</div>
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">victor@brain-tracker.io</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;">
+      <div style="font-size:11px;color:var(--t3);margin-bottom:4px;">Teléfono</div>
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">+52 612 345 6789</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;">
+      <div style="font-size:11px;color:var(--t3);margin-bottom:4px;">País</div>
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">México</div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:8px;">
+      <div style="font-size:11px;color:var(--t3);margin-bottom:4px;">Miembro desde</div>
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">Enero 2024</div>
+    </div>
+  </div>
+
+  <!-- Security -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Seguridad</div>
+
+    <div class="card card-tap" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">Cambiar contraseña</div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div style="font-size:13px;color:var(--t1);font-weight:500;">Autenticación 2FA</div>
+      <div style="font-size:12px;background:rgba(34,197,94,.14);color:var(--green);padding:3px 8px;border-radius:12px;font-weight:600;">Activa</div>
+    </div>
+  </div>
+
+  <!-- Danger zone -->
+  <div>
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:10px;padding:0 4px;">Zona de riesgo</div>
+
+    <div class="card card-tap" style="padding:12px;text-align:center;color:var(--red);cursor:pointer;font-weight:500;border:1px solid rgba(248,113,113,.2);">
+      Eliminar cuenta
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/profile'] = {
+  init() {
+    console.log('Profile init');
+  }
+};
+</script>

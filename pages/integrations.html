@@ -1,0 +1,115 @@
+<div class="page-header">
+  <h1>Integraciones</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Añadir">➕</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Connected integrations -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:10px;padding:0 4px;">Conectadas</div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">🔌</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Slack</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Notificaciones activas</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Desconectar" style="width:30px;height:30px;color:var(--red);">⊗</button>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">📊</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Google Analytics</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Sincronizando diariamente</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Desconectar" style="width:30px;height:30px;color:var(--red);">⊗</button>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">💼</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Stripe</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Pagos y suscripciones</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Desconectar" style="width:30px;height:30px;color:var(--red);">⊗</button>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">🔗</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Zapier</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Automatización de flujos</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Desconectar" style="width:30px;height:30px;color:var(--red);">⊗</button>
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">🛠️</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">GitHub</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Control de versiones</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Desconectar" style="width:30px;height:30px;color:var(--red);">⊗</button>
+    </div>
+  </div>
+
+  <!-- Available integrations -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Disponibles</div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">📧</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Gmail / Google Workspace</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Sincronizar correos</div>
+        </div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">☁️</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Dropbox / Google Drive</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Almacenamiento en nube</div>
+        </div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+
+    <div class="card card-tap" style="display:flex;justify-content:space-between;align-items:center;padding:12px;margin-bottom:8px;cursor:pointer;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">📅</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Calendly / Google Calendar</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Calendario y reservas</div>
+        </div>
+      </div>
+      <div style="font-size:16px;">→</div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/integrations'] = {
+  init() {
+    console.log('Integrations init');
+  }
+};
+</script>

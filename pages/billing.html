@@ -1,0 +1,110 @@
+<div class="page-header">
+  <h1>Facturación</h1>
+  <div class="page-header-actions">
+    <button class="icon-btn" title="Ayuda">❓</button>
+  </div>
+</div>
+
+<div class="page-body">
+  <!-- Current plan -->
+  <div class="kpi-card" style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(59,130,246,.08));">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+      <div>
+        <div style="font-size:11px;color:var(--t3);margin-bottom:4px;">Plan actual</div>
+        <div style="font-size:18px;font-weight:700;color:var(--t1);">Pro</div>
+      </div>
+      <div style="font-size:11px;background:rgba(34,197,94,.2);color:var(--green);padding:4px 8px;border-radius:12px;font-weight:600;">Activo</div>
+    </div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:6px;">$99 / mes</div>
+    <div style="font-size:11px;color:var(--t3);">Renovación: 15 de julio, 2026</div>
+  </div>
+
+  <!-- Plan features -->
+  <div style="margin:20px 0;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Incluye</div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="color:var(--green);font-size:16px;">✓</div>
+        <div style="font-size:13px;color:var(--t1);">Conversaciones ilimitadas</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="color:var(--green);font-size:16px;">✓</div>
+        <div style="font-size:13px;color:var(--t1);">10 proyectos activos</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="color:var(--green);font-size:16px;">✓</div>
+        <div style="font-size:13px;color:var(--t1);">Analytics detallado</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="color:var(--green);font-size:16px;">✓</div>
+        <div style="font-size:13px;color:var(--t1);">API + Integraciones</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="color:var(--green);font-size:16px;">✓</div>
+        <div style="font-size:13px;color:var(--t1);">Soporte prioritario</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment method -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Método de pago</div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="font-size:20px;">💳</div>
+        <div>
+          <div style="font-size:13px;color:var(--t1);font-weight:500;">Visa terminada en 4242</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:2px;">Expira 12/2027</div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Cambiar" style="width:30px;height:30px;">✏️</button>
+    </div>
+  </div>
+
+  <!-- Invoices -->
+  <div style="margin-bottom:20px;">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);margin-bottom:10px;padding:0 4px;">Facturas recientes</div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Factura #B-2026-0542</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">15 de junio, 2026</div>
+      </div>
+      <div style="font-size:13px;color:var(--accent);font-weight:600;">$99.00</div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Factura #B-2026-0453</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">15 de mayo, 2026</div>
+      </div>
+      <div style="font-size:13px;color:var(--accent);font-weight:600;">$99.00</div>
+    </div>
+
+    <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
+      <div>
+        <div style="font-size:13px;color:var(--t1);font-weight:500;">Factura #B-2026-0364</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:2px;">15 de abril, 2026</div>
+      </div>
+      <div style="font-size:13px;color:var(--accent);font-weight:600;">$99.00</div>
+    </div>
+  </div>
+
+  <!-- Plan change -->
+  <div>
+    <button style="width:100%;padding:12px;background:var(--bg2);border:1px solid var(--b);border-radius:var(--r);color:var(--t1);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;">
+      Ver otros planes
+    </button>
+  </div>
+</div>
+
+<script>
+window.PageModule = window.PageModule || {};
+window.PageModule['/billing'] = {
+  init() {
+    console.log('Billing init');
+  }
+};
+</script>

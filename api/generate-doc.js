@@ -1,7 +1,45 @@
 // Generates web4.0 quality HTML docs. Streams NDJSON progress events.
 // Model chain: Claude Sonnet 4.6 → Claude 3.5 → Haiku → Gemini 2.5 Flash → Gemini 1.5
+// Auth: Firebase token validation (middleware)
 
 export const config = { maxDuration: 120 };
+
+// Verify Firebase ID token and return UID
+async function verifyFirebaseToken(authHeader) {
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+
+  const token = authHeader.slice(7);
+  const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || process.env.FIREBASE_API_KEY;
+
+  if (!FIREBASE_API_KEY) {
+    console.warn('⚠️ FIREBASE_API_KEY not configured');
+    return null;
+  }
+
+  try {
+    const resp = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: token }),
+      }
+    );
+
+    const data = await resp.json();
+
+    if (data?.users?.[0]?.localId) {
+      return data.users[0].localId;
+    }
+
+    return null;
+  } catch (e) {
+    console.error('Firebase verification error:', e.message);
+    return null;
+  }
+}
 
 const OR_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const CHUNK_SIZE = 8; // slides per API call — prevents output token overflow
@@ -197,6 +235,12 @@ function cleanHtml(raw) {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  // ── Firebase authentication ──
+  const uid = await verifyFirebaseToken(req.headers.authorization);
+  if (!uid) {
+    return res.status(401).json({ error: 'Unauthorized: invalid or missing Firebase token' });
+  }
 
   const {
     type        = 'documento',

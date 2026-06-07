@@ -1389,7 +1389,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </select>
       </div>
     </div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Descripción / Prompt</label>
+    <label for="nt-prompt" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Descripción / Prompt</label>
     <textarea class="tinput" id="nt-prompt" rows="2" placeholder="Instrucción o descripción de la tarea..." style="resize:none"></textarea>
     <div style="display:flex;gap:8px">
       <div style="flex:1">
@@ -1464,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <select class="tinput" id="sl-num"><option value="6">6 slides</option><option value="8" selected>8 slides</option><option value="10">10 slides</option><option value="12">12 slides</option></select>
     <label for="sl-estilo" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Estilo visual</label>
     <select class="tinput" id="sl-estilo"><option>Dark luxury (Victor IA)</option><option>Minimalista blanco</option><option>Corporativo azul</option><option>Gradiente moderno</option></select>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Contexto adicional</label>
+    <label for="sl-ctx" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Contexto adicional</label>
     <textarea class="tinput" id="sl-ctx" rows="2" placeholder="Cliente, objetivo, puntos clave a incluir..." style="resize:none"></textarea>
     <button class="btn-full" style="margin-top:12px" onclick="generateSlides()">✨ Generar presentación</button>
     <div id="slides-result" style="display:none">

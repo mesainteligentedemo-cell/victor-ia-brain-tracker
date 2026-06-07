@@ -2105,6 +2105,29 @@ body.light-mode .kpi-n,body.light-mode .scard-n{
 /* ── Bar fill gradient ── */
 .bar-fill{background:linear-gradient(90deg,rgba(0,217,255,.55),rgba(255,214,10,.65))!important;border-radius:4px!important}
 
+/* ════════════════════════════════════════════════════════════════ */
+/* ACCESSIBILITY — NO ANIMATIONS MODE */
+/* ════════════════════════════════════════════════════════════════ */
+body.no-animations *{
+  animation:none!important;
+  transition:none!important;
+  animation-duration:0s!important;
+  animation-delay:0s!important;
+}
+
+body.no-animations *::before,
+body.no-animations *::after{
+  animation:none!important;
+  transition:none!important;
+}
+
+/* Preserve visual state for interactive elements */
+body.no-animations button,
+body.no-animations input[type="checkbox"],
+body.no-animations a{
+  cursor:pointer;
+}
+
 /* END PREMIUM v4.0 */
 
 

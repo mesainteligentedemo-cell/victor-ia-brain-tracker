@@ -86,7 +86,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="victor-ia-brain-tracker"></script>
 </head>
 <body role="application">
-<a href="#app" class="skip-link">Saltar a contenido principal</a>
 
 <a href="#app" class="skip-link">Saltar a contenido principal</a>
 
@@ -1335,11 +1334,11 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sheet-title">Nuevo proyecto</div>
     <label for="np-nombre" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
     <input class="tinput" id="np-nombre" placeholder="Ej. Sitio web Hotel Luna">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Descripción</label>
+    <label for="np-desc" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Descripción</label>
     <input class="tinput" id="np-desc" placeholder="Ej. Landing page luxury en Vercel">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">URL (si ya tiene deploy)</label>
+    <label for="np-url" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">URL (si ya tiene deploy)</label>
     <input class="tinput" id="np-url" placeholder="Ej. mi-proyecto.vercel.app">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
+    <label for="np-estado" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
     <select class="tinput" id="np-estado"><option value="activo">Activo</option><option value="pendiente">Pendiente</option><option value="completado">Completado</option><option value="archivado">Archivado</option></select>
     <button class="btn-full" style="margin-top:16px" onclick="addProject()">Crear proyecto</button>
     <button class="btn-ghost" onclick="cancelProjSheet()">Cancelar</button>
@@ -1350,19 +1349,19 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Nuevo cliente</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
+    <label for="nc-nombre" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Nombre</label>
     <input class="tinput" id="nc-nombre" placeholder="Ej. Juan Pérez">
     <label for="nc-empresa" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Empresa</label>
     <input class="tinput" id="nc-empresa" placeholder="Ej. Empresa S.A.">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo de servicio</label>
+    <label for="nc-tipo" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo de servicio</label>
     <input class="tinput" id="nc-tipo" placeholder="Ej. Website, Video, SEO">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Etapa</label>
+    <label for="nc-etapa" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Etapa</label>
     <select class="tinput" id="nc-etapa"><option value="prospecto">Prospecto</option><option value="propuesta">Propuesta</option><option value="autorizado">Autorizado</option><option value="completado">Completado</option><option value="perdido">Perdido</option></select>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Urgencia</label>
+    <label for="nc-urgencia" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Urgencia</label>
     <select class="tinput" id="nc-urgencia"><option value="baja">🟢 Baja — seguimiento normal</option><option value="media">🟡 Media — atender pronto</option><option value="alta">🔴 Alta — URGENTE</option></select>
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Valor del proyecto</label><input class="tinput" id="nc-valor" type="number" min="0" placeholder="Ej. 35000"></div>
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Moneda</label><select class="tinput" id="nc-moneda"><option value="MXN">MXN</option><option value="USD">USD</option></select></div>
+      <div><label for="nc-valor" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Valor del proyecto</label><input class="tinput" id="nc-valor" type="number" min="0" placeholder="Ej. 35000"></div>
+      <div><label for="nc-moneda" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Moneda</label><select class="tinput" id="nc-moneda"><option value="MXN">MXN</option><option value="USD">USD</option></select></div>
     </div>
     <label for="nc-url" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">URL propuesta / sitio</label>
     <input class="tinput" id="nc-url" placeholder="Ej. victor-ia.com.mx/propuesta-x">
@@ -1375,15 +1374,15 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Nueva tarea</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Título</label>
+    <label for="nt-titulo" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Título</label>
     <input class="tinput" id="nt-titulo" placeholder="Ej. Propuesta ROES & CO">
     <div style="display:flex;gap:8px">
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Asignado a</label>
+        <label for="nt-asignado" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Asignado a</label>
         <input class="tinput" id="nt-asignado" placeholder="Victor / cliente / equipo">
       </div>
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Proyecto</label>
+        <label for="nt-proj" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Proyecto</label>
         <select class="tinput" id="nt-proj">
           <option value="">— Sin proyecto —</option>
           ${PROYECTOS.map(p=>`<option value="${p.id}">${p.nombre}</option>`).join('')}
@@ -1394,21 +1393,21 @@ document.addEventListener('DOMContentLoaded', function() {
     <textarea class="tinput" id="nt-prompt" rows="2" placeholder="Instrucción o descripción de la tarea..." style="resize:none"></textarea>
     <div style="display:flex;gap:8px">
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Fecha límite</label>
+        <label for="nt-vence" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Fecha límite</label>
         <input class="tinput" id="nt-vence" type="date">
       </div>
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Prioridad</label>
+        <label for="nt-prioridad" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Prioridad</label>
         <select class="tinput" id="nt-prioridad"><option value="baja">🟢 Baja</option><option value="media">🟡 Media</option><option value="alta">🔴 Alta</option></select>
       </div>
     </div>
     <div style="display:flex;gap:8px">
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Frecuencia</label>
+        <label for="nt-freq" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Frecuencia</label>
         <select class="tinput" id="nt-freq"><option>Una vez</option><option>Diario</option><option>Semanal</option><option>Mensual</option></select>
       </div>
       <div style="flex:1">
-        <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Progreso inicial</label>
+        <label for="nt-progreso" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Progreso inicial</label>
         <select class="tinput" id="nt-progreso"><option value="0">0% — Sin iniciar</option><option value="25">25% — Iniciando</option><option value="50">50% — En progreso</option><option value="75">75% — Casi listo</option><option value="100">100% — Completado</option></select>
       </div>
     </div>
@@ -1461,7 +1460,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sheet-title">📊 Crear presentación</div>
     <label for="sl-tema" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tema / título</label>
     <input class="tinput" id="sl-tema" placeholder="Ej. Propuesta Victor IA para ROES & CO">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Número de slides</label>
+    <label for="sl-num" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Número de slides</label>
     <select class="tinput" id="sl-num"><option value="6">6 slides</option><option value="8" selected>8 slides</option><option value="10">10 slides</option><option value="12">12 slides</option></select>
     <label for="sl-estilo" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Estilo visual</label>
     <select class="tinput" id="sl-estilo"><option>Dark luxury (Victor IA)</option><option>Minimalista blanco</option><option>Corporativo azul</option><option>Gradiente moderno</option></select>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colorblind Filter Test — Victor IA Brain Tracker</title>
+  <link rel="stylesheet" href="/accessibility.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg, #0A0E27);
+      color: var(--t1, #F8F7F5);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+
+    :root {
+      --bg: #0A0E27;
+      --bg2: #131317;
+      --bg3: #1a1a1f;
+      --b: rgba(255, 255, 255, 0.09);
+      --t1: #F8F7F5;
+      --t2: rgba(248, 247, 245, 0.65);
+      --t3: rgba(248, 247, 245, 0.32);
+      --accent: #00D9FF;
+      --gold: #FFD60A;
+    }
+
+    body.light-mode {
+      background: #f0f0f5;
+      color: #0E0F12;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      margin-bottom: 48px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: var(--t2);
+      max-width: 600px;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--bg2);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .controls h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--t1);
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--b);
+      background: var(--bg3);
+      color: var(--t2);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg2);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: var(--t1);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: rgba(0, 217, 255, 0.15);
+      border-color: rgba(0, 217, 255, 0.3);
+      color: var(--accent);
+    }
+
+    /* Test Grid */
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .test-card {
+      background: var(--bg2);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .test-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .color-swatch {
+      width: 100%;
+      height: 100px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--b);
+    }
+
+    .swatch-label {
+      font-size: 12px;
+      color: var(--t3);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .swatch-value {
+      font-size: 12px;
+      color: var(--t2);
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Color Test Samples */
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .color-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+      border-radius: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--b);
+    }
+
+    .color-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border: 1px solid var(--b);
+    }
+
+    .color-name {
+      font-size: 11px;
+      color: var(--t3);
+      text-align: center;
+    }
+
+    /* Contrast Test */
+    .contrast-test {
+      background: var(--bg2);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .contrast-test h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 24px;
+    }
+
+    .contrast-pairs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .contrast-pair {
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--b);
+    }
+
+    .contrast-pair.red-green {
+      background: #FF0000;
+    }
+
+    .contrast-pair.blue-yellow {
+      background: #0000FF;
+    }
+
+    .contrast-pair.gray {
+      background: #808080;
+    }
+
+    .contrast-label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .contrast-text {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Information Section */
+    .info-section {
+      background: var(--bg2);
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .info-section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .info-item {
+      padding: 12px;
+      background: var(--bg3);
+      border-radius: 8px;
+      border: 1px solid var(--b);
+    }
+
+    .info-item h4 {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--t1);
+    }
+
+    .info-item p {
+      font-size: 12px;
+      color: var(--t3);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--b);
+      color: var(--t3);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Colorblind Filter Test Suite</h1>
+      <p>
+        Test how Victor IA Brain Tracker appears to users with different types of color vision deficiency.
+        Use the filters below to simulate Deuteranopia, Protanopia, Tritanopia, or complete colorblindness.
+      </p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <h3>Select Filter</h3>
+      <div class="filter-group">
+        <button class="filter-btn active" data-colorblind="none">Normal Vision</button>
+        <button class="filter-btn" data-colorblind="deuteran">Deuteranopia</button>
+        <button class="filter-btn" data-colorblind="protan">Protanopia</button>
+        <button class="filter-btn" data-colorblind="tritan">Tritanopia</button>
+        <button class="filter-btn" data-colorblind="gray">Achromatopsia</button>
+      </div>
+    </div>
+
+    <!-- Color Test Grid -->
+    <div class="test-grid">
+
+      <!-- Red -->
+      <div class="test-card">
+        <h3>Red Colors</h3>
+        <div class="color-swatch" style="background-color: #FF0000;"></div>
+        <div class="swatch-label">Pure Red</div>
+        <div class="swatch-value">#FF0000</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">In Deuteranopia:</div>
+          <div class="swatch-value">Appears as dark brown</div>
+        </div>
+      </div>
+
+      <!-- Green -->
+      <div class="test-card">
+        <h3>Green Colors</h3>
+        <div class="color-swatch" style="background-color: #00FF00;"></div>
+        <div class="swatch-label">Pure Green</div>
+        <div class="swatch-value">#00FF00</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">In Protanopia:</div>
+          <div class="swatch-value">Appears as dark brown</div>
+        </div>
+      </div>
+
+      <!-- Blue -->
+      <div class="test-card">
+        <h3>Blue Colors</h3>
+        <div class="color-swatch" style="background-color: #0000FF;"></div>
+        <div class="swatch-label">Pure Blue</div>
+        <div class="swatch-value">#0000FF</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">In Tritanopia:</div>
+          <div class="swatch-value">Appears as pink/red</div>
+        </div>
+      </div>
+
+      <!-- Yellow -->
+      <div class="test-card">
+        <h3>Yellow Colors</h3>
+        <div class="color-swatch" style="background-color: #FFFF00;"></div>
+        <div class="swatch-label">Pure Yellow</div>
+        <div class="swatch-value">#FFFF00</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">In Tritanopia:</div>
+          <div class="swatch-value">Appears as pink</div>
+        </div>
+      </div>
+
+      <!-- Cyan -->
+      <div class="test-card">
+        <h3>Cyan Colors</h3>
+        <div class="color-swatch" style="background-color: #00D9FF;"></div>
+        <div class="swatch-label">Brain Tracker Accent</div>
+        <div class="swatch-value">#00D9FF</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">Status:</div>
+          <div class="swatch-value">Distinguishable in all modes</div>
+        </div>
+      </div>
+
+      <!-- Amber -->
+      <div class="test-card">
+        <h3>Amber Colors</h3>
+        <div class="color-swatch" style="background-color: #FFD60A;"></div>
+        <div class="swatch-label">Focus Ring Color</div>
+        <div class="swatch-value">#FFD60A</div>
+        <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--b);">
+          <div class="swatch-label">Status:</div>
+          <div class="swatch-value">Visible in all modes</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contrast Test -->
+    <div class="contrast-test">
+      <h3>Color Contrast Pairs</h3>
+      <div class="contrast-pairs">
+
+        <!-- Red-Green Pair (problematic for red-green colorblindness) -->
+        <div class="contrast-pair red-green">
+          <div class="contrast-label">Red + Green Text</div>
+          <div class="contrast-text">This combination is problematic for Deuteranopia and Protanopia. The red and green appear almost identical.</div>
+        </div>
+
+        <!-- Blue-Yellow Pair (problematic for tritanopia) -->
+        <div class="contrast-pair blue-yellow">
+          <div class="contrast-label">Blue + Yellow Text</div>
+          <div class="contrast-text">This combination is problematic for Tritanopia. The blue and yellow appear similar due to S-cone loss.</div>
+        </div>
+
+        <!-- Neutral Pair -->
+        <div class="contrast-pair gray">
+          <div class="contrast-label">Gray Background</div>
+          <div class="contrast-text">This neutral color is distinguishable in all color vision types. Use neutral backgrounds when possible.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Information -->
+    <div class="info-section">
+      <h3>About These Filters</h3>
+      <div class="info-grid">
+
+        <div class="info-item">
+          <h4>Deuteranopia</h4>
+          <p>Affects ~1% of males. Green photoreceptor loss causes difficulty distinguishing red from green, with green appearing brownish.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Protanopia</h4>
+          <p>Affects ~1% of males. Red photoreceptor loss causes reds to appear black and greens to appear yellow.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Tritanopia</h4>
+          <p>Affects ~0.001% of the population. Blue photoreceptor loss causes blues and yellows to appear similar (pink).</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Achromatopsia</h4>
+          <p>Extremely rare complete color blindness (rod monochromacy). World appears entirely in grayscale.</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Best Practices</h4>
+          <p>Never rely on color alone to convey information. Use patterns, text labels, icons, and high contrast ratios (≥4.5:1).</p>
+        </div>
+
+        <div class="info-item">
+          <h4>Testing Tools</h4>
+          <p>Use Coblis, Vischeck, or this filter to verify your interface remains usable for all users.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Victor IA Brain Tracker — Colorblind Filter Test Suite</p>
+      <p>SVG feColorMatrix filters based on scientific color blindness simulation research</p>
+    </div>
+
+  </div>
+
+  <!-- SVG Filter Definitions -->
+  <svg style="display: none; position: absolute; width: 0; height: 0;" id="colorblind-svg-filters">
+    <defs>
+      <!-- Deuteranopia -->
+      <filter id="deuteranopia">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0"/>
+      </filter>
+
+      <!-- Protanopia -->
+      <filter id="protanopia">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0"/>
+      </filter>
+
+      <!-- Tritanopia -->
+      <filter id="tritanopia">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Scripts -->
+  <script src="/colorblind-filters.js"></script>
+  <script>
+    // Test page - track filter changes
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('[data-colorblind]');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const filterId = btn.getAttribute('data-colorblind');
+          if (window.colorblindManager) {
+            window.colorblindManager.applyFilter(filterId);
+          }
+          // Update button states
+          buttons.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

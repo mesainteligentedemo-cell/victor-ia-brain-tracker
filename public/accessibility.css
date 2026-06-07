@@ -328,18 +328,21 @@ select {
   position: absolute;
   top: -40px;
   left: 0;
-  background: var(--accent, #00D9FF);
-  color: #fff;
+  background: var(--amber, #FFD60A);
+  color: var(--bg, #0A0E27);
   padding: 8px 16px;
-  z-index: 999;
-  border-radius: 0 0 8px 0;
+  z-index: 10000;
+  border-radius: 4px;
   font-weight: 600;
   font-size: 12px;
   text-decoration: none;
+  transition: top 0.2s ease-out;
 }
 
 .skip-link:focus {
   top: 0;
+  outline: 3px solid var(--accent, #00D9FF);
+  outline-offset: 2px;
 }
 
 /* ── 11. BUTTON FOCUS RING VARIATIONS — Enhanced ── */

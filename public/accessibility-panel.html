@@ -1,0 +1,332 @@
+<!-- Accessibility Control Panel -->
+<!-- Include this in your main layout, typically in a sidebar or settings menu -->
+
+<div id="accessibility-panel" class="accessibility-panel" role="region" aria-label="Accessibility Controls">
+
+  <!-- Panel Header -->
+  <div class="panel-header">
+    <h3 class="panel-title">Accessibility</h3>
+    <button class="panel-close" aria-label="Close accessibility panel" id="close-panel">×</button>
+  </div>
+
+  <!-- Color Vision Simulation Section -->
+  <div class="panel-section">
+    <h4 class="section-title">Color Vision Simulation</h4>
+    <p class="section-description">Test how the interface appears to people with color vision deficiency</p>
+
+    <div class="filter-buttons-group" role="group" aria-label="Color vision simulation options">
+
+      <!-- Normal Vision -->
+      <button
+        class="filter-btn active"
+        data-colorblind="none"
+        aria-pressed="true"
+        title="Show normal color vision"
+      >
+        <span class="btn-label">Normal Vision</span>
+        <span class="btn-desc">No simulation</span>
+      </button>
+
+      <!-- Deuteranopia (Red-Green - Green axis) -->
+      <button
+        class="filter-btn"
+        data-colorblind="deuteran"
+        aria-pressed="false"
+        title="Simulate Deuteranopia (red-green color blindness, green axis)"
+      >
+        <span class="btn-label">Deuteranopia</span>
+        <span class="btn-desc">Red-Green (Green)</span>
+      </button>
+
+      <!-- Protanopia (Red-Green - Red axis) -->
+      <button
+        class="filter-btn"
+        data-colorblind="protan"
+        aria-pressed="false"
+        title="Simulate Protanopia (red-green color blindness, red axis)"
+      >
+        <span class="btn-label">Protanopia</span>
+        <span class="btn-desc">Red-Green (Red)</span>
+      </button>
+
+      <!-- Tritanopia (Blue-Yellow) -->
+      <button
+        class="filter-btn"
+        data-colorblind="tritan"
+        aria-pressed="false"
+        title="Simulate Tritanopia (blue-yellow color blindness)"
+      >
+        <span class="btn-label">Tritanopia</span>
+        <span class="btn-desc">Blue-Yellow</span>
+      </button>
+
+      <!-- Achromatopsia (Complete colorblindness) -->
+      <button
+        class="filter-btn"
+        data-colorblind="gray"
+        aria-pressed="false"
+        title="Simulate Achromatopsia (complete color blindness / monochromacy)"
+      >
+        <span class="btn-label">Achromatopsia</span>
+        <span class="btn-desc">Complete B&W</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Information Section -->
+  <div class="panel-section panel-info">
+    <h4 class="section-title">About</h4>
+    <div class="info-content">
+      <p>These simulations help ensure your interface is accessible to users with color vision deficiency (CVD):</p>
+      <ul>
+        <li><strong>Deuteranopia:</strong> ~1% of males, green photoreceptor loss</li>
+        <li><strong>Protanopia:</strong> ~1% of males, red photoreceptor loss</li>
+        <li><strong>Tritanopia:</strong> ~0.001%, blue photoreceptor loss</li>
+        <li><strong>Achromatopsia:</strong> Complete color blindness (very rare)</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- CSS Styles for Accessibility Panel -->
+<style>
+.accessibility-panel {
+  background: var(--bg2, #131317);
+  border: 1px solid var(--b, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--b, rgba(255, 255, 255, 0.08));
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--t1, #F8F7F5);
+  margin: 0;
+}
+
+.panel-close {
+  background: transparent;
+  border: none;
+  color: var(--t2, rgba(248, 247, 245, 0.65));
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.panel-close:hover {
+  background-color: var(--bg3, #1a1a1f);
+  color: var(--t1, #F8F7F5);
+}
+
+.panel-close:focus-visible {
+  outline: 2px solid var(--accent, #00D9FF);
+  outline-offset: 2px;
+}
+
+.panel-section {
+  margin-bottom: 16px;
+}
+
+.panel-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t1, #F8F7F5);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0 0 8px 0;
+}
+
+.section-description {
+  font-size: 11px;
+  color: var(--t3, rgba(248, 247, 245, 0.32));
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+/* Filter Buttons Group */
+.filter-buttons-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--bg3, #1a1a1f);
+  border: 1px solid var(--b, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  text-align: left;
+}
+
+.filter-btn:hover {
+  background: var(--bg2, #131317);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--accent, #00D9FF);
+  outline-offset: 2px;
+  border-color: var(--accent, #00D9FF);
+}
+
+.filter-btn.active {
+  background: rgba(0, 217, 255, 0.1);
+  border-color: rgba(0, 217, 255, 0.3);
+  box-shadow: 0 0 0 1px rgba(0, 217, 255, 0.15);
+}
+
+.btn-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t1, #F8F7F5);
+  display: block;
+}
+
+.btn-desc {
+  font-size: 10px;
+  color: var(--t3, rgba(248, 247, 245, 0.32));
+  margin-top: 2px;
+}
+
+.filter-btn.active .btn-desc {
+  color: rgba(0, 217, 255, 0.6);
+}
+
+/* Panel Info */
+.panel-info {
+  background: rgba(0, 217, 255, 0.05);
+  border: 1px solid rgba(0, 217, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+.info-content {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--t2, rgba(248, 247, 245, 0.65));
+}
+
+.info-content p {
+  margin: 0 0 8px 0;
+}
+
+.info-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-content li {
+  margin: 6px 0;
+  padding-left: 16px;
+  position: relative;
+}
+
+.info-content li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: rgba(0, 217, 255, 0.6);
+  font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .accessibility-panel {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .filter-buttons-group {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .btn-label {
+    font-size: 11px;
+  }
+
+  .btn-desc {
+    font-size: 9px;
+  }
+}
+
+/* Light mode adjustments */
+body.light-mode .accessibility-panel {
+  background: #f0f0f5;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .panel-title,
+body.light-mode .section-title,
+body.light-mode .btn-label {
+  color: #0E0F12;
+}
+
+body.light-mode .section-description,
+body.light-mode .btn-desc {
+  color: rgba(14, 15, 18, 0.5);
+}
+
+body.light-mode .filter-btn {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .filter-btn:hover {
+  background: #fafafa;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+body.light-mode .filter-btn.active {
+  background: rgba(0, 217, 255, 0.08);
+  border-color: rgba(0, 217, 255, 0.25);
+}
+
+body.light-mode .panel-info {
+  background: rgba(0, 217, 255, 0.03);
+  border-color: rgba(0, 217, 255, 0.15);
+}
+
+body.light-mode .info-content {
+  color: rgba(14, 15, 18, 0.7);
+}
+</style>
+
+<!-- Include the colorblind-filters.js manager -->
+<script src="/colorblind-filters.js"></script>

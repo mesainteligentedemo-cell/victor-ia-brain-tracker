@@ -1,0 +1,57 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    BRAIN TRACKER — GA4 QUICK START                          ║
+║                         30-Second Setup                                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Get Your GA4 ID (2 min)
+───────────────────────────────
+1. Go to: analytics.google.com
+2. Click Admin (bottom left)
+3. Under "Property", click Data Streams
+4. Click your web data stream
+5. Copy the Measurement ID (looks like: G-XXXXXXXXXX)
+
+STEP 2: Update Brain Tracker (1 min)
+────────────────────────────────────
+Open these 2 files and replace G-XXXXXXXXXX with your ID:
+
+File 1: analytics.js (line 5)
+  const GA4_ID = 'G-YOUR-ID-HERE';
+
+File 2: ga4.config.js (line 10)
+  measurementId: 'G-YOUR-ID-HERE',
+
+STEP 3: Install Dependencies (1 min)
+────────────────────────────────────
+Terminal:
+  npm install @react-google-analytics/core
+
+STEP 4: Deploy (deployment time varies)
+───────────────────────────────────────
+  git push origin refactor/brain-tracker-q2-2026
+
+STEP 5: Verify (next day)
+─────────────────────────
+1. Wait 24-48 hours
+2. Go to Google Analytics → Reports → Realtime
+3. See events appear as users interact with Brain Tracker
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT'S BEING TRACKED:
+  • Page navigation (all 10 routes)
+  • Voice control usage
+  • Chat messages
+  • Project interactions
+  • Settings changes
+  • Integration connections
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STILL NEED HELP?
+
+Setup Help       → Read: GA4_SETUP.md
+Code Examples    → Read: ANALYTICS_EXAMPLES.md
+Full Summary     → Read: GA4_IMPLEMENTATION_SUMMARY.txt
+
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
@@ -85,12 +85,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="victor-ia-brain-tracker"></script>
 </head>
-<body>
+<body role="application">
 <!-- ARTIFACT PANEL (like Claude) -->
-<div id="artifact-panel">
-  <div id="artifact-overlay" onclick="closeArtifact()"></div>
+<aside id="artifact-panel" role="region" aria-label="Panel de Artefactos">
+  <div id="artifact-overlay" onclick="closeArtifact()" role="presentation"></div>
   <div id="artifact-container">
-    <div class="artifact-hd">
+    <header class="artifact-hd">
       <div class="artifact-hd-left">
         <span class="artifact-badge">Artifact</span>
         <span class="artifact-title" id="artifact-label">Preview</span>
@@ -99,36 +99,36 @@ document.addEventListener('DOMContentLoaded', function() {
         <button class="artifact-close" onclick="artifactTab('code')">Ver código</button>
         <button class="artifact-close" onclick="closeArtifact()">✕</button>
       </div>
-    </div>
-    <div class="artifact-tabs">
-      <div class="artifact-tab on" id="atab-preview" onclick="artifactTab('preview')">Preview</div>
-      <div class="artifact-tab" id="atab-code" onclick="artifactTab('code')">Código</div>
-    </div>
-    <div id="artifact-body">
+    </header>
+    <nav class="artifact-tabs" role="tablist">
+      <button class="artifact-tab on" id="atab-preview" onclick="artifactTab('preview')" role="tab" aria-selected="true">Preview</button>
+      <button class="artifact-tab" id="atab-code" onclick="artifactTab('code')" role="tab" aria-selected="false">Código</button>
+    </nav>
+    <div id="artifact-body" role="tabpanel">
       <iframe id="artifact-iframe" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
       <div id="artifact-code-view"></div>
     </div>
   </div>
-</div>
+</aside>
 
 
 <!-- CONVERSATION SIDEBAR -->
-<div id="conv-overlay" onclick="closeConvSidebar()"></div>
-<div id="conv-sidebar">
-  <div class="conv-header">
+<div id="conv-overlay" onclick="closeConvSidebar()" role="presentation"></div>
+<aside id="conv-sidebar" role="complementary" aria-label="Historial de conversaciones">
+  <header class="conv-header">
     <h2>Conversaciones</h2>
     <button class="conv-new-btn" onclick="convNew()">+ Nueva</button>
-  </div>
+  </header>
   <div id="conv-list"></div>
-</div>
+</aside>
 
 
 <!-- Brand identity overlays -->
-<div id="via-noise"></div>
-<div id="via-spotlight"></div>
+<div id="via-noise" aria-hidden="true"></div>
+<div id="via-spotlight" aria-hidden="true"></div>
 
-<!-- SPLASH -->
-<div id="splash">
+<!-- SPLASH (decorativo) -->
+<div id="splash" aria-hidden="true" role="presentation">
   <svg class="sp-brain" width="80" height="80" viewBox="0 0 88 88" fill="none">
     <circle cx="44" cy="44" r="43" stroke="#00D9FF" stroke-width="1" opacity=".2"/>
     <circle cx="44" cy="44" r="32" stroke="#FFD60A" stroke-width="1" opacity=".25"/>
@@ -158,10 +158,10 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s)s.classList.add('out');},1800);</script>
 <!-- APP -->
 <!-- ═══════════ DESKTOP SIDEBAR ═══════════ -->
-<nav id="deskbar">
+<nav id="deskbar" role="navigation" aria-label="Navegacion lateral de escritorio">
   <div class="dk-logo"><div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#00D9FF,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.04em">V</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800;letter-spacing:-.04em;line-height:1.2">Victor <span style="color:#00D9FF">IA</span></div><div style="font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:400;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-top:2px">Brain Tracker</div></div></div>
   <div class="dk-items">
-    <div class="dk-item on" id="dk-home" data-route="/" title="Inicio" onclick="dkSwitch('home',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M1.5 7.5L8 2l6.5 5.5V14H10.5V10.5h-5V14H1.5V7.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="6" y="10.5" width="4" height="3.5" rx=".5" fill="#00D9FF" opacity=".35"/></svg></span><span class="dk-label">Inicio</span></div>
+    <div class="dk-item on" aria-current="page" id="dk-home" data-route="/" title="Inicio" onclick="dkSwitch('home',this)"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M1.5 7.5L8 2l6.5 5.5V14H10.5V10.5h-5V14H1.5V7.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="6" y="10.5" width="4" height="3.5" rx=".5" fill="#00D9FF" opacity=".35"/></svg></span><span class="dk-label">Inicio</span></div>
     <div class="dk-item" id="dk-chat" data-route="/chat" title="Chat" onclick="dkChat()"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M2 2h12v9.5H9.5L7 14v-2.5H2V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 6.5l2 1.5 2-1.5" stroke="#00D9FF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg></span><span class="dk-label">Chat</span></div>
     <div class="dk-sep"></div>
     <div class="dk-item" id="dk-agents" data-route="/agentes" title="Agentes" onclick="dkGoAgents()"><span class="dk-ico"><svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2" fill="#00D9FF"/><circle cx="2.5" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="13.5" cy="3.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="2.5" cy="12.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="13.5" cy="12.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 4.3L6.2 6.5M11.8 6.5L10 4.3M4 11.7L6.2 9.5M11.8 9.5L10 11.7" stroke="currentColor" stroke-width="1" opacity=".4"/></svg></span><span class="dk-label">Agentes</span></div>
@@ -183,9 +183,9 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </nav>
 
-<div id="app">
+<main id="app">
 <!-- ════ UNIFIED HEADER ════ -->
-<header id="bt-header">
+<header id="bt-header" role="banner">
   <div class="bth-container">
     <!-- Logo + App Label -->
     <div class="bth-brand">
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- Meta Nav: App Switcher -->
-    <div class="bth-meta-nav">
+    <nav class="bth-meta-nav" role="navigation" aria-label="Selector de aplicaciones">
       <button class="bth-meta-btn" data-app="dashboard" title="Dashboard" onclick="switchApp('dashboard')">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1"/><rect x="9" y="2" width="5" height="5" stroke="currentColor" stroke-width="1"/><rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1"/><rect x="9" y="9" width="5" height="5" stroke="currentColor" stroke-width="1"/></svg>
       </button>
@@ -217,27 +217,27 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- Main Nav -->
-    <nav class="bth-nav">
-      <button class="bth-nav-btn active" data-section="home" onclick="switchNav('home')">Home</button>
-      <button class="bth-nav-btn" data-section="chat" onclick="switchNav('chat')">Chat</button>
-      <button class="bth-nav-btn" data-section="projects" onclick="switchNav('projects')">Proyectos</button>
-      <button class="bth-nav-btn" data-section="clients" onclick="switchNav('clients')">Clientes</button>
+    <nav class="bth-nav" role="navigation" aria-label="Navegacion principal">
+      <button class="bth-nav-btn active" data-section="home" onclick="switchNav('home')" role="tab" aria-selected="true">Home</button>
+      <button class="bth-nav-btn" data-section="chat" onclick="switchNav('chat')" role="tab" aria-selected="false">Chat</button>
+      <button class="bth-nav-btn" data-section="projects" onclick="switchNav('projects')" role="tab" aria-selected="false">Proyectos</button>
+      <button class="bth-nav-btn" data-section="clients" onclick="switchNav('clients')" role="tab" aria-selected="false">Clientes</button>
       <button class="bth-nav-btn" data-section="more" onclick="switchNav('more')">Más</button>
     </nav>
 
     <!-- Right Controls -->
-    <div class="bth-controls">
-      <button class="bth-search-btn" onclick="toggleSearch()" title="Buscar">
+    <div class="bth-controls" role="toolbar" aria-label="Controles de busqueda y tema">
+      <button class="bth-search-btn" aria-controls="search-panel" onclick="toggleSearch()" title="Buscar">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7.5" cy="7.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M12 12l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
-      <button class="bth-theme-btn" onclick="toggleTheme()" title="Cambiar tema">
+      <button class="bth-theme-btn" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">
         <svg id="bth-theme-icon" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="4" fill="currentColor"/><line x1="9" y1="1" x2="9" y2="3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="9" y1="15" x2="9" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="17" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="3" y1="9" x2="1" y2="9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div id="vib-bg" aria-hidden="true">
+<div id="vib-bg" aria-hidden="true" role="presentation">
   <div class="vib-orb vib-o1"></div>
   <div class="vib-orb vib-o2"></div>
   <div class="vib-orb vib-o3"></div>
@@ -277,8 +277,8 @@ document.addEventListener('DOMContentLoaded', function() {
   </svg>
 </div>
 
-  <!-- ════ TAB: INICIO ════ -->
-  <div class="tab-pane active" id="t-home">
+  <!-- ==== TAB: INICIO ==== -->
+  <section class="tab-pane active" id="t-home" role="tabpanel" aria-labelledby="nav-home">
     <div class="sb"><span id="sb-time">9:41</span><div class="sb-r"><svg width="16" height="12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor" opacity=".4"/><rect x="4" y="2" width="3" height="10" rx="1" fill="currentColor" opacity=".6"/><rect x="8" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".8"/><rect x="12" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" fill="none"><path d="M8 2.5C5.2 2.5 2.8 3.7 1 5.6l1.5 1.5C4 5.6 5.9 4.5 8 4.5s4 1.1 5.5 2.6L15 5.6C13.2 3.7 10.8 2.5 8 2.5z" fill="currentColor" opacity=".5"/><path d="M8 6c-1.7 0-3.2.7-4.3 1.8L5 9.1C5.8 8.4 6.8 8 8 8s2.2.4 3 1.1L12.3 7.8C11.2 6.7 9.7 6 8 6z" fill="currentColor" opacity=".8"/><circle cx="8" cy="11" r="1.2" fill="currentColor"/></svg><svg width="25" height="12" fill="none"><rect x="0" y="1" width="22" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="1.5" y="2.5" width="16" height="7" rx="1.5" fill="currentColor"/><path d="M23 4.5v3c.8-.4 1.3-1 1.3-1.5s-.5-1.1-1.3-1.5z" fill="currentColor" opacity=".5"/></svg></div></div>
     <div class="nh">
       <div class="model-pill" onclick="showSheet('m-model')"><div class="mpd"></div>Victor IA Brain<svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
@@ -332,8 +332,8 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
-  <!-- ════ TAB: PROYECTOS ════ -->
-  <div class="tab-pane" id="t-proyectos">
+  <!-- ==== TAB: PROYECTOS ==== -->
+  <section class="tab-pane" id="t-proyectos" role="tabpanel">
     <div class="sb"><span id="sb-time2">9:41</span><div class="sb-r">···</div></div>
     <div class="nh"><h1>Proyectos</h1><div class="nb" onclick="newProjOpen()"><svg width="16" height="16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
     <div class="pills">
@@ -346,16 +346,16 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sb-body" id="proj-list"></div>
   </div>
 
-  <!-- ════ TAB: CLIENTES ════ -->
-  <div class="tab-pane" id="t-clientes">
+  <!-- ==== TAB: CLIENTES ==== -->
+  <section class="tab-pane" id="t-clientes" role="tabpanel">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r">···</div></div>
     <div class="nh"><h1>Clientes</h1><div class="nb" onclick="newClientOpen()"><svg width="16" height="16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
     <div class="pipeline" id="pipeline-bar"></div>
     <div class="sb-body" id="client-list"></div>
   </div>
 
-  <!-- ════ TAB: MÁS ════ -->
-  <div class="tab-pane" id="t-mas">
+  <!-- ==== TAB: MÁS ==== -->
+  <section class="tab-pane" id="t-mas" role="tabpanel">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r">···</div></div>
     <div class="nh"><h1>Ecosistema IA</h1></div>
     <div class="sb-body">
@@ -395,15 +395,15 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="mtile" onclick="showScreen('s-actividad-detalle')" style="border-color:rgba(249,115,22,.22);background:rgba(249,115,22,.04)"><div class="mt-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><circle cx="8" cy="8" r="2.5" fill="#f97316" opacity=".9"/><circle cx="8" cy="15" r="2.5" stroke="currentColor" stroke-width="1.4" opacity=".6"/><circle cx="8" cy="22" r="2.5" stroke="currentColor" stroke-width="1.4" opacity=".35"/><path d="M8 10.5v2M8 17.5v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".3"/><path d="M13 8h10" stroke="#f97316" stroke-width="1.6" stroke-linecap="round"/><path d="M13 15h8M13 22h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg></div><div class="mt-title">Actividad IA</div><div class="mt-sub">Prompts · Tiempos · Audit trail</div></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: CHAT ════ -->
-  <div class="screen" id="s-chat">
+  <!-- ==== PUSH: CHAT ════ -->
+  <section class="screen" id="s-chat">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r">···</div></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="model-pill" onclick="showSheet('m-agent-select')"><div class="mpd"></div><span id="chat-agent-pill"><svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="display:inline-block;vertical-align:middle;margin-right:4px"><path d="M4.2 8C2.8 7.3 2 6.3 2 5.2 2 3.7 3.4 2.5 5 2.5c.6 0 1.2.2 1.7.5.5-.3 1.1-.5 1.7-.5C10 2.5 11.5 3.7 11.5 5.2c0 1.1-.8 2.1-2.2 2.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M4.2 8c-.5.8-.5 1.7 0 2.4C4.9 11.4 6 11.5 7 11.5s2.1-.1 2.8-1.1c.5-.7.5-1.6 0-2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="7" r="1.3" fill="#00D9FF"/></svg>Super Agente</span><svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-      <button class="conv-trigger" onclick="openConvSidebar()"><svg width="13" height="13" fill="none" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="5.5" width="7" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="10" width="9" height="2" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Historial</button>
+      <button class="conv-trigger" aria-controls="conv-sidebar" onclick="openConvSidebar()"><svg width="13" height="13" fill="none" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="5.5" width="7" height="3" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="10" width="9" height="2" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Historial</button>
       <div class="nb" onclick="clearChat()"><svg width="16" height="16" fill="none"><path d="M3 6h10M8 6V3M5 6l.5 8h5l.5-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div id="chat-empty-state">
@@ -481,7 +481,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
     <div class="ibar">
-      <textarea id="chat-input" rows="1" placeholder="¿Qué hacemos hoy?" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
+      <textarea id="chat-input" aria-describedby="chat-hint" aria-label="Escribe tu mensaje rows="1" placeholder="¿Qué hacemos hoy?" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
       <div class="ibar-actions">
         <div class="ibar-left">
           <div class="iba" onclick="showSheet('m-ctx')" title="Contexto">+</div>
@@ -492,9 +492,9 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
     <input type="file" id="img-file-input" accept="image/*" style="display:none" onchange="onImagePicked(event)">
-  </div>
+  </section>
 
-  <!-- ════ PUSH: PROYECTO DETAIL ════ -->
+  <!-- ==== PUSH: PROYECTO DETAIL ════ -->
   <div class="screen" id="s-proj-detail">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -503,9 +503,9 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" id="pd-link-btn"><svg width="16" height="16" fill="none"><path d="M10 3h3v3M7 9l6-6M7 4H4a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="pd-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: CLIENTE DETAIL ════ -->
+  <!-- ==== PUSH: CLIENTE DETAIL ════ -->
   <div class="screen" id="s-client-detail">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -514,10 +514,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" onclick="openNotaNew()"><svg width="16" height="16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="cd-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: SKILLS ════ -->
-  <div class="screen" id="s-skills">
+  <!-- ==== PUSH: SKILLS ════ -->
+  <section class="screen" id="s-skills">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -525,10 +525,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" onclick="showSheet('m-agent-builder')" title="Crear agente"><svg width="16" height="16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="skills-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: MULTI-AGENTES ════ -->
-  <div class="screen" id="s-multiagentes">
+  <!-- ==== PUSH: MULTI-AGENTES ════ -->
+  <section class="screen" id="s-multiagentes">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -562,10 +562,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
       <div class="mag-results" id="mag-results"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: MEMORIA ════ -->
-  <div class="screen" id="s-memoria">
+  <!-- ==== PUSH: MEMORIA ════ -->
+  <section class="screen" id="s-memoria">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -573,10 +573,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb"><svg width="16" height="16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="memoria-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: FINANZAS ════ -->
-  <div class="screen" id="s-finanzas">
+  <!-- ==== PUSH: FINANZAS ════ -->
+  <section class="screen" id="s-finanzas">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -584,10 +584,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" onclick="window.open('https://docs.google.com/spreadsheets/d/1rmoA61km6UvDYxEJdV_UhNZrKZDYjmudzpXUImPVMhM','_blank')"><svg width="16" height="16" fill="none"><path d="M10 3h3v3M7 9l6-6M7 4H4a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="finanzas-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: CONFIGURACIÓN ════ -->
-  <div class="screen" id="s-config">
+  <!-- ==== PUSH: CONFIGURACIÓN ════ -->
+  <section class="screen" id="s-config">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -595,9 +595,9 @@ document.addEventListener('DOMContentLoaded', function() {
       <div style="width:36px"></div>
     </div>
     <div class="sb-body" id="config-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: TAREAS PROGRAMADAS ════ -->
+  <!-- ==== PUSH: TAREAS PROGRAMADAS ════ -->
   <div class="screen" id="s-tareas" style="display:flex;flex-direction:column;overflow:hidden">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -619,10 +619,10 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="sb-body" id="tareas-body" style="display:block"></div>
     <div class="sb-body" id="recur-body" style="display:none;padding:12px 16px 24px"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: ESTUDIO ════ -->
-  <div class="screen" id="s-studio">
+  <!-- ==== PUSH: ESTUDIO ════ -->
+  <section class="screen" id="s-studio">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -680,10 +680,10 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="stile" onclick="vscodePrompt('brandbook')"><div class="st-icon"><svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M5 4c4 0 7 1.5 9 4V24c-2-2.5-5-4-9-4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M23 4c-4 0-7 1.5-9 4V24c2-2.5 5-4 9-4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="17" y="2" width="3" height="9" rx="1.5" fill="#00D9FF" opacity=".8"/></svg></div><div class="st-title">Brandbook</div><div class="st-sub">Manual de identidad</div></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: DEEP LEARNING ════ -->
-  <div class="screen" id="s-deeplearn">
+  <!-- ==== PUSH: DEEP LEARNING ════ -->
+  <section class="screen" id="s-deeplearn">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -755,9 +755,9 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="sheet-title">¿Con quién trabajamos?</div>
       <div id="agent-select-list"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: ARCHIVOS IA ════ -->
+  <!-- ==== PUSH: ARCHIVOS IA ════ -->
   <div class="screen" id="s-archivos" style="display:flex;flex-direction:column;overflow:hidden">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -797,10 +797,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="pill" onclick="_libSortF('week',this)" style="font-size:10px;padding:4px 10px;white-space:nowrap">Esta semana</div>
     </div>
     <div class="lib-grid" id="archivos-grid" style="overflow-y:auto;flex:1"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: CAPACITACIÓN ════ -->
-  <div class="screen" id="s-capacitacion">
+  <!-- ==== PUSH: CAPACITACIÓN ════ -->
+  <section class="screen" id="s-capacitacion">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -883,10 +883,10 @@ document.addEventListener('DOMContentLoaded', function() {
         🎓 Estudiar con IA →
       </button>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: RECURSOS HUMANOS ════ -->
-  <div class="screen" id="s-rrhh">
+  <!-- ==== PUSH: RECURSOS HUMANOS ════ -->
+  <section class="screen" id="s-rrhh">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -967,9 +967,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: ACTIVIDAD IA — AUDIT TRAIL ════ -->
+  <!-- ==== PUSH: ACTIVIDAD IA — AUDIT TRAIL ════ -->
   <div class="screen" id="s-actividad-detalle">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -997,9 +997,9 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div id="act-list" style="padding:0 16px 80px"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: ACTIVIDAD ITEM — DRILL-DOWN ════ -->
+  <!-- ==== PUSH: ACTIVIDAD ITEM — DRILL-DOWN ════ -->
   <div class="screen" id="s-actividad-item">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
@@ -1009,10 +1009,10 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" onclick="deleteActLogEntry(_actCurrentId)" style="opacity:.6" title="Eliminar"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
     </div>
     <div style="flex:1;overflow-y:auto;padding:16px" id="act-item-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: PLANES & BILLING ════ -->
-  <div class="screen" id="s-planes">
+  <!-- ==== PUSH: PLANES & BILLING ════ -->
+  <section class="screen" id="s-planes">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1020,17 +1020,17 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="nb" onclick="showScreen('s-software');setTimeout(renderSoftwareBt,50)"><svg width="16" height="16" fill="none"><path d="M10 3h3v3M7 9l6-6M7 4H4a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="sb-body" id="planes-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: CRM PIPELINE ════ -->
-  <div class="screen" id="s-crm">
+  <!-- ==== PUSH: CRM PIPELINE ════ -->
+  <section class="screen" id="s-crm">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
     <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>Pipeline</h1></div>
     <div style="flex:1;overflow-y:auto" id="view-crm"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: MARKETING ════ -->
-  <div class="screen" id="s-marketing">
+  <!-- ==== PUSH: MARKETING ════ -->
+  <section class="screen" id="s-marketing">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
     <div class="nh" style="border-bottom:1px solid var(--b)">
       <button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -1040,9 +1040,9 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
     <div style="flex:1;overflow-y:auto" id="marketing-body"></div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: IMAGE EDITOR PHOTOSHOP/ILLUSTRATOR ════ -->
+  <!-- ==== PUSH: IMAGE EDITOR PHOTOSHOP/ILLUSTRATOR ════ -->
   <div class="screen" id="s-img-editor">
     <div style="height:44px;display:flex;align-items:center;padding:0 8px;gap:5px;border-bottom:1px solid var(--b);flex-shrink:0;background:var(--bg2)">
       <button class="back-btn" onclick="popScreen()" style="display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:8px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -1074,20 +1074,20 @@ document.addEventListener('DOMContentLoaded', function() {
         <div style="flex:1;overflow-y:auto;padding:10px" id="ed-panel-body"></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: KPIs AVANZADOS ════ -->
-  <div class="screen" id="s-kpis">
+  <!-- ==== PUSH: KPIs AVANZADOS ════ -->
+  <section class="screen" id="s-kpis">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
     <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>¿Cómo vamos?</h1></div>
     <div style="flex:1;overflow-y:auto">
       <div class="kpi-grid-bt" id="kpi-cards-bt"></div>
       <div style="padding:12px 16px"><div style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--t3);margin-bottom:10px">Por categoría</div><div id="kpi-cats-chart" style="display:flex;flex-direction:column;gap:6px"></div></div>
     </div>
-  </div>
+  </section>
 
-  <!-- ════ PUSH: SOFTWARE & APIS ════ -->
-  <div class="screen" id="s-software">
+  <!-- ==== PUSH: SOFTWARE & APIS ════ -->
+  <section class="screen" id="s-software">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
     <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>Software & Licencias</h1><div class="nb" onclick="openSwCustomSheet()" style="margin-left:auto">+</div></div>
     <div style="flex:1;overflow-y:auto">
@@ -1098,7 +1098,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
-  <div class="screen" id="s-organigrama">
+  <section class="screen" id="s-organigrama">
     <div class="sb"><span class="screen-clk">9:41</span><div class="sb-r" onclick="popScreen()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
     <div class="nh" style="border-bottom:1px solid var(--b)"><button class="back-btn" onclick="popScreen()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><h1>Organigrama IA</h1></div>
     <div style="flex:1;overflow-y:auto;padding:16px" id="org-body"></div>
@@ -1107,13 +1107,13 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" id="m-sw-custom">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Agregar herramienta</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Nombre</label>
+    <label for="swc-name" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Nombre</label>
     <input class="tinput" id="swc-name" placeholder="Ej. Notion, Loom, Zapier">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Categoría</label>
+    <label for="swc-cat" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Categoría</label>
     <input class="tinput" id="swc-cat" placeholder="Ej. Ops, Diseño, Video">
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Costo mensual (MXN)</label><input class="tinput" id="swc-cost" type="number" min="0" placeholder="0"></div>
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label><select class="tinput" id="swc-type"><option value="SaaS">SaaS</option><option value="API">API</option><option value="Servicio">Servicio</option><option value="OSS">OSS</option></select></div>
+      <div><label for="swc-cost" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Costo mensual (MXN)</label><input class="tinput" id="swc-cost" type="number" min="0" placeholder="0"></div>
+      <div><label for="swc-type" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label><select class="tinput" id="swc-type"><option value="SaaS">SaaS</option><option value="API">API</option><option value="Servicio">Servicio</option><option value="OSS">OSS</option></select></div>
     </div>
     <button class="btn-full" id="swc-save-btn" style="margin-top:16px" onclick="saveSwCustom()">Agregar</button>
     <button class="btn-ghost" style="margin-top:8px" onclick="closeSheet(document.getElementById('m-sw-custom'))">Cancelar</button>
@@ -1177,13 +1177,13 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Nuevo curso</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre del curso</label>
+    <label for="cap-new-titulo" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre del curso</label>
     <input class="tinput" id="cap-new-titulo" placeholder="Ej. Diseño de prompts avanzados">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Área</label>
+    <label for="cap-new-area" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Área</label>
     <input class="tinput" id="cap-new-area" placeholder="Ej. IA & Agentes">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Módulos</label>
+    <label for="cap-new-modulos" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Módulos</label>
     <input class="tinput" id="cap-new-modulos" type="number" min="1" value="6">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
+    <label for="cap-new-estado" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
     <select class="tinput" id="cap-new-estado">
       <option>Pendiente</option>
       <option>En progreso</option>
@@ -1201,13 +1201,13 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">¿Quién se une al equipo?</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
+    <label for="rrhh-new-nombre" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Nombre</label>
     <input class="tinput" id="rrhh-new-nombre" placeholder="Ej. Ana García">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Rol</label>
+    <label for="rrhh-new-rol" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Rol</label>
     <input class="tinput" id="rrhh-new-rol" placeholder="Ej. Diseñadora UX">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Departamento</label>
+    <label for="rrhh-new-dept" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Departamento</label>
     <input class="tinput" id="rrhh-new-dept" placeholder="Ej. Diseño & Marca">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
+    <label for="rrhh-new-estado" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Estado</label>
     <select class="tinput" id="rrhh-new-estado">
       <option>Activo</option>
       <option>Inactivo</option>
@@ -1225,15 +1225,15 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title">Nueva vacante</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Puesto</label>
+    <label for="rrhh-vac-titulo" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Puesto</label>
     <input class="tinput" id="rrhh-vac-titulo" placeholder="Ej. Diseñador UI/UX">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label>
+    <label for="rrhh-vac-tipo" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label>
     <select class="tinput" id="rrhh-vac-tipo">
       <option>Freelance</option>
       <option>Part-time</option>
       <option>Full-time</option>
     </select>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Habilidades</label>
+    <label for="rrhh-vac-skills" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Habilidades</label>
     <input class="tinput" id="rrhh-vac-skills" placeholder="Ej. React · Figma · UI">
     <div style="display:flex;gap:8px;margin-top:16px">
       <button class="btn-ghost" onclick="_editingVacanteId=null;const _vsh=document.getElementById('m-rrhh-vacante');if(_vsh){_vsh.querySelector('.sheet-title').textContent='Nueva vacante';const _vsb=document.getElementById('rrhh-vac-save-btn');if(_vsb)_vsb.textContent='Agregar vacante';}document.getElementById('rrhh-vac-titulo').value='';closeSheet(document.getElementById('m-rrhh-vacante'))">Cancelar</button>
@@ -1247,21 +1247,21 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div class="sheet-title" id="act-log-sheet-title">Nueva actividad IA</div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Descripción *</label>
+    <label for="alog-desc" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Descripción *</label>
     <input class="tinput" id="alog-desc" placeholder="¿Qué hizo el agente?">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label>
+    <label for="alog-tipo" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Tipo</label>
     <select class="tinput" id="alog-tipo">
       <option>código</option><option>diseño</option><option>video</option><option>audio</option><option>seo</option><option>estrategia</option><option>automatización</option><option>ia</option>
     </select>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Agente IA</label>
+    <label for="alog-agente" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Agente IA</label>
     <input class="tinput" id="alog-agente" placeholder="Ej. Claude Opus 4.7">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Duración (min)</label><input class="tinput" id="alog-dur" type="number" min="0" placeholder="30"></div>
-      <div><label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Costo USD</label><input class="tinput" id="alog-costo" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div><label for="alog-dur" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Duración (min)</label><input class="tinput" id="alog-dur" type="number" min="0" placeholder="30"></div>
+      <div><label for="alog-costo" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Costo USD</label><input class="tinput" id="alog-costo" type="number" min="0" step="0.01" placeholder="0.00"></div>
     </div>
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Proyecto</label>
+    <label for="alog-proj" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Proyecto</label>
     <input class="tinput" id="alog-proj" placeholder="Nombre del proyecto">
-    <label style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Resultado</label>
+    <label for="alog-resultado" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Resultado</label>
     <select class="tinput" id="alog-resultado">
       <option value="en-progreso">En progreso</option><option value="completado">Completado</option><option value="revisión">En revisión</option>
     </select>
@@ -4954,7 +4954,7 @@ function socialToPDF() {
   const w = window.open('','_blank');
   w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Social Post</title>
   <link rel="stylesheet" href="/styles.css">
-  </head><body><div class="card"><div class="tag">${platLabel}</div><div class="txt">${txt.replace(/</g,'&lt;')}</div><div class="logo">Victor IA</div></div>
+  </head><body role="application"><div class="card"><div class="tag">${platLabel}</div><div class="txt">${txt.replace(/</g,'&lt;')}</div><div class="logo">Victor IA</div></div>
   <script>window.onload=()=>window.print()<\/script>
   <!-- ════ FICHA TÉCNICA PANEL ════ -->
   <div id="ficha-panel">
@@ -5053,7 +5053,7 @@ function socialToHTML() {
   const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Social Post — ${platLabel}</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"></head>
-<body><div class="card"><div class="tag">📱 ${platLabel}</div><div class="txt">${txt.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="logo"><span class="logo-name">Victor IA</span><span class="logo-url">victor-ia.com.mx</span></div></div></body></html>`;
+<body role="application"><div class="card"><div class="tag">📱 ${platLabel}</div><div class="txt">${txt.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div><div class="logo"><span class="logo-name">Victor IA</span><span class="logo-url">victor-ia.com.mx</span></div></div></body></html>`;
   const a = document.createElement('a'); a.download = `social-post-${plat}.html`;
   a.href = 'data:text/html;charset=utf-8,'+encodeURIComponent(html); a.click();
 }

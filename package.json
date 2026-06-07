@@ -1,17 +1,35 @@
 {
   "name": "victor-ia-brain-tracker",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "description": "Brain Tracker — Premium mental health tracking with AI insights, accessibility, and enterprise data export",
   "scripts": {
     "audit": "node tests/audit/lighthouse.js",
     "audit:ci": "node tests/audit/lighthouse-ci.js",
-    "audit:init": "node tests/audit/init-baseline.js"
+    "audit:init": "node tests/audit/init-baseline.js",
+    "export:excel": "node scripts/export-excel.js",
+    "export:csv": "node scripts/export-csv.js",
+    "backup:schedule": "node scripts/setup-scheduled-backup.js"
   },
   "dependencies": {
+    "exceljs": "^4.3.0",
     "stripe": "^14.0.0"
   },
   "devDependencies": {
     "chrome-launcher": "^1.2.1",
     "lighthouse": "^11.4.0",
     "puppeteer": "^22.0.0"
+  },
+  "keywords": [
+    "mental-health",
+    "tracking",
+    "analytics",
+    "wellness",
+    "mood-tracker",
+    "ai-insights",
+    "accessibility",
+    "wcag-aa"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
   }
 }

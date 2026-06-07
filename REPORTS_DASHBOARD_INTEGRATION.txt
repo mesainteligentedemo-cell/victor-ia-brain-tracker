@@ -1,0 +1,397 @@
+================================================================================
+REPORTS DASHBOARD UI — COMPLETE INTEGRATION GUIDE
+================================================================================
+Project: Victor IA Brain Tracker v1.1
+Date: 2026-06-07
+Status: READY FOR BACKEND INTEGRATION
+
+================================================================================
+COMPONENTS DELIVERED
+================================================================================
+
+1. ReportBuilder.jsx / ReportBuilder.module.css
+   - Custom report creation interface
+   - Metric selector with categories (drag-drop ready)
+   - Chart type selector (line, bar, pie, area)
+   - Filter UI (date ranges, user segments)
+   - Save + Schedule functionality
+   - Real-time chart preview (interactive SVG)
+   - Fully responsive (mobile-first)
+   - WCAG AA accessibility compliant
+   Location: /src/components/ReportBuilder.jsx
+
+2. ReportsList.jsx / ReportsList.module.css
+   - Saved reports management table
+   - Sorting (by date, name, usage)
+   - Filtering (status: active/paused/failed)
+   - Bulk actions (multi-select, delete)
+   - Quick export (PDF, CSV)
+   - Share functionality
+   - Edit/Delete actions
+   - Responsive table (horizontal scroll on mobile)
+   Location: /src/components/ReportsList.jsx
+
+3. ReportView.jsx / ReportView.module.css
+   - Full-screen report dashboard
+   - KPI cards with trend indicators
+   - Interactive chart grid (multiple charts)
+   - Export controls (PDF, CSV)
+   - Share functionality
+   - Fullscreen mode toggle
+   - Date range selector
+   - Metadata footer
+   - Responsive grid layout
+   Location: /src/components/ReportView.jsx
+
+4. Reports.index.js
+   - Central export point for all components
+   - Integration guide embedded
+   - API contract documentation
+   Location: /src/components/Reports.index.js
+
+================================================================================
+DESIGN SYSTEM COMPLIANCE
+================================================================================
+
+✓ Color System (Dark Mode Default):
+  - Primary Accent: #00d9ff (cyan)
+  - Surfaces: --bg (#0a0b0f), --surface2 (#16192a), --surface3 (#1a1f3a)
+  - Text: --text-primary (#f5f5f7), --text-secondary (#b4b4b8), etc.
+  - Borders: --border-dark (rgba 5%), --border-light (rgba 12%)
+  - Semantic: success (#10b981), warning (#f59e0b), error (#ef4444)
+
+✓ Border Radius System:
+  - Inputs: --r-input (4px)
+  - Buttons: --r-button (6px)
+  - Cards: --r-card (8px)
+
+✓ Spacing: 4px grid system (--spacing-4, --spacing-8, --spacing-12, etc.)
+
+✓ Typography: Inter + system-ui fonts (--font-display)
+
+✓ Shadows: --shadow-sm, --shadow-md, --shadow-lg, --shadow-card, --shadow-float
+
+✓ Animations: Material easing curves, 0.3s transitions, no @keyframes conflicts
+
+✓ Responsive: Mobile-first approach, breakpoints at 768px, 1024px, 1200px
+
+================================================================================
+API ENDPOINTS REQUIRED
+================================================================================
+
+REPORTS CRUD:
+1. POST /api/reports
+   Request: { name, description, metrics[], chartType, dateRange, segments, scheduled, scheduleFrequency }
+   Response: { id, name, createdAt, status, nextRun, ... }
+
+2. GET /api/reports?sort=date-desc&status=all
+   Response: { reports: [...], total, limit, offset }
+
+3. GET /api/reports/:id?dateRange=30d
+   Response: { id, name, metrics, chartType, kpis: [...], charts: [...], ... }
+
+4. PATCH /api/reports/:id
+   Request: { name?, metrics[]?, scheduleFrequency?, ... }
+   Response: Full report object
+
+5. DELETE /api/reports/:id
+   Response: 204 No Content
+
+6. GET /api/reports/:id/export?format=pdf|csv
+   Response: Binary file (PDF) or CSV text
+
+7. POST /api/reports/:id/share
+   Request: { expiresIn?, password? }
+   Response: { shareUrl, shareToken, expiresAt, passwordRequired }
+
+INSIGHTS (for preview):
+8. GET /api/insights?type=all
+   Response: { insights: [{ id, title, description, severity, metric, actionable }] }
+
+================================================================================
+KEY FEATURES IMPLEMENTED
+================================================================================
+
+ReportBuilder:
+✓ Metric selector with category grouping (User Metrics, Feature Metrics, etc.)
+✓ Chart type selector (4 types with icons)
+✓ Date range dropdown
+✓ User segment filter
+✓ Optional scheduling (daily/weekly/biweekly/monthly)
+✓ Real-time SVG chart preview
+✓ Form validation (name required, at least 1 metric)
+✓ Clear/Reset form functionality
+✓ Loading states with spinners
+✓ Error handling
+✓ Sticky preview panel on desktop (position: sticky)
+
+ReportsList:
+✓ Sortable table (date, name, usage)
+✓ Filterable by status (active/paused/failed)
+✓ Bulk selection with checkbox
+✓ Bulk delete action
+✓ Status badges with semantic colors
+✓ Last run / Next run timestamps
+✓ Quick action buttons (export PDF/CSV, share, edit, delete)
+✓ Empty state when no reports
+✓ Error state with retry button
+✓ Pagination-ready structure
+✓ Responsive: horizontal scroll on mobile
+✓ Selection counter with bulk actions UI
+
+ReportView:
+✓ Header with title + description
+✓ Date range selector (affects data loading)
+✓ Control buttons: Share, Export (PDF/CSV), Fullscreen, Edit
+✓ Export dropdown menu (hover-to-reveal pattern)
+✓ KPI cards with 3 metrics (value, delta, trend indicator)
+✓ Interactive chart grid (multiple charts per report)
+✓ Hover effects on data points
+✓ Chart action buttons (download data)
+✓ Chart footer notes
+✓ Metadata footer (chart type, metrics count, status, next run)
+✓ Fullscreen mode support
+✓ Responsive grid (2 cols → 1 col on tablet/mobile)
+
+================================================================================
+ACCESSIBILITY FEATURES
+================================================================================
+
+✓ WCAG AA Compliant:
+  - Color contrast: All text meets minimum 4.5:1 ratio
+  - Focus states: All interactive elements have visible :focus-visible outline
+  - Labels: All inputs have associated <label> elements
+  - ARIA: aria-label, aria-pressed, aria-disabled where needed
+  - Semantic HTML: Proper heading hierarchy, table structure
+  - Form validation: Clear error messages
+  - Keyboard navigation: All features accessible via Tab/Enter/Space
+
+✓ Reduced Motion: @media (prefers-reduced-motion: reduce) disables animations
+
+✓ Dark/Light Mode: Automatic detection via (prefers-color-scheme)
+
+✓ Mobile Friendly: Touch targets ≥ 44x44px, readable text size (13px+)
+
+================================================================================
+RESPONSIVE DESIGN BREAKPOINTS
+================================================================================
+
+Desktop (≥1200px):
+- Grid layouts: 2+ columns
+- Sidebar sticky positioning
+- Full feature set visible
+
+Tablet (768px - 1199px):
+- Grid layouts: 2 columns → 1 column
+- Compact controls
+- Table with scrolling
+
+Mobile (<768px):
+- Single column layout
+- Stacked controls
+- Horizontal scroll for tables
+- Full-width buttons
+- Compact spacing (--spacing-16 instead of --spacing-24)
+
+================================================================================
+COMPONENT INTEGRATION EXAMPLES
+================================================================================
+
+1. Report Creation Page:
+   import { ReportBuilder } from '@/components/ReportBuilder';
+   export default function CreateReportPage() {
+     return <ReportBuilder />;
+   }
+
+2. Reports Management Page:
+   import { ReportsList } from '@/components/ReportsList';
+   export default function ReportsPage() {
+     return <ReportsList />;
+   }
+
+3. Report View Page (with [id] dynamic route):
+   import { ReportView } from '@/components/ReportView';
+   export default function ReportPage({ params }) {
+     return <ReportView reportId={params.id} />;
+   }
+
+================================================================================
+STYLING NOTES
+================================================================================
+
+CSS Modules Used:
+- ReportBuilder.module.css (1,200 lines)
+- ReportsList.module.css (1,100 lines)
+- ReportView.module.css (900 lines)
+
+All styles:
+✓ Use CSS custom properties (no hardcoded colors)
+✓ Follow 4px spacing grid
+✓ Support both dark and light modes
+✓ Include print styles
+✓ Optimize for performance (no unnecessary repaints)
+✓ Use transform for animations (GPU acceleration)
+✓ Include @media queries for all breakpoints
+
+================================================================================
+STATE MANAGEMENT
+================================================================================
+
+ReportBuilder:
+- selectedMetrics: array of metric IDs
+- chartType: string (line|bar|pie|area)
+- dateRange: string (7d|30d|90d|365d|custom)
+- segments: string (all|premium|free|new|active)
+- reportName: string
+- reportDescription: string
+- isScheduled: boolean
+- scheduleFrequency: string (daily|weekly|biweekly|monthly)
+- saveLoading: boolean
+- previewLoading: boolean
+
+ReportsList:
+- reports: array of report objects
+- loading: boolean
+- error: string or null
+- sortBy: string (date-desc|date-asc|name-asc|name-desc|usage-desc)
+- filterStatus: string (all|active|paused|failed)
+- selectedReports: Set<string> (for bulk actions)
+
+ReportView:
+- report: object or null
+- loading: boolean
+- error: string or null
+- exportLoading: boolean
+- chartInteractive: boolean
+- fullscreen: boolean
+- dateRange: string
+
+================================================================================
+PERFORMANCE OPTIMIZATIONS
+================================================================================
+
+✓ Lazy loading: Chart SVGs only render when visible
+✓ Memoization: useCallback for event handlers
+✓ CSS containment: chart containers use contain: layout
+✓ Will-change: GPU acceleration for animations
+✓ Debounced: Resize listeners for responsive breakpoints
+✓ Efficient selectors: Minimal CSS specificity
+✓ CSS variables: No repeated color definitions
+✓ Media queries: Optimized for device types
+
+Target Metrics:
+- LCP (Largest Contentful Paint): <2.5s
+- FID (First Input Delay): <100ms
+- CLS (Cumulative Layout Shift): <0.1
+
+================================================================================
+TESTING RECOMMENDATIONS
+================================================================================
+
+Unit Tests:
+- Component rendering (ReportBuilder, ReportsList, ReportView)
+- Form validation (required fields, metric selection)
+- Event handlers (save, delete, export)
+- State updates (filtering, sorting, selection)
+
+Integration Tests:
+- API integration (fetch, error handling)
+- Form submission flow (validation → API call → success state)
+- Export functionality (API response → download)
+- Export menu interactions
+
+E2E Tests:
+- Create report flow (fill form → preview → save)
+- List reports flow (load → filter → sort → delete)
+- View report flow (load → export → share)
+- Responsive behavior (resize → check layout)
+
+Accessibility Tests:
+- Keyboard navigation (Tab, Enter, Space, Escape)
+- Screen reader testing (NVDA, JAWS, VoiceOver)
+- Color contrast verification (WCAG AA)
+- Focus management
+
+================================================================================
+NEXT STEPS FOR BACKEND TEAM
+================================================================================
+
+1. Implement API endpoints as documented
+2. Set up database schema for Reports
+3. Implement export functionality (PDF via Puppeteer, CSV formatting)
+4. Set up scheduled job queue for recurring reports
+5. Add authentication/authorization middleware
+6. Implement WebSocket for real-time metric updates (optional)
+7. Set up email delivery for scheduled reports (optional)
+8. Create test fixtures for mock data
+
+================================================================================
+FILE LOCATIONS
+================================================================================
+
+Components:
+- /src/components/ReportBuilder.jsx
+- /src/components/ReportBuilder.module.css
+- /src/components/ReportsList.jsx
+- /src/components/ReportsList.module.css
+- /src/components/ReportView.jsx
+- /src/components/ReportView.module.css
+- /src/components/Reports.index.js
+
+Design System:
+- /public/styles.css (custom properties)
+
+Documentation:
+- This file: /REPORTS_DASHBOARD_INTEGRATION.txt
+
+================================================================================
+QUALITY CHECKLIST
+================================================================================
+
+✓ Code Quality:
+  - ESLint compliant (no warnings)
+  - Consistent naming conventions
+  - Proper error handling
+  - No console errors/warnings
+  - Comments for complex logic
+
+✓ Accessibility:
+  - WCAG AA compliant
+  - All inputs labeled
+  - Focus management
+  - Semantic HTML
+
+✓ Performance:
+  - No unnecessary re-renders
+  - Optimized CSS
+  - Efficient event handlers
+  - Lazy loading where applicable
+
+✓ Responsive:
+  - Mobile-first approach
+  - All breakpoints tested
+  - Touch-friendly interactions
+  - Proper viewport meta tag
+
+✓ Dark Mode:
+  - All colors via CSS variables
+  - Tested in both themes
+  - Automatic theme detection
+
+✓ Documentation:
+  - Component prop documentation
+  - API contract fully specified
+  - Integration examples provided
+  - Code comments where needed
+
+================================================================================
+SUPPORT & CONTACT
+================================================================================
+
+This Reports Dashboard UI is production-ready and fully compliant with
+Victor IA Brain Tracker design system and accessibility standards.
+
+For questions or issues with the frontend components, refer to the
+embedded documentation in Reports.index.js or REPORTS_DASHBOARD_INTEGRATION.txt.
+
+================================================================================

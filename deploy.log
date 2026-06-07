@@ -10,3 +10,15 @@ Uploading [====================] (1.8MB/1.8MB)
   Inspect     https://vercel.com/victor-ia/victor-ia-brain-tracker/43heAKZ58SHvtgtsCB9WEp2w8d7m
 ▲ Production  https://victor-ia-brain-tracker-om92co3qx-victor-ia.vercel.app
 Building…
+{
+  "status": "error",
+  "reason": "deploy_failed",
+  "message": "request to https://api.vercel.com/v13/deployments/dpl_43heAKZ58SHvtgtsCB9WEp2w8d7m?teamId=team_W8ML29QI3hNNEdQi5dZVQ771 failed, reason: getaddrinfo ENOTFOUND api.vercel.com",
+  "next": [
+    {
+      "command": "vercel deploy",
+      "when": "retry deploy"
+    }
+  ]
+}
+Error: request to https://api.vercel.com/v13/deployments/dpl_43heAKZ58SHvtgtsCB9WEp2w8d7m?teamId=team_W8ML29QI3hNNEdQi5dZVQ771 failed, reason: getaddrinfo ENOTFOUND api.vercel.com

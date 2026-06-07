@@ -2,6 +2,7 @@
   "name": "victor-ia-brain-tracker",
   "version": "1.0.0",
   "dependencies": {
-    "stripe": "^14.0.0"
+    "stripe": "^14.0.0",
+    "@react-google-analytics/core": "^1.0.0"
   }
 }

@@ -6,6 +6,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, Menu, X, Zap, BarChart3, Users, Settings, User, AlertCircle, Grid, HelpCircle, Shield, Volume2, Mic, ArrowUpRight, ArrowDownRight, TrendingUp } from 'lucide-react';
+import {
+  initGA4,
+  trackPageView,
+  trackAccessibilityToggle,
+  trackAccessibilityFeature,
+  trackVoiceControl,
+  trackChatMessage,
+  trackProjectInteraction,
+} from './analytics.js';
 
 // ============================================================================
 // UNIFIED BRAND DESIGN TOKENS
@@ -83,8 +92,11 @@ const Header = ({ currentRoute, onMenuToggle, sidebarOpen }) => {
   const [voiceActive, setVoiceActive] = useState(false);
 
   const handleVoiceCommand = () => {
-    setVoiceActive(!voiceActive);
-    console.log('Voice control toggled');
+    const newState = !voiceActive;
+    setVoiceActive(newState);
+    trackAccessibilityFeature('voice_control', newState ? 'activated' : 'deactivated');
+    trackVoiceControl('voice_toggle', true);
+    console.log('Voice control toggled:', newState);
   };
 
   const getPageTitle = () => {
@@ -256,7 +268,10 @@ const Sidebar = ({ isOpen, currentRoute, onNavigate }) => {
         return (
           <button
             key={item.path}
-            onClick={() => onNavigate(item.path)}
+            onClick={() => {
+              onNavigate(item.path);
+              trackPageView(item.path, item.label);
+            }}
             aria-current={isActive ? 'page' : undefined}
             style={{
               background: isActive ? DESIGN_TOKENS.colors.amberDim : 'transparent',
@@ -547,6 +562,9 @@ const ChatComponent = () => {
 
     if (!inputValue.trim()) return;
 
+    // Track message sent
+    trackChatMessage('user_message', inputValue.length);
+
     // Create user message
     const userMessage = {
       id: Date.now(),
@@ -799,7 +817,11 @@ const ProjectsPage = () => {
               cursor: 'pointer',
               boxShadow: hoveredProj === proj ? `0 12px 32px ${DESIGN_TOKENS.colors.amberGlow}` : 'none',
             }}
-            onMouseEnter={() => setHoveredProj(proj)}
+            onClick={() => trackProjectInteraction(proj, 'opened')}
+            onMouseEnter={() => {
+              setHoveredProj(proj);
+              trackProjectInteraction(proj, 'hovered');
+            }}
             onMouseLeave={() => setHoveredProj(null)}
           >
             <p style={{ fontSize: '14px', fontWeight: 600, color: DESIGN_TOKENS.colors.text, margin: '0 0 6px 0', fontFamily: DESIGN_TOKENS.fonts.inter }}>
@@ -1008,7 +1030,20 @@ const ProfilePage = () => {
 
 const SettingsPage = () => {
   const [hoveredSetting, setHoveredSetting] = useState(null);
-  const settings = ['Notificaciones', 'Privacidad', 'Tema oscuro', 'Idioma'];
+  const [settings, setSettings] = useState({
+    'Notificaciones': true,
+    'Privacidad': true,
+    'Tema oscuro': true,
+    'Idioma': true,
+  });
+
+  const handleSettingChange = (settingName) => {
+    const newValue = !settings[settingName];
+    setSettings({ ...settings, [settingName]: newValue });
+    // Track the setting change to GA4
+    trackAccessibilityFeature(`setting_${settingName}`, newValue ? 'enabled' : 'disabled');
+    console.log(`${settingName} changed to ${newValue}`);
+  };
 
   return (
     <div>
@@ -1025,7 +1060,7 @@ const SettingsPage = () => {
         Configuración
       </h2>
       <div style={{ display: 'grid', gap: DESIGN_TOKENS.spacing.md }}>
-        {settings.map((setting) => (
+        {Object.entries(settings).map(([setting, value]) => (
           <div
             key={setting}
             style={{
@@ -1055,7 +1090,8 @@ const SettingsPage = () => {
             </p>
             <input
               type="checkbox"
-              defaultChecked
+              checked={value}
+              onChange={() => handleSettingChange(setting)}
               style={{
                 cursor: 'pointer',
                 accentColor: DESIGN_TOKENS.colors.amber,
@@ -1070,7 +1106,15 @@ const SettingsPage = () => {
 
 const IntegrationsPage = () => {
   const [hoveredIntegration, setHoveredIntegration] = useState(null);
+  const [connectedIntegrations, setConnectedIntegrations] = useState({});
   const integrations = ['Slack', 'GitHub', 'Linear', 'Figma'];
+
+  const handleIntegrationConnect = (integration) => {
+    const isConnecting = !connectedIntegrations[integration];
+    setConnectedIntegrations({ ...connectedIntegrations, [integration]: isConnecting });
+    trackAccessibilityFeature(`integration_${integration}`, isConnecting ? 'connected' : 'disconnected');
+    console.log(`${integration} ${isConnecting ? 'connected' : 'disconnected'}`);
+  };
 
   return (
     <div>
@@ -1116,9 +1160,10 @@ const IntegrationsPage = () => {
               {integration}
             </p>
             <button
+              onClick={() => handleIntegrationConnect(integration)}
               style={{
-                background: hoveredIntegration === integration ? DESIGN_TOKENS.colors.amber : DESIGN_TOKENS.colors.amber,
-                color: hoveredIntegration === integration ? DESIGN_TOKENS.colors.bg : DESIGN_TOKENS.colors.bg,
+                background: connectedIntegrations[integration] ? DESIGN_TOKENS.colors.success : DESIGN_TOKENS.colors.amber,
+                color: DESIGN_TOKENS.colors.bg,
                 border: 'none',
                 padding: `${DESIGN_TOKENS.spacing.xs} ${DESIGN_TOKENS.spacing.md}`,
                 borderRadius: DESIGN_TOKENS.radius.micro,
@@ -1138,7 +1183,7 @@ const IntegrationsPage = () => {
                 e.currentTarget.style.transform = 'scale(1)';
               }}
             >
-              Conectar
+              {connectedIntegrations[integration] ? 'Conectado' : 'Conectar'}
             </button>
           </div>
         ))}
@@ -1315,6 +1360,12 @@ const BrainTrackerApp = () => {
   const [currentRoute, setCurrentRoute] = useState('/');
   const [sidebarOpen, setIsOpen] = useState(false);
   const [parallaxOffset, setParallaxOffset] = useState(0);
+
+  useEffect(() => {
+    // Initialize Google Analytics 4 on app mount
+    initGA4();
+    trackPageView('/', 'Dashboard');
+  }, []);
 
   useEffect(() => {
     const handleScroll = (e) => {

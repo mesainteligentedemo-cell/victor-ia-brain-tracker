@@ -149,13 +149,13 @@ body.light-mode{
   --accent:#00D9FF;--accent2:#FFD60A;
   --shadow-card:0 1px 3px rgba(14,15,18,.06),0 0 0 1px rgba(14,15,18,.04);
 }
-body.light-mode #app{background:#F8F7F5contain: layout style paint;}
+body.light-mode #app{background:#F8F7F5;contain: layout style paint;}
 body.light-mode #splash{background:#F8F7F5}
 body.light-mode .sp-title{color:#0E0F12}
 body.light-mode .sp-sub{color:rgba(14,15,18,.45)}
 body.light-mode .sp-dots span{background:#00D9FF}
 body.light-mode #bnav{background:rgba(248,247,245,.96);border-top-color:rgba(14,15,18,.08);box-shadow:0 -1px 0 rgba(14,15,18,.06)}
-body.light-mode .fab{background:var(--bg1);box-shadow:0 4px 20px rgba(14,15,18,.18)will-change: transform;}
+body.light-mode .fab{background:var(--bg1);box-shadow:0 4px 20px rgba(14,15,18,.18);will-change: transform;}
 body.light-mode .fab svg path{stroke:#F8F7F5}
 body.light-mode .model-pill{background:#fff;border:1px solid rgba(14,15,18,.12);box-shadow:0 1px 3px rgba(14,15,18,.06)}
 body.light-mode .sheet{background:#FFFFFF;box-shadow:0 -4px 40px rgba(14,15,18,.08)}
@@ -185,16 +185,16 @@ body.light-mode .qchip{background:#fff;border-color:rgba(14,15,18,.1);color:rgba
 body.light-mode .chip{background:#fff;border-color:rgba(14,15,18,.1);box-shadow:0 1px 3px rgba(14,15,18,.04)}
 body.light-mode .pill{border-color:rgba(14,15,18,.1);color:rgba(14,15,18,.5)}
 body.light-mode .step{background:#fff;border-color:rgba(14,15,18,.06);box-shadow:0 1px 3px rgba(14,15,18,.04)}
-body.light-mode .screen{background:#F8F7F5will-change: transform;}
+body.light-mode .screen{background:#F8F7F5;will-change: transform;}
 body.light-mode .tab-pane{background:#F8F7F5}
 body.light-mode .sec{color:#00D9FF}
 body.light-mode .gh-sub{color:#00D9FF;letter-spacing:.06em}
 body.light-mode .scard-n{font-family:'Inter',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;font-weight:400}
-#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg1);isolation:isolate;contain:layoutcontain: layout style paint;}
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg1);isolation:isolate;contain: layout style paint;}
 @media(min-width:860px){
-  #app{max-width:none;width:var(--split-app-w,430px);min-width:280px;margin:0;flex-shrink:0contain: layout style paint;}
+  #app{max-width:none;width:var(--split-app-w,430px);min-width:280px;margin:0;flex-shrink:0;contain: layout style paint;}
 }
 /* Split drag handle */
 #split-handle{position:fixed;top:0;bottom:0;left:calc(var(--split-app-w,430px) - 3px);width:7px;cursor:col-resize;z-index:1001;display:none;align-items:center;justify-content:center}
@@ -1102,7 +1102,7 @@ textarea:focus{border-color:var(--amber);background:var(--surface3);box-shadow:0
   .sheet-handle{display:none!important}
 
   /* FAB: repositioned for desktop */
-  .fab{bottom:28px!important;right:28px!importantwill-change: transform;}
+  .fab{bottom:28px!important;right:28px!important;will-change: transform;}
 
   /* Wider project cards layout */
   #t-proyectos .sb-body>*,#t-clientes .sb-body>*{max-width:900px}
@@ -1113,7 +1113,7 @@ textarea:focus{border-color:var(--amber);background:var(--surface3);box-shadow:0
 
 @media(min-width:1200px){
   #deskbar{width:256px}
-  #app{width:calc(100vw - 256px)!important;margin-left:256px!importantcontain: layout style paint;}
+  #app{width:calc(100vw - 256px)!important;margin-left:256px!important;contain: layout style paint;}
   #splash{left:256px}
   .mgrid{grid-template-columns:repeat(5,1fr)!important}
   .studio-grid{grid-template-columns:repeat(5,1fr)!important}
@@ -1376,11 +1376,11 @@ body.light-mode .gh-sub{color:#00D9FF;letter-spacing:.06em}
 .vib-net{position:absolute;inset:0;width:100%;height:100%}
 
 /* Transparent tab panes to reveal neural bg */
-#app{background:var(--bg)!importantcontain: layout style paint;}
+#app{background:var(--bg)!important;contain: layout style paint;}
 .tab-pane{background:transparent!important}
 body.light-mode #vib-bg{display:none}
 body.light-mode .tab-pane{background:#F8F7F5!important}
-body.light-mode #app{background:#F8F7F5!importantcontain: layout style paint;}
+body.light-mode #app{background:#F8F7F5!important;contain: layout style paint;}
 
 /* ── CS tile hover glow lift ── */
 .cs-tile{transition:border-color .2s,box-shadow .24s,transform .24s}
@@ -1477,7 +1477,7 @@ body.light-mode #app{background:#F8F7F5!importantcontain: layout style paint;}
 .ces-card{transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
 .ces-card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,217,255,.12;border-color:rgba(0,217,255,.4)!important;background:var(--bg3)}
 /* ── FAB micro animation ── */
-.fab{transition:transform .18s,box-shadow .18swill-change: transform;}
+.fab{transition:transform .18s,box-shadow .18s;will-change: transform;}
 .fab:hover{transform:scale(1.08);box-shadow:0 8px 32px rgba(0,217,255,.35!important;background:var(--bg3)}
 .qchip{transition:border-color .15s,background .15s,transform .15s}
 .qchip:hover{border-color:rgba(0,217,255,.4)!important;background:var(--bg3);transform:translateY(-1px)}
@@ -1539,7 +1539,7 @@ body { height: 100%; height: 100dvh; overscroll-behavior: none; }
 
 /* ── TABLET 600–899px ── */
 @media(min-width:600px) and (max-width:899px){
-  #app{max-width:100%!important;margin:0!importantcontain: layout style paint;}
+  #app{max-width:100%!important;margin:0!important;contain: layout style paint;}
   .ibar{margin:8px 20px 14px!important;border-radius:14px!important}
   .msgs{padding:12px 20px 8px!important}
   .mu,.ma{max-width:72%!important}
@@ -1620,7 +1620,7 @@ body { height: 100%; height: 100dvh; overscroll-behavior: none; }
 /* ── DESKTOP LARGE (1440px+) ── */
 @media(min-width:1440px){
   #deskbar{width:280px!important}
-  #app{width:calc(100vw - 280px)!important;margin-left:280px!importantcontain: layout style paint;}
+  #app{width:calc(100vw - 280px)!important;margin-left:280px!important;contain: layout style paint;}
   .sheet{max-width:700px!important}
   .msgs{padding:20px 40px 12px!important}
   .mu{max-width:55%!important}

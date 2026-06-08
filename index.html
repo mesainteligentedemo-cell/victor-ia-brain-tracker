@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
   <div class="dk-footer">
     <span id="dk-clock">9:41</span>
-    <button onclick="toggleTheme()" title="Cambiar tema">🌓</button>
+    <button onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 9.5A6 6 0 016.5 2 6 6 0 1014 9.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></button>
   </div>
 </nav>
 
@@ -320,8 +320,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="nh">
       <div class="model-pill" onclick="showSheet('m-model')"><div class="mpd"></div>Victor IA Brain<svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="margin-left:2px"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
       <div style="display:flex;gap:8px;align-items:center">
-        <div class="credits" onclick="showScreen('s-planes')" style="cursor:pointer">💎 <span id="h-plan-badge">Agency</span></div>
-        <div class="credits">⚡ <span id="h-tokens">Sonnet 4.6</span></div>
+        <div class="credits" onclick="showScreen('s-planes')" style="cursor:pointer"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px"><path d="M3 2h8l2 3.5L7 13 1 5.5 3 2z" stroke="#00D9FF" stroke-width="1.2" stroke-linejoin="round"/><path d="M1 5.5h12M5 2L3.5 5.5 7 13M9 2l1.5 3.5L7 13" stroke="#00D9FF" stroke-width=".8" opacity=".5"/></svg> <span id="h-plan-badge">Agency</span></div>
+        <div class="credits"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px"><path d="M8 1L2.5 8H7l-1 5 5.5-7H7l1-5z" fill="#00D9FF"/></svg> <span id="h-tokens">Sonnet 4.6</span></div>
         <div class="nb" onclick="openGlobalSearch()" title="Buscar" style="margin-right:2px"><svg width="15" height="15" fill="none" viewBox="0 0 15 15"><circle cx="6.5" cy="6.5" r="4" stroke="currentColor" stroke-width="1.5"/><line x1="9.5" y1="9.5" x2="13.5" y2="13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="nb" id="theme-btn" onclick="toggleTheme()" title="Cambiar tema"><svg id="theme-btn-icon" width="16" height="16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M2.93 13.07l1.41-1.41M11.66 4.34l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
       </div>
     </div>
@@ -513,12 +513,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <div class="img-preview-bar" id="img-preview-bar">
       <div class="img-preview-inner">
-        <img id="img-preview-thumb" src= loading="lazy""" alt="">
+        <img id="img-preview-thumb" src="" loading="lazy" alt="">
         <div class="img-rm" onclick="removeAttachedImage()">✕</div>
       </div>
     </div>
     <div class="ibar">
-      <textarea id="chat-input" aria-describedby="chat-hint" aria-label="Escribe tu mensaje rows="1" placeholder="¿Qué hacemos hoy?" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
+      <textarea id="chat-input" aria-describedby="chat-hint" aria-label="Escribe tu mensaje" rows="1" placeholder="¿Qué hacemos hoy?" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
       <div class="ibar-actions">
         <div class="ibar-left">
           <div class="iba" onclick="showSheet('m-ctx')" title="Contexto">+</div>
@@ -893,22 +893,22 @@ document.addEventListener('DOMContentLoaded', function() {
       <div id="cap-recursos-list">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <div onclick="window.open('https://claude.ai','_blank')" style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:12px;cursor:pointer" class="card-tap">
-            <div style="font-size:18px;margin-bottom:4px">🤖</div>
+            <div style="margin-bottom:4px;color:#00D9FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-bottom:4px"><rect x="5" y="7" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="12" r="1.3" fill="currentColor"/><circle cx="14.5" cy="12" r="1.3" fill="currentColor"/><path d="M12 4v3M9 18v2M15 18v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
             <div style="font-size:12px;font-weight:600;color:var(--t1)">IA para equipos</div>
             <div style="font-size:10px;color:var(--t3)">claude.ai</div>
           </div>
           <div onclick="showScreen('s-chat')" style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:12px;cursor:pointer" class="card-tap">
-            <div style="font-size:18px;margin-bottom:4px">💬</div>
+            <div style="margin-bottom:4px;color:#00D9FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-bottom:4px"><path d="M4 5h16v11H9l-4 3v-3H4V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             <div style="font-size:12px;font-weight:600;color:var(--t1)">Preguntar al agente</div>
             <div style="font-size:10px;color:var(--t3)">Modo estudio</div>
           </div>
           <div onclick="showScreen('s-skills')" style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:12px;cursor:pointer" class="card-tap">
-            <div style="font-size:18px;margin-bottom:4px">🧠</div>
+            <div style="margin-bottom:4px;color:#00D9FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-bottom:4px"><path d="M12 4C9.2 4 7 6 7 8.5c0 .6.1 1.1.3 1.6C6.5 10.6 6 11.5 6 12.6c0 1.2.7 2.2 1.7 2.7-.1.4-.2.8-.2 1.2C7.5 18.3 9.4 19.7 12 19.7s4.5-1.4 4.5-3.2c0-.4-.1-.8-.2-1.2 1-.5 1.7-1.5 1.7-2.7 0-1.1-.5-2-1.3-2.5.2-.5.3-1 .3-1.6C17 6 14.8 4 12 4z" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v8M9 11h6" stroke="currentColor" stroke-width="1.2" opacity=".5" stroke-linecap="round"/></svg></div>
             <div style="font-size:12px;font-weight:600;color:var(--t1)">Sub-agentes</div>
             <div style="font-size:10px;color:var(--t3)">23 especializados</div>
           </div>
           <div onclick="showScreen('s-deeplearn')" style="background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:12px;cursor:pointer" class="card-tap">
-            <div style="font-size:18px;margin-bottom:4px">📚</div>
+            <div style="margin-bottom:4px;color:#00D9FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="margin-bottom:4px"><path d="M5 4h5a2 2 0 012 2v13a2 2 0 00-2-1.5H5V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M19 4h-5a2 2 0 00-2 2v13a2 2 0 012-1.5h5V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
             <div style="font-size:12px;font-weight:600;color:var(--t1)">Aprendizaje continuo</div>
             <div style="font-size:10px;color:var(--t3)">Buenos y malos ejemplos</div>
           </div>
@@ -916,8 +916,8 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
 
       <!-- CTA nueva sesión -->
-      <button onclick="showScreen('s-chat')" style="width:100%;margin-top:20px;padding:14px;background:linear-gradient(135deg,#00D9FF,#8B5CF6);border:none;border-radius:14px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 32px rgba(0,217,255,.35" class="card-tap">
-        🎓 Estudiar con IA →
+      <button onclick="showScreen('s-chat')" style="width:100%;margin-top:20px;padding:14px;background:linear-gradient(135deg,#00D9FF,#8B5CF6);border:none;border-radius:14px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 32px rgba(0,217,255,.35)" class="card-tap">
+        Estudiar con IA →
       </button>
     </div>
   </section>
@@ -951,7 +951,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="sec" style="margin-bottom:12px">Equipo actual</div>
       <div id="rrhh-team-list">
         <div style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px" class="card-tap">
-          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00D9FF,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">👔</div>
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00D9FF,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0">CM</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:600;color:var(--t1)">Director General</div>
             <div style="font-size:11px;color:var(--t3)">Victor IA · Estrategia & Operaciones</div>
@@ -959,7 +959,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <span style="font-size:10px;color:#10b981;background:rgba(16,185,129,.1);padding:3px 8px;border-radius:20px;flex-shrink:0">Activo</span>
         </div>
         <div style="background:var(--bg2);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px" class="card-tap">
-          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🤖</div>
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0">IA</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:600;color:var(--t1)">Super Agente IA</div>
             <div style="font-size:11px;color:var(--t3)">IA · Asistente principal · 24/7</div>
@@ -991,16 +991,16 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="sec" style="margin-bottom:12px;margin-top:8px">¿Qué hacemos?</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <button onclick="showScreen('s-chat')" style="padding:12px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;color:var(--t1);font-size:12px;font-weight:600;cursor:pointer;text-align:left" class="card-tap">
-          📝 Crear descripción de puesto
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M4 2h6l3 3v9H4V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2v3h3M6 8h5M6 11h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>Crear descripción de puesto
         </button>
         <button onclick="showScreen('s-chat')" style="padding:12px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;color:var(--t1);font-size:12px;font-weight:600;cursor:pointer;text-align:left" class="card-tap">
-          🎯 Evaluar candidato con IA
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg>Evaluar candidato con IA
         </button>
         <button onclick="showScreen('s-chat')" style="padding:12px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;color:var(--t1);font-size:12px;font-weight:600;cursor:pointer;text-align:left" class="card-tap">
-          📋 Plan de onboarding
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="3.5" y="3" width="9" height="11" rx="1.3" stroke="currentColor" stroke-width="1.3"/><path d="M6 2.5h4v2H6zM6 8l1.3 1.3L10 6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Plan de onboarding
         </button>
         <button onclick="showScreen('s-capacitacion')" style="padding:12px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;color:var(--t1);font-size:12px;font-weight:600;cursor:pointer;text-align:left" class="card-tap">
-          🎓 Ver capacitaciones
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M2 6l6-3 6 3-6 3-6-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 7.5V11c0 1 1.5 2 3 2s3-1 3-2V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Ver capacitaciones
         </button>
       </div>
     </div>
@@ -1187,8 +1187,8 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
   <div class="laser-status"><span class="laser-dot" style="width:6px;height:6px"></span><span class="laser-status-text" id="laser-status-text">Iniciando...</span></div>
   <div class="laser-footer">
-    <button class="laser-btn" id="laser-open-btn" onclick="window.open(window._laserUrl,'_blank')">🌐 Abrir</button>
-    <button class="laser-btn laser-btn-primary" id="laser-deploy-btn">🚀 Publicar</button>
+    <button class="laser-btn" id="laser-open-btn" onclick="window.open(window._laserUrl,'_blank')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.8c1.8 1.8 1.8 10.4 0 12.4M8 1.8c-1.8 1.8-1.8 10.4 0 12.4" stroke="currentColor" stroke-width="1" opacity=".7"/></svg>Abrir</button>
+    <button class="laser-btn laser-btn-primary" id="laser-deploy-btn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M6 10c-2 1-3 4-3 4s3-1 4-3M9.5 4.5C12 2 14 2 14 2s0 2-2.5 4.5L8 10 6 8l3.5-3.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10.5" cy="5.5" r="1" fill="currentColor"/></svg> Publicar</button>
   </div>
 </div>
 
@@ -1326,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-voice-studio" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()" style="max-height:92vh;overflow-y:auto">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🎙️ Voice Studio</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="6" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M4 8a4 4 0 008 0M8 12v2M6 14h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Voice Studio</div>
     <!-- tabs -->
     <div style="display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px">
       <div class="pill on" id="vs-tab-tts" onclick="vsTab('tts')">TTS</div>
@@ -1336,7 +1336,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div id="vs-pane-tts">
       <label for="vs-voice-sel" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Voz</label>
       <select class="tinput" id="vs-voice-sel" style="margin-bottom:10px">
-        <option value="iDEmt5MnqUotdwCIVplo">🎤 Victor IA (custom)</option>
+ <option value="iDEmt5MnqUotdwCIVplo"> Victor IA (custom)</option>
         <option value="21m00Tcm4TlvDq8ikWAM">Rachel — narración femenina</option>
         <option value="AZnzlk1XvdvUeBnXmlld">Domi — energética</option>
         <option value="EXAVITQu4vr4xnSDxMaL">Bella — suave y cálida</option>
@@ -1359,7 +1359,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Texto</label>
       <textarea class="tinput" id="el-text" rows="4" placeholder="Escribe el texto a sintetizar..." style="resize:none"></textarea>
       <div style="display:flex;gap:8px;margin-top:12px">
-        <button style="flex:1;background:var(--p);color:var(--bg);border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit" onclick="synthesizeVoice()">🔊 Sintetizar</button>
+        <button style="flex:1;background:var(--p);color:var(--bg);border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit" onclick="synthesizeVoice()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M3 6h2l3-2.5v9L5 10H3V6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M11 5.5a3.5 3.5 0 010 5M12.5 3.5a6 6 0 010 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Sintetizar</button>
         <button style="flex:1;background:var(--bg3);border:1px solid var(--b);color:var(--t1);border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit" onclick="synthesizeLastResponse()">↩ Última respuesta</button>
       </div>
       <audio id="el-audio" controls style="width:100%;margin-top:12px;display:none;border-radius:10px"></audio>
@@ -1402,7 +1402,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <label for="nc-etapa" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Etapa</label>
     <select class="tinput" id="nc-etapa"><option value="prospecto">Prospecto</option><option value="propuesta">Propuesta</option><option value="autorizado">Autorizado</option><option value="completado">Completado</option><option value="perdido">Perdido</option></select>
     <label for="nc-urgencia" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Urgencia</label>
-    <select class="tinput" id="nc-urgencia"><option value="baja">🟢 Baja — seguimiento normal</option><option value="media">🟡 Media — atender pronto</option><option value="alta">🔴 Alta — URGENTE</option></select>
+ <select class="tinput" id="nc-urgencia"><option value="baja"> Baja — seguimiento normal</option><option value="media"> Media — atender pronto</option><option value="alta"> Alta — URGENTE</option></select>
     <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px">
       <div><label for="nc-valor" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Valor del proyecto</label><input class="tinput" id="nc-valor" type="number" min="0" placeholder="Ej. 35000"></div>
       <div><label for="nc-moneda" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Moneda</label><select class="tinput" id="nc-moneda"><option value="MXN">MXN</option><option value="USD">USD</option></select></div>
@@ -1442,7 +1442,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
       <div style="flex:1">
         <label for="nt-prioridad" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Prioridad</label>
-        <select class="tinput" id="nt-prioridad"><option value="baja">🟢 Baja</option><option value="media">🟡 Media</option><option value="alta">🔴 Alta</option></select>
+ <select class="tinput" id="nt-prioridad"><option value="baja"> Baja</option><option value="media"> Media</option><option value="alta"> Alta</option></select>
       </div>
     </div>
     <div style="display:flex;gap:8px">
@@ -1464,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-social" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">📱 Social Post con IA</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 12.5h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Social Post con IA</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Plataforma</label>
     <div style="display:flex;gap:8px;margin-bottom:12px" id="social-plat">
       <div class="pill on" onclick="selPlat(this,'instagram')">Instagram</div>
@@ -1475,23 +1475,23 @@ document.addEventListener('DOMContentLoaded', function() {
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">¿Sobre qué?</label>
     <div style="position:relative">
       <textarea class="tinput" id="soc-tema" rows="2" placeholder="Ej. Lanzamiento de agencia IA en México, servicio de web design luxury..." style="resize:none;padding-right:52px"></textarea>
-      <button onclick="aiField('soc-tema','Sugiere un tema o brief creativo y específico para un post de redes sociales de una agencia de IA luxury')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer">✨ IA</button>
+      <button onclick="aiField('soc-tema','Sugiere un tema o brief creativo y específico para un post de redes sociales de una agencia de IA luxury')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> IA</button>
     </div>
     <div id="aif-soc-tema" style="display:none;margin-top:6px;padding:9px 11px;background:rgba(0,217,255,.04);border:1px solid rgba(0,217,255,.18);border-radius:8px;font-size:.78rem">
       <div id="aift-soc-tema" style="color:var(--t1);line-height:1.5;margin-bottom:7px"></div>
       <div style="display:flex;gap:6px">
-        <button onclick="acceptField('soc-tema')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer">✓ Aceptar</button>
+        <button onclick="acceptField('soc-tema')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M3 8.5l3.5 3.5L13 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Aceptar</button>
         <button onclick="dismissField('soc-tema')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--t2);font-size:.7rem;padding:3px 8px;border-radius:6px;cursor:pointer">✕</button>
       </div>
     </div>
     <label for="soc-tono" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Tono</label>
     <select class="tinput" id="soc-tono"><option>Profesional y sofisticado</option><option>Casual y cercano</option><option>Luxury / premium</option><option>Educativo</option><option>Urgencia / CTA fuerte</option></select>
-    <button class="btn-full" style="margin-top:12px" onclick="generateSocial()">✨ Generar post</button>
+    <button class="btn-full" style="margin-top:12px" onclick="generateSocial()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Generar post</button>
     <div id="social-result" style="display:none">
       <div class="result-box" id="social-text"></div>
       <div class="copy-row">
-        <button class="copy-btn" id="social-copy-btn" onclick="copyResult('social-text','social-copy-btn')">📋 Copiar</button>
-        <button class="copy-btn" onclick="shareResult('social-text')">↗ Compartir</button>
+        <button class="copy-btn" id="social-copy-btn" onclick="copyResult('social-text','social-copy-btn')"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><rect x="5" y="5" width="8" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Copiar</button>
+        <button class="copy-btn" onclick="shareResult('social-text')"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><circle cx="12" cy="4" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="4" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M5.7 7l4.6-2M5.7 9l4.6 2" stroke="currentColor" stroke-width="1.2"/></svg> Compartir</button>
       </div>
     </div>
   </div>
@@ -1501,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-slides" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">📊 Crear presentación</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M2 14V2M2 14h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><rect x="4" y="8" width="2.2" height="4" fill="currentColor" opacity=".5"/><rect x="7.5" y="5" width="2.2" height="7" fill="currentColor" opacity=".7"/><rect x="11" y="3" width="2.2" height="9" fill="#00D9FF"/></svg>Crear presentación</div>
     <label for="sl-tema" style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tema / título</label>
     <input class="tinput" id="sl-tema" placeholder="Ej. Propuesta Victor IA para ROES & CO">
     <label for="sl-num" style="font-size:13px;color:var(--t2);display:block;margin:12px 0 6px">Número de slides</label>
@@ -1510,12 +1510,12 @@ document.addEventListener('DOMContentLoaded', function() {
     <select class="tinput" id="sl-estilo"><option>Dark luxury (Victor IA)</option><option>Minimalista blanco</option><option>Corporativo azul</option><option>Gradiente moderno</option></select>
     <label for="sl-ctx" style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Contexto adicional</label>
     <textarea class="tinput" id="sl-ctx" rows="2" placeholder="Cliente, objetivo, puntos clave a incluir..." style="resize:none"></textarea>
-    <button class="btn-full" style="margin-top:12px" onclick="generateSlides()">✨ Generar presentación</button>
+    <button class="btn-full" style="margin-top:12px" onclick="generateSlides()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Generar presentación</button>
     <div id="slides-result" style="display:none">
       <iframe id="slides-preview" class="slide-preview" sandbox="allow-scripts allow-same-origin"></iframe>
       <div class="copy-row">
-        <button class="copy-btn" onclick="downloadSlides()">⬇ Descargar HTML</button>
-        <button class="copy-btn" onclick="openSlidesFullscreen()">⛶ Ver completa</button>
+        <button class="copy-btn" onclick="downloadSlides()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Descargar HTML</button>
+        <button class="copy-btn" onclick="openSlidesFullscreen()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Ver completa</button>
       </div>
     </div>
   </div>
@@ -1525,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-propuesta-gen" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">📄 Propuesta / PDF</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M4 1.5h5l3 3V14a.5.5 0 01-.5.5h-7A.5.5 0 014 14V1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 1.5V5h3M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>Propuesta / PDF</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Cliente</label>
     <select class="tinput" id="prop-cliente"></select>
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Servicios a incluir</label>
@@ -1534,11 +1534,11 @@ document.addEventListener('DOMContentLoaded', function() {
     <input class="tinput" id="prop-precio" placeholder="Ej. $45,000 MXN + IVA">
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Vigencia de la propuesta</label>
     <input class="tinput" id="prop-vigencia" placeholder="Ej. 15 días a partir de hoy">
-    <button class="btn-full" style="margin-top:12px" onclick="generatePropuesta()">✨ Generar propuesta</button>
+    <button class="btn-full" style="margin-top:12px" onclick="generatePropuesta()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Generar propuesta</button>
     <div id="prop-result" style="display:none">
       <div class="copy-row" style="margin-top:12px">
-        <button class="copy-btn" onclick="printPropuesta()">🖨 Imprimir / PDF</button>
-        <button class="copy-btn" onclick="openPropuestaPreview()">⛶ Vista previa</button>
+        <button class="copy-btn" onclick="printPropuesta()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><rect x="4" y="2" width="8" height="4" stroke="currentColor" stroke-width="1.3"/><path d="M4 12H3a1 1 0 01-1-1V8a1 1 0 011-1h10a1 1 0 011 1v3a1 1 0 01-1 1h-1" stroke="currentColor" stroke-width="1.3"/><rect x="4" y="10" width="8" height="4" stroke="currentColor" stroke-width="1.3"/></svg> Imprimir / PDF</button>
+        <button class="copy-btn" onclick="openPropuestaPreview()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> Vista previa</button>
       </div>
     </div>
   </div>
@@ -1548,7 +1548,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-email-gen" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">📧 Redactar email</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 4l6 4.5L14 4" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Redactar email</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tipo</label>
     <select class="tinput" id="em-tipo"><option>Prospección en frío</option><option>Seguimiento propuesta</option><option>Entrega de proyecto</option><option>Boletín / newsletter</option><option>Confirmación de reunión</option></select>
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Enviar a</label>
@@ -1556,20 +1556,20 @@ document.addEventListener('DOMContentLoaded', function() {
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">¿Qué quieres lograr?</label>
     <div style="position:relative">
       <textarea class="tinput" id="em-objetivo" rows="2" placeholder="Ej. Hacer seguimiento a propuesta enviada hace 5 días..." style="resize:none;padding-right:52px"></textarea>
-      <button onclick="aiField('em-objetivo','Sugiere un objetivo claro y persuasivo para un email de negocios de una agencia de IA premium')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer">✨ IA</button>
+      <button onclick="aiField('em-objetivo','Sugiere un objetivo claro y persuasivo para un email de negocios de una agencia de IA premium')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> IA</button>
     </div>
     <div id="aif-em-objetivo" style="display:none;margin-top:6px;padding:9px 11px;background:rgba(0,217,255,.04);border:1px solid rgba(0,217,255,.18);border-radius:8px;font-size:.78rem">
       <div id="aift-em-objetivo" style="color:var(--t1);line-height:1.5;margin-bottom:7px"></div>
       <div style="display:flex;gap:6px">
-        <button onclick="acceptField('em-objetivo')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer">✓ Aceptar</button>
+        <button onclick="acceptField('em-objetivo')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M3 8.5l3.5 3.5L13 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Aceptar</button>
         <button onclick="dismissField('em-objetivo')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--t2);font-size:.7rem;padding:3px 8px;border-radius:6px;cursor:pointer">✕</button>
       </div>
     </div>
-    <button class="btn-full" style="margin-top:12px" onclick="generateEmail()">✨ Generar email</button>
+    <button class="btn-full" style="margin-top:12px" onclick="generateEmail()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Generar email</button>
     <div id="email-result" style="display:none">
       <div class="result-box" id="email-text"></div>
       <div class="copy-row">
-        <button class="copy-btn" id="email-copy-btn" onclick="copyResult('email-text','email-copy-btn')">📋 Copiar</button>
+        <button class="copy-btn" id="email-copy-btn" onclick="copyResult('email-text','email-copy-btn')"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><rect x="5" y="5" width="8" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Copiar</button>
       </div>
     </div>
   </div>
@@ -1579,7 +1579,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-webgen" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🌐 Crear sitio web</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" stroke="currentColor" stroke-width="1.1" opacity=".7"/></svg>Crear sitio web</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tipo de sitio</label>
     <select class="tinput" id="wg-tipo"><option>Landing page luxury</option><option>Sitio corporativo</option><option>Portfolio / agencia</option><option>Inmobiliaria / propiedades</option><option>Hotel / resort</option><option>E-commerce / tienda</option><option>Blog / contenido</option></select>
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Empresa / cliente</label>
@@ -1589,21 +1589,21 @@ document.addEventListener('DOMContentLoaded', function() {
     <label style="font-size:13px;color:var(--t2);display:block;margin:10px 0 6px">Descripción del negocio</label>
     <div style="position:relative">
       <textarea class="tinput" id="wg-desc" rows="3" placeholder="Servicios, propuesta de valor, público objetivo..." style="resize:none;padding-right:52px"></textarea>
-      <button onclick="aiField('wg-desc','Genera una descripción de negocio completa y persuasiva para una empresa, mencionando sus servicios, propuesta de valor y público objetivo')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer">✨ IA</button>
+      <button onclick="aiField('wg-desc','Genera una descripción de negocio completa y persuasiva para una empresa, mencionando sus servicios, propuesta de valor y público objetivo')" style="position:absolute;top:6px;right:6px;background:rgba(0,217,255,.15);border:1px solid rgba(0,217,255,.3);color:#00D9FF;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:8px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> IA</button>
     </div>
     <div id="aif-wg-desc" style="display:none;margin-top:6px;padding:9px 11px;background:rgba(0,217,255,.04);border:1px solid rgba(0,217,255,.18);border-radius:8px;font-size:.78rem">
       <div id="aift-wg-desc" style="color:var(--t1);line-height:1.5;margin-bottom:7px"></div>
       <div style="display:flex;gap:6px">
-        <button onclick="acceptField('wg-desc')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer">✓ Aceptar</button>
+        <button onclick="acceptField('wg-desc')" style="background:rgba(0,217,255,.2);border:1px solid rgba(0,217,255,.4);color:#00D9FF;font-size:.7rem;padding:3px 10px;border-radius:6px;cursor:pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M3 8.5l3.5 3.5L13 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Aceptar</button>
         <button onclick="dismissField('wg-desc')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--t2);font-size:.7rem;padding:3px 8px;border-radius:6px;cursor:pointer">✕</button>
       </div>
     </div>
-    <button class="btn-full" style="margin-top:12px" onclick="generateWebsite()">✨ Generar sitio</button>
+    <button class="btn-full" style="margin-top:12px" onclick="generateWebsite()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Generar sitio</button>
     <div id="webgen-result" style="display:none">
-      <p style="font-size:13px;color:var(--green);margin-top:10px">✅ Sitio generado</p>
+      <p style="font-size:13px;color:var(--green);margin-top:10px"><span style="color:var(--green)">✓</span> Sitio generado</p>
       <div class="copy-row">
-        <button class="copy-btn" onclick="downloadWebsite()">⬇ Descargar HTML</button>
-        <button class="copy-btn" id="webgen-deploy-btn" onclick="deployGeneratedSite()">🚀 Deploy Vercel</button>
+        <button class="copy-btn" onclick="downloadWebsite()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Descargar HTML</button>
+        <button class="copy-btn" id="webgen-deploy-btn" onclick="deployGeneratedSite()"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M6 10c-2 1-3 4-3 4s3-1 4-3M9.5 4.5C12 2 14 2 14 2s0 2-2.5 4.5L8 10 6 8l3.5-3.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10.5" cy="5.5" r="1" fill="currentColor"/></svg> Deploy Vercel</button>
       </div>
     </div>
   </div>
@@ -1613,11 +1613,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-video-gen" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🎬 Video IA</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="1.5" y="3.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 7l4-2v6l-4-2V7z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Video IA</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo</label>
     <select class="tinput" id="vid-model" onchange="updateVidModelInfo()">
-      <optgroup label="🔵 Google Cloud — Veo (API directa)">
-        <option value="veo3" selected>Google Veo 3 — cinematográfico + audio ⭐</option>
+ <optgroup label="Google Cloud — Veo (API directa)">
+ <option value="veo3" selected>Google Veo 3 — cinematográfico + audio </option>
         <option value="veo2">Google Veo 2 — alta calidad, estable</option>
         <option value="veo3-lite">Google Veo 3 Lite — rápido, económico</option>
       </optgroup>
@@ -1659,39 +1659,39 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-imagen-gen" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🎨 Imagen IA</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="6" r="1.3" stroke="currentColor" stroke-width="1.1"/><path d="M2 11l3.5-3 3 2.5 2.5-2 3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Imagen IA</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo</label>
     <select class="tinput" id="img-model" onchange="updateImgResOpts()">
-      <optgroup label="🤖 Auto">
+ <optgroup label="Auto">
         <option value="image_auto">Auto — elige el mejor modelo según prompt</option>
       </optgroup>
-      <optgroup label="🟦 Google">
-        <option value="nano_banana_pro">Nano Banana Pro — 4K, texto/diagramas ⭐</option>
+ <optgroup label="Google">
+ <option value="nano_banana_pro">Nano Banana Pro — 4K, texto/diagramas </option>
         <option value="nano_banana_2">Nano Banana 2 — rápido, alta calidad</option>
         <option value="nano_banana">Nano Banana — económico, realista</option>
       </optgroup>
-      <optgroup label="🟩 OpenAI">
+ <optgroup label="OpenAI">
         <option value="gpt_image_2">GPT Image 2 — 4K, text rendering</option>
         <option value="gpt_image">GPT Image 1.5 — edición y tipografía</option>
       </optgroup>
-      <optgroup label="🌊 Black Forest Labs (Flux)">
+ <optgroup label="Black Forest Labs (Flux)">
         <option value="flux_2">Flux 2.0 Pro — prompt adherence máximo</option>
         <option value="flux_kontext">Flux Kontext Max — edición contextual</option>
       </optgroup>
-      <optgroup label="⚡ xAI (Grok)">
+ <optgroup label="xAI (Grok)">
         <option value="grok_image">Grok Imagine — expresivo, alto contraste</option>
       </optgroup>
-      <optgroup label="🔴 Kling">
+ <optgroup label="Kling">
         <option value="kling_omni_image">Kling O1 Image — fotorrealista versátil</option>
       </optgroup>
-      <optgroup label="🟠 Bytedance">
+ <optgroup label="Bytedance">
         <option value="seedream_v4_5">Seedream 4.5 — 4K, edición precisa</option>
         <option value="seedream_v5_lite">Seedream 5.0 Lite — edición por instrucción</option>
       </optgroup>
-      <optgroup label="🟡 Tongyi (Alibaba)">
+ <optgroup label="Tongyi (Alibaba)">
         <option value="z_image">Z Image — ultrarrápido, estilizado</option>
       </optgroup>
-      <optgroup label="🎬 Video IA">
+ <optgroup label="Video IA">
         <option value="soul_2">Soul 2.0 — UGC, moda, personas reales</option>
         <option value="soul_cinematic">Soul Cinema — stills cinematográficos</option>
         <option value="cinematic_studio_2_5">Cinema Studio 2.5 — stills 4K</option>
@@ -2067,11 +2067,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div style="font-size:10px;color:var(--t3);font-weight:600;margin-bottom:6px">Referencia externa · URL / PDF / Imagen</div>
         <div style="display:flex;gap:6px;margin-bottom:6px">
           <input id="vid-ref-url" type="text" placeholder="https://... · pega URL, texto o descripción visual" style="flex:1;background:var(--bg2);border:1px solid var(--b);border-radius:8px;color:var(--t1);font-size:12px;padding:7px 10px;outline:none;font-family:inherit;transition:border-color .15s" onfocus="this.style.borderColor='rgba(110,180,255,.4)'" onblur="this.style.borderColor='var(--b)'" oninput="_vidCfgState.refUrl=this.value">
-          <button onclick="_vidImportUrl()" style="background:rgba(110,180,255,.12);border:1px solid rgba(110,180,255,.3);color:#00D9FF;border-radius:8px;padding:0 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">↓ Importar</button>
+          <button onclick="_vidImportUrl()" style="background:rgba(110,180,255,.12);border:1px solid rgba(110,180,255,.3);color:#00D9FF;border-radius:8px;padding:0 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 2v8M5 7.5l3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Importar</button>
         </div>
         <div style="display:flex;gap:6px;margin-bottom:6px">
-          <button onclick="document.getElementById('vid-ref-pdf').click()" style="flex:1;background:var(--bg2);border:1px dashed rgba(110,180,255,.25);border-radius:8px;color:var(--t2);padding:7px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">📎 PDF / Imagen / Doc</button>
-          <button onclick="_vidBuildPrompt()" style="flex:1;background:linear-gradient(135deg,rgba(110,180,255,.12),rgba(110,80,255,.12));border:1px solid rgba(110,180,255,.3);color:#00D9FF;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">✨ Construir prompt</button>
+          <button onclick="document.getElementById('vid-ref-pdf').click()" style="flex:1;background:var(--bg2);border:1px dashed rgba(110,180,255,.25);border-radius:8px;color:var(--t2);padding:7px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:4px"><path d="M11 5.5L6 10.5a2 2 0 102.8 2.8l5-5a3.5 3.5 0 10-5-5l-5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF / Imagen / Doc</button>
+          <button onclick="_vidBuildPrompt()" style="flex:1;background:linear-gradient(135deg,rgba(110,180,255,.12),rgba(110,80,255,.12));border:1px solid rgba(110,180,255,.3);color:#00D9FF;border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg> Construir prompt</button>
         </div>
         <input type="file" id="vid-ref-pdf" accept=".pdf,.doc,.docx,image/*,text/*" style="display:none" onchange="_vidRefFilePicked(this)">
         <div id="vid-ref-status" style="font-size:11px;color:var(--t2);min-height:14px"></div>
@@ -2081,14 +2081,14 @@ document.addEventListener('DOMContentLoaded', function() {
       <div style="margin-bottom:10px">
         <div style="font-size:10px;color:var(--t3);font-weight:600;margin-bottom:6px">Templates rápidos</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button onclick="_vidApplyTemplate('promo')"        style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">🚀 Promo</button>
-          <button onclick="_vidApplyTemplate('tutorial')"     style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">📚 Tutorial</button>
-          <button onclick="_vidApplyTemplate('testimonial')"  style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">⭐ Testimonio</button>
-          <button onclick="_vidApplyTemplate('viral')"        style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">🔥 Viral</button>
-          <button onclick="_vidApplyTemplate('storytelling')" style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">📖 Story</button>
-          <button onclick="_vidApplyTemplate('producto')"     style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">📦 Producto</button>
-          <button onclick="_vidApplyTemplate('evento')"       style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">🎉 Evento</button>
-          <button onclick="_vidApplyTemplate('behind-scenes')"style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">🎥 BTS</button>
+          <button onclick="_vidApplyTemplate('promo')"        style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Promo</button>
+          <button onclick="_vidApplyTemplate('tutorial')"     style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Tutorial</button>
+          <button onclick="_vidApplyTemplate('testimonial')"  style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Testimonio</button>
+          <button onclick="_vidApplyTemplate('viral')"        style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Viral</button>
+          <button onclick="_vidApplyTemplate('storytelling')" style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Story</button>
+          <button onclick="_vidApplyTemplate('producto')"     style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Producto</button>
+          <button onclick="_vidApplyTemplate('evento')"       style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">Evento</button>
+          <button onclick="_vidApplyTemplate('behind-scenes')"style="background:var(--bg2);border:1px solid var(--b);color:var(--t2);border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:inherit">BTS</button>
         </div>
       </div>
 
@@ -2119,7 +2119,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-deploy" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🚀 Deploy Vercel</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M6 10c-2 1-3 4-3 4s3-1 4-3M9.5 4.5C12 2 14 2 14 2s0 2-2.5 4.5L8 10 6 8l3.5-3.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="10.5" cy="5.5" r="1" fill="currentColor"/></svg>Deploy Vercel</div>
     <p style="font-size:13px;color:var(--t2);margin-bottom:14px">Proyectos con URL en Vercel:</p>
     <div id="deploy-list"></div>
     <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--b)">
@@ -2133,7 +2133,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-n8n" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">🔄 n8n — Automatizaciones</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M3 8a5 5 0 019-3M13 8a5 5 0 01-9 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11 2v3h-3M5 14v-3h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>n8n — Automatizaciones</div>
     <div id="n8n-list"></div>
     <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--b)">
       <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Webhook personalizado</label>
@@ -2148,7 +2148,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="overlay" id="m-log-activity" onclick="closeSheet(this)">
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">⏱ ¿Qué hiciste?</div>
+    <div class="sheet-title"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><circle cx="8" cy="9" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 9V6M6 2.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>¿Qué hiciste?</div>
     <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Tipo</label>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="act-type-row">
       <div class="pill on" onclick="selActType(this,'ia')">Agente IA</div>
@@ -2186,7 +2186,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sheet-title" id="vsp-title">Prompt para Claude Code</div>
     <p style="font-size:13px;color:var(--t2);margin-bottom:10px">Este skill usa MCPs que solo corren en VSCode. Copia el comando y ejecútalo en tu terminal de Claude Code:</p>
     <div class="result-box" id="vsp-cmd" style="font-family:monospace;font-size:12px"></div>
-    <button class="copy-btn" id="vsp-copy" onclick="copyResult('vsp-cmd','vsp-copy')" style="width:100%;margin-top:8px">📋 Copiar comando</button>
+    <button class="copy-btn" id="vsp-copy" onclick="copyResult('vsp-cmd','vsp-copy')" style="width:100%;margin-top:8px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:4px"><rect x="5" y="5" width="8" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Copiar comando</button>
   </div>
 </div>
 
@@ -2206,7 +2206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="sheet-handle"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
       <div>
-        <div class="sheet-title" style="margin:0;font-size:16px">📑 ¿Qué generamos?</div>
+        <div class="sheet-title" style="margin:0;font-size:16px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:-3px;margin-right:6px"><path d="M4 2h6l3 3v9H4V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2v3h3" stroke="currentColor" stroke-width="1.1"/><path d="M6.5 6.5l2 2 2-2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>¿Qué generamos?</div>
         <div id="doc-cfg-subtitle" style="font-size:11px;color:var(--t3);margin-top:3px">Configura y genera tu documento IA</div>
       </div>
       <button onclick="closeSheet(document.getElementById('m-doc-cfg'))" style="background:none;border:none;color:var(--t2);font-size:22px;cursor:pointer;padding:4px 8px">×</button>
@@ -2234,7 +2234,7 @@ document.addEventListener('DOMContentLoaded', function() {
         ondragleave="this.style.borderColor=''"
         ondrop="_docRefDrop(event)"
         style="border:2px dashed var(--b);border-radius:10px;padding:14px;text-align:center;cursor:pointer;margin-bottom:8px;transition:.15s">
-        <div style="font-size:13px;color:var(--t2)">📎 Arrastra imágenes / screenshots</div>
+        <div style="font-size:13px;color:var(--t2)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px;margin-right:4px"><path d="M11 5.5L6 10.5a2 2 0 102.8 2.8l5-5a3.5 3.5 0 10-5-5l-5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Arrastra imágenes / screenshots</div>
         <div style="font-size:11px;color:var(--t3);margin-top:3px">o clic para seleccionar · JPG, PNG, WebP</div>
       </div>
       <input type="file" id="doc-ref-input" accept="image/*" multiple style="display:none" onchange="_docRefFiles(this.files)">
@@ -2308,14 +2308,14 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 // ═══════════════════════════ DATA ═══════════════════════════
 let PROYECTOS = [
-  {id:'victor-ia',nombre:'Victor IA Website',estado:'activo',url:'victor-ia-website.vercel.app',carpeta:'victor-ia-website/',icon:'🌐',color:'#7C3AED',desc:'Sitio web principal de la agencia',lastUpdate:'2026-05-07'},
-  {id:'costa-negra',nombre:'Costa Negra',estado:'activo',url:'victor-ia.com.mx',carpeta:'hubspot-build.html',icon:'🏖️',color:'#0EA5E9',desc:'Landing HubSpot luxury lotes Quintana Roo',lastUpdate:'2026-05-15'},
-  {id:'brandbook',nombre:'Brandbook Victor IA',estado:'activo',url:'victor-ia-brandbook.vercel.app',carpeta:'victor-ia-brandbook/',icon:'📚',color:'#D4A853',desc:'Manual de identidad visual · 21 secciones',lastUpdate:'2026-04-20'},
-  {id:'dashboard',nombre:'Dashboard BI',estado:'activo',url:'victor-ia-dashboard.vercel.app',carpeta:'victor-ia-dashboard/',icon:'📊',color:'#22C55E',desc:'Dashboard Next.js con KPIs de la agencia',lastUpdate:'2026-05-01'},
-  {id:'influence',nombre:'Influence IA Awards 2027',estado:'activo',url:'influence-ia-awards-2027.vercel.app',carpeta:'INFLUENCE-IA-AWARDS-2027/',icon:'🏆',color:'#F59E0B',desc:'Premio anual a la innovación con IA',lastUpdate:'2026-05-10'},
-  {id:'seabird',nombre:'Seabird Ocean Resort',estado:'pendiente',url:'pendiente-deploy',carpeta:'seabird-resort/',icon:'🌊',color:'#06B6D4',desc:'Hotel luxury Hyatt · Oceanside California',lastUpdate:'2026-05-18'},
-  {id:'lativa',nombre:'LATIVA Video Comercial',estado:'pendiente',url:'',carpeta:'',icon:'🎬',color:'#EF4444',desc:'Video 4K · remoción logo DaVinci/Runway',lastUpdate:'2026-05-05'},
-  {id:'victor-ia-inclusivo',nombre:'Victor IA Inclusivo',estado:'activo',url:'victor-ia-inclusivo.vercel.app',carpeta:'victor-ia-inclusivo/',icon:'♿',color:'#8B5CF6',desc:'Versión accesible WCAG 2.2 AA con eye-tracking',lastUpdate:'2026-05-12'},
+  {id:'victor-ia',nombre:'Victor IA Website',estado:'activo',url:'victor-ia-website.vercel.app',carpeta:'victor-ia-website/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',color:'#7C3AED',desc:'Sitio web principal de la agencia',lastUpdate:'2026-05-07'},
+  {id:'costa-negra',nombre:'Costa Negra',estado:'activo',url:'victor-ia.com.mx',carpeta:'hubspot-build.html',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-waves"/></svg>',color:'#0EA5E9',desc:'Landing HubSpot luxury lotes Quintana Roo',lastUpdate:'2026-05-15'},
+  {id:'brandbook',nombre:'Brandbook Victor IA',estado:'activo',url:'victor-ia-brandbook.vercel.app',carpeta:'victor-ia-brandbook/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-design"/></svg>',color:'#D4A853',desc:'Manual de identidad visual · 21 secciones',lastUpdate:'2026-04-20'},
+  {id:'dashboard',nombre:'Dashboard BI',estado:'activo',url:'victor-ia-dashboard.vercel.app',carpeta:'victor-ia-dashboard/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-trend-up"/></svg>',color:'#22C55E',desc:'Dashboard Next.js con KPIs de la agencia',lastUpdate:'2026-05-01'},
+  {id:'influence',nombre:'Influence IA Awards 2027',estado:'activo',url:'influence-ia-awards-2027.vercel.app',carpeta:'INFLUENCE-IA-AWARDS-2027/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-circle-check"/></svg>',color:'#F59E0B',desc:'Premio anual a la innovación con IA',lastUpdate:'2026-05-10'},
+  {id:'seabird',nombre:'Seabird Ocean Resort',estado:'pendiente',url:'pendiente-deploy',carpeta:'seabird-resort/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-hotel"/></svg>',color:'#06B6D4',desc:'Hotel luxury Hyatt · Oceanside California',lastUpdate:'2026-05-18'},
+  {id:'lativa',nombre:'LATIVA Video Comercial',estado:'pendiente',url:'',carpeta:'',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-export"/></svg>',color:'#EF4444',desc:'Video 4K · remoción logo DaVinci/Runway',lastUpdate:'2026-05-05'},
+  {id:'victor-ia-inclusivo',nombre:'Victor IA Inclusivo',estado:'activo',url:'victor-ia-inclusivo.vercel.app',carpeta:'victor-ia-inclusivo/',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg>',color:'#8B5CF6',desc:'Versión accesible WCAG 2.2 AA con eye-tracking',lastUpdate:'2026-05-12'},
 ];
 
 let CLIENTES = [
@@ -2343,16 +2343,16 @@ const AGENTS = [
 ];
 
 const MEMORIA_DATA = [
-  {id:'victor-ia',icon:'🌐',titulo:'Victor IA Website',desc:'Canvas water-trail reveal · 18 service pages · live 2026-05-07',archivo:'diary_web_victor_ia.md'},
-  {id:'costa-negra',icon:'🏖️',titulo:'Costa Negra Website',desc:'HubSpot landing luxury · lotes QR · hubspot-build.html',archivo:'diary_web_costa_negra.md'},
-  {id:'brandbook',icon:'📚',titulo:'Brandbook',desc:'21 secciones · v2.0 · victor-ia-brandbook.vercel.app',archivo:'diary_brand_brandbook.md'},
-  {id:'n8n',icon:'⚙️',titulo:'n8n Automatización',desc:'Workflows activos · webhooks · integraciones',archivo:'diary_automation_n8n.md'},
-  {id:'lativa',icon:'🎬',titulo:'LATIVA Video',desc:'LATIVA_4K_FINAL.mp4 · delogo pendiente · DaVinci/Runway',archivo:'diary_video_lativa.md'},
-  {id:'influence',icon:'🏆',titulo:'Influence IA Awards',desc:'Kinetic typography luxury · deploy Vercel · live',archivo:'diary_web_influence.md'},
-  {id:'elevenlabs',icon:'🎙️',titulo:'ElevenLabs Voz',desc:'Agent ID activo · embed en sitio · KB completa',archivo:'diary_audio_elevenlabs.md'},
-  {id:'finanzas',icon:'💰',titulo:'Finanzas',desc:'Egresos $288,997 · por cobrar $27,971 · por pagar $425k',archivo:'diary_biz_finanzas.md'},
-  {id:'propuesta-aldo',icon:'📋',titulo:'Propuesta Aldo',desc:'Deck 14 slides · 3 planes CAD/MXN · live en sitio',archivo:'diary_biz_propuesta.md'},
-  {id:'skills',icon:'🧠',titulo:'Sistema de Skills',desc:'136 skills · bitácoras · deep learning activo',archivo:'diary_sys_skills.md'},
+  {id:'victor-ia',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',titulo:'Victor IA Website',desc:'Canvas water-trail reveal · 18 service pages · live 2026-05-07',archivo:'diary_web_victor_ia.md'},
+  {id:'costa-negra',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-waves"/></svg>',titulo:'Costa Negra Website',desc:'HubSpot landing luxury · lotes QR · hubspot-build.html',archivo:'diary_web_costa_negra.md'},
+  {id:'brandbook',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-design"/></svg>',titulo:'Brandbook',desc:'21 secciones · v2.0 · victor-ia-brandbook.vercel.app',archivo:'diary_brand_brandbook.md'},
+  {id:'n8n',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-settings"/></svg>',titulo:'n8n Automatización',desc:'Workflows activos · webhooks · integraciones',archivo:'diary_automation_n8n.md'},
+  {id:'lativa',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-export"/></svg>',titulo:'LATIVA Video',desc:'LATIVA_4K_FINAL.mp4 · delogo pendiente · DaVinci/Runway',archivo:'diary_video_lativa.md'},
+  {id:'influence',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-circle-check"/></svg>',titulo:'Influence IA Awards',desc:'Kinetic typography luxury · deploy Vercel · live',archivo:'diary_web_influence.md'},
+  {id:'elevenlabs',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-help"/></svg>',titulo:'ElevenLabs Voz',desc:'Agent ID activo · embed en sitio · KB completa',archivo:'diary_audio_elevenlabs.md'},
+  {id:'finanzas',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-card"/></svg>',titulo:'Finanzas',desc:'Egresos $288,997 · por cobrar $27,971 · por pagar $425k',archivo:'diary_biz_finanzas.md'},
+  {id:'propuesta-aldo',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>',titulo:'Propuesta Aldo',desc:'Deck 14 slides · 3 planes CAD/MXN · live en sitio',archivo:'diary_biz_propuesta.md'},
+  {id:'skills',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-brain"/></svg>',titulo:'Sistema de Skills',desc:'136 skills · bitácoras · deep learning activo',archivo:'diary_sys_skills.md'},
 ];
 
 const TAREAS = JSON.parse(localStorage.getItem('vib-tareas')||'[]');
@@ -2877,29 +2877,31 @@ function rrhhAddPersona() {
 
 // ═══════════════════════════ SPLASH ═══════════════════════════
 window.onload = () => {
-  applyTheme();
-  updateClock();
-  updateDkClock();
-  setInterval(updateClock, 30000);
-  renderHomeGreeting();
-  renderHomeDashboard(CFG.homeDefault);
-  renderProjects('todos');
-  renderClients('todos');
-  renderAgents();
-  renderAgentSelectList();
-  renderMemoria();
-  renderFinanzas();
-  renderConfig();
-  renderTareas();
-  renderDeepLearning();
-  renderCapacitacion();
-  renderRrhh();
-  renderCtxChips();
-  renderModelSheet();
-  renderChatMessages();
+  // Boot sequence — each step isolated so one failure can't halt init or trap the splash.
+  const boot = (fn) => { try { if (typeof fn === 'function') fn(); } catch(e){ console.warn('boot step failed:', e && e.message); } };
+  boot(updateThemeIcon);
+  boot(updateClock);
+  boot(updateDkClock);
+  try { setInterval(updateClock, 30000); } catch(e){}
+  boot(renderHomeGreeting);
+  boot(() => renderHomeDashboard(CFG.homeDefault));
+  boot(() => renderProjects('todos'));
+  boot(() => renderClients('todos'));
+  boot(renderAgents);
+  boot(renderAgentSelectList);
+  boot(renderMemoria);
+  boot(renderFinanzas);
+  boot(renderConfig);
+  boot(renderTareas);
+  boot(renderDeepLearning);
+  boot(renderCapacitacion);
+  boot(renderRrhh);
+  boot(typeof renderCtxChips === 'function' ? renderCtxChips : null);
+  boot(typeof renderModelSheet === 'function' ? renderModelSheet : null);
+  boot(renderChatMessages);
   setTimeout(() => {
-    document.getElementById('splash').classList.add('out');
-    _iqbLoadAssets();
+    try { const sp = document.getElementById('splash'); if (sp) sp.classList.add('out'); } catch(e){}
+    try { if (typeof _iqbLoadAssets === 'function') _iqbLoadAssets(); } catch(e){}
   }, 2200);
 };
 
@@ -3203,12 +3205,12 @@ function openProject(id) {
     </div>
     <div class="sec">¿Qué hacemos?</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-      ${p.url ? `<div class="chip" onclick="window.open('https://${p.url}','_blank')">🔗 Ver sitio</div>` : ''}
-      <div class="chip" onclick="openChatWithProject('${id}')">✨ Tarea IA</div>
-      ${p.estado==='activo' ? `<div class="chip" onclick="toggleProjEstado('${id}')">✓ Completar</div>` : (p.estado==='completado'||p.estado==='archivado') ? `<div class="chip" onclick="toggleProjEstado('${id}')">↩ Reactivar</div>` : ''}
-      <div class="chip" onclick="openEditProj('${id}')">✏ Editar</div>
-      <div class="chip" onclick="openNotaNew()">📝 Nota</div>
-      <div class="chip" onclick="deleteProject('${id}')" style="opacity:.55">✕ Eliminar</div>
+      ${p.url ? `<div class="chip" onclick="window.open('https://${p.url}','_blank')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-link"/></svg>Ver sitio</div>` : ''}
+      <div class="chip" onclick="openChatWithProject('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-plus-circle"/></svg>Tarea IA</div>
+      ${p.estado==='activo' ? `<div class="chip" onclick="toggleProjEstado('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-check"/></svg>Completar</div>` : (p.estado==='completado'||p.estado==='archivado') ? `<div class="chip" onclick="toggleProjEstado('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-refresh"/></svg>Reactivar</div>` : ''}
+      <div class="chip" onclick="openEditProj('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-design"/></svg>Editar</div>
+      <div class="chip" onclick="openNotaNew()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-file"/></svg>Nota</div>
+      <div class="chip" onclick="deleteProject('${id}')" style="opacity:.55"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-close"/></svg>Eliminar</div>
     </div>
     <div class="sec">Detalles</div>
     <div class="csec">
@@ -3217,7 +3219,7 @@ function openProject(id) {
       <div class="crow2"><span class="cl">URL live</span><span class="cv" style="font-size:12px">${p.url||'—'}</span></div>
       <div class="crow2"><span class="cl">Última vez</span><span class="cv">${p.lastUpdate}</span></div>
     </div>
-    ${notas.length ? `<div class="sec">Notas</div>${notas.map((n,ni)=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;color:var(--t3)">${n.fecha}</span><button onclick="openEditNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;font-size:12px;padding:2px 4px;font-family:inherit;opacity:.6" title="Editar nota">✏</button><button onclick="deleteNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;font-size:13px;padding:2px 4px;font-family:inherit;opacity:.6" title="Eliminar nota">✕</button></div></div>`).join('')}` : ''}
+    ${notas.length ? `<div class="sec">Notas</div>${notas.map((n,ni)=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;color:var(--t3)">${n.fecha}</span><button onclick="openEditNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;padding:2px 4px;font-family:inherit;opacity:.6" title="Editar nota"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-design"/></svg></button><button onclick="deleteNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;padding:2px 4px;font-family:inherit;opacity:.6" title="Eliminar nota"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-close"/></svg></button></div></div>`).join('')}` : ''}
   `;
   showScreen('s-proj-detail');
 }
@@ -3289,7 +3291,7 @@ const items = [..._raw].sort((a,b)=>{
   document.getElementById('client-list').innerHTML = items.length ? items.map(c => `
     <div class="crow" onclick="openClient('${c.id}')" style="${c.urgencia==='alta'?'border-left:2px solid rgba(239,68,68,.7);padding-left:12px':c.urgencia==='media'?'border-left:2px solid rgba(251,191,36,.6);padding-left:12px':''}">
       <div class="ib" style="background:${c.urgencia==='alta'?'rgba(239,68,68,.15)':c.urgencia==='media'?'rgba(251,191,36,.1)':'var(--gd)'}">
-        ${c.urgencia==='alta'?'⚠️':c.urgencia==='media'?'🟡':'👤'}
+        ${c.urgencia==='alta'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.6"><use href="#icon-info"/></svg>':c.urgencia==='media'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.6"><use href="#icon-info"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg>'}
       </div>
       <div style="flex:1">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
@@ -3318,12 +3320,12 @@ function openClient(id) {
   const notas = (NOTAS[id]||[]);
   document.getElementById('cd-body').innerHTML = `
     <div class="card" style="background:var(--gd);border-color:${c.urgencia==='alta'?'var(--red)':'var(--g)'}40">
-      <div style="font-size:22px;margin-bottom:10px">👤</div>
+      <div style="margin-bottom:10px;color:var(--accent)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg></div>
       <div style="font-size:20px;font-weight:700">${c.nombre}</div>
       <div style="font-size:14px;color:var(--t2);margin-top:4px">${c.empresa}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <span class="badge ${estadoBadgeClass(c.estado)}">${estadoBadgeText(c.estado)}</span>
-        ${c.urgencia==='alta'?'<span class="badge b-red">🔴 Urgente</span>':''}
+        ${c.urgencia==='alta'?'<span class="badge b-red">Urgente</span>':''}
         ${c.valor?`<span class="badge b-gold">$${c.valor.toLocaleString('es-MX')} ${c.moneda}</span>`:''}
       </div>
     </div>
@@ -3335,17 +3337,17 @@ function openClient(id) {
     </div>
     <div class="sec">Notas del cliente</div>
     <div class="card" style="margin-bottom:8px"><div style="font-size:14px;line-height:1.6;color:var(--t2)">${c.nota}</div></div>
-    ${notas.map((n,ni)=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;color:var(--t3)">${n.fecha}</span><button onclick="openEditNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;font-size:12px;padding:2px 4px;font-family:inherit;opacity:.6" title="Editar nota">✏</button><button onclick="deleteNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;font-size:13px;padding:2px 4px;font-family:inherit;opacity:.6" title="Eliminar nota">✕</button></div></div>`).join('')}
+    ${notas.map((n,ni)=>`<div class="card"><div style="font-size:14px;line-height:1.6">${n.texto}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12px;color:var(--t3)">${n.fecha}</span><button onclick="openEditNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;padding:2px 4px;font-family:inherit;opacity:.6" title="Editar nota"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-design"/></svg></button><button onclick="deleteNota('${id}',${ni})" style="background:none;border:none;color:var(--t3);cursor:pointer;padding:2px 4px;font-family:inherit;opacity:.6" title="Eliminar nota"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#icon-close"/></svg></button></div></div>`).join('')}
     <div class="sec">¿Qué hacemos?</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-      <div class="chip" onclick="openChatWithClient('${id}')">✨ Tarea IA</div>
-      ${c.estado==='propuesta'?`<div class="chip" onclick="advanceClient('${id}')">✅ Autorizar</div>`:''}
-      ${c.estado==='autorizado'?`<div class="chip" onclick="setClientEstado('${id}','completado')">✓ Completar</div>`:''}
-      ${(c.estado==='prospecto'||c.estado==='propuesta')?`<div class="chip" onclick="setClientEstado('${id}','perdido')" style="opacity:.7">✕ Perdido</div>`:''}
-      <div class="chip" onclick="openEditClient('${id}')">✏ Editar</div>
-      <div class="chip" onclick="openNotaNew()">📝 Nota</div>
-      ${c.url?`<div class="chip" onclick="window.open('https://${c.url}','_blank')">🔗 Ver propuesta</div>`:''}
-      <div class="chip" onclick="deleteClient('${id}')" style="opacity:.55">✕ Eliminar</div>
+      <div class="chip" onclick="openChatWithClient('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-plus-circle"/></svg>Tarea IA</div>
+      ${c.estado==='propuesta'?`<div class="chip" onclick="advanceClient('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-circle-check"/></svg>Autorizar</div>`:''}
+      ${c.estado==='autorizado'?`<div class="chip" onclick="setClientEstado('${id}','completado')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-check"/></svg>Completar</div>`:''}
+      ${(c.estado==='prospecto'||c.estado==='propuesta')?`<div class="chip" onclick="setClientEstado('${id}','perdido')" style="opacity:.7"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-close"/></svg>Perdido</div>`:''}
+      <div class="chip" onclick="openEditClient('${id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-design"/></svg>Editar</div>
+      <div class="chip" onclick="openNotaNew()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-file"/></svg>Nota</div>
+      ${c.url?`<div class="chip" onclick="window.open('https://${c.url}','_blank')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-link"/></svg>Ver propuesta</div>`:''}
+      <div class="chip" onclick="deleteClient('${id}')" style="opacity:.55"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="vertical-align:-2px;margin-right:4px"><use href="#icon-close"/></svg>Eliminar</div>
     </div>
   `;
   showScreen('s-client-detail');
@@ -4015,40 +4017,40 @@ function renderConfig() {
       <div class="crow2" style="flex-direction:column;align-items:flex-start;gap:6px">
         <span class="cl">Modelo</span>
         <select class="tinput" id="cfg-model" onchange="saveCfg()">
-          <optgroup label="🟣 Anthropic (Claude)">
-            <option value="claude-sonnet-4-6" ${CFG.model==='claude-sonnet-4-6'?'selected':''}>Claude Sonnet 4.6 ⭐ recomendado</option>
+ <optgroup label="Anthropic (Claude)">
+ <option value="claude-sonnet-4-6" ${CFG.model==='claude-sonnet-4-6'?'selected':''}>Claude Sonnet 4.6 recomendado</option>
             <option value="claude-opus-4-7" ${CFG.model==='claude-opus-4-7'?'selected':''}>Claude Opus 4.7 — máxima calidad</option>
             <option value="anthropic/claude-haiku-4-5" ${CFG.model==='anthropic/claude-haiku-4-5'?'selected':''}>Claude Haiku 4.5 — ultrarrápido, económico</option>
           </optgroup>
-          <optgroup label="🟢 OpenAI (GPT)">
+ <optgroup label="OpenAI (GPT)">
             <option value="openai/gpt-4o" ${CFG.model==='openai/gpt-4o'?'selected':''}>GPT-4o — multimodal, tool use</option>
             <option value="openai/gpt-4o-mini" ${CFG.model==='openai/gpt-4o-mini'?'selected':''}>GPT-4o Mini — rápido y económico</option>
             <option value="openai/o3" ${CFG.model==='openai/o3'?'selected':''}>o3 — razonamiento avanzado</option>
             <option value="openai/o4-mini" ${CFG.model==='openai/o4-mini'?'selected':''}>o4-mini — razonamiento rápido</option>
-            <option value="openai/gpt-5.3-codex" ${CFG.model==='openai/gpt-5.3-codex'?'selected':''}>Codex 5.3 — programación autónoma ⚡</option>
+ <option value="openai/gpt-5.3-codex" ${CFG.model==='openai/gpt-5.3-codex'?'selected':''}>Codex 5.3 — programación autónoma </option>
           </optgroup>
-          <optgroup label="🔵 Google (Gemini — API directa)">
-            <option value="gemini-3.5-flash" ${CFG.model==='gemini-3.5-flash'?'selected':''}>Gemini 3.5 Flash ⭐ recomendado — rápido, potente</option>
+ <optgroup label="Google (Gemini — API directa)">
+ <option value="gemini-3.5-flash" ${CFG.model==='gemini-3.5-flash'?'selected':''}>Gemini 3.5 Flash recomendado — rápido, potente</option>
             <option value="gemini-3.1-flash-lite" ${CFG.model==='gemini-3.1-flash-lite'?'selected':''}>Gemini 3.1 Flash Lite — ultrarrápido, económico</option>
             <option value="gemini-3-flash-preview" ${CFG.model==='gemini-3-flash-preview'?'selected':''}>Gemini 3 Flash Preview</option>
             <option value="gemini-3-pro-preview" ${CFG.model==='gemini-3-pro-preview'?'selected':''}>Gemini 3 Pro Preview — máxima calidad</option>
             <option value="gemini-2.5-flash" ${CFG.model==='gemini-2.5-flash'?'selected':''}>Gemini 2.5 Flash</option>
             <option value="gemini-2.5-pro" ${CFG.model==='gemini-2.5-pro'?'selected':''}>Gemini 2.5 Pro — 1M contexto</option>
           </optgroup>
-          <optgroup label="🦙 Meta (Llama)">
+ <optgroup label="Meta (Llama)">
             <option value="meta-llama/llama-4-maverick" ${CFG.model==='meta-llama/llama-4-maverick'?'selected':''}>Llama 4 Maverick — multimodal</option>
             <option value="meta-llama/llama-4-scout" ${CFG.model==='meta-llama/llama-4-scout'?'selected':''}>Llama 4 Scout — rápido</option>
             <option value="meta-llama/llama-3.3-70b-instruct" ${CFG.model==='meta-llama/llama-3.3-70b-instruct'?'selected':''}>Llama 3.3 70B</option>
           </optgroup>
-          <optgroup label="🌀 Mistral">
+ <optgroup label="Mistral">
             <option value="mistralai/mistral-large-2411" ${CFG.model==='mistralai/mistral-large-2411'?'selected':''}>Mistral Large — código y análisis</option>
             <option value="mistralai/mistral-small-3.2-24b-instruct" ${CFG.model==='mistralai/mistral-small-3.2-24b-instruct'?'selected':''}>Mistral Small 24B</option>
           </optgroup>
-          <optgroup label="🐋 DeepSeek">
+ <optgroup label="DeepSeek">
             <option value="deepseek/deepseek-r1" ${CFG.model==='deepseek/deepseek-r1'?'selected':''}>DeepSeek R1 — razonamiento SOTA</option>
             <option value="deepseek/deepseek-chat-v3-0324" ${CFG.model==='deepseek/deepseek-chat-v3-0324'?'selected':''}>DeepSeek V3 — chat potente</option>
           </optgroup>
-          <optgroup label="🆓 Gratis (sin costo)">
+ <optgroup label="Gratis (sin costo)">
             <option value="meta-llama/llama-3.1-8b-instruct:free" ${CFG.model==='meta-llama/llama-3.1-8b-instruct:free'?'selected':''}>Llama 3.1 8B — gratis</option>
             <option value="mistralai/mistral-7b-instruct:free" ${CFG.model==='mistralai/mistral-7b-instruct:free'?'selected':''}>Mistral 7B — gratis</option>
             <option value="qwen/qwen3-8b:free" ${CFG.model==='qwen/qwen3-8b:free'?'selected':''}>Qwen3 8B — gratis</option>
@@ -4547,8 +4549,8 @@ function initActProjSelect() {
   if(!sel) return;
   const opts = [
     '<option value="">— General —</option>',
-    ...PROYECTOS.map(p=>`<option value="proj:${p.id}">${p.icon} ${p.nombre}</option>`),
-    ...CLIENTES.map(c=>`<option value="client:${c.id}">👤 ${c.nombre}</option>`)
+    ...PROYECTOS.map(p=>`<option value="proj:${p.id}">${p.nombre}</option>`),
+ ...CLIENTES.map(c=>`<option value="client:${c.id}"> ${c.nombre}</option>`)
   ];
   sel.innerHTML = opts.join('');
 }
@@ -5235,7 +5237,7 @@ async function generateSocial() {
   document.getElementById('social-result').innerHTML = '';
   const rb = document.createElement('div'); rb.className = 'result-box'; rb.id = 'social-text'; rb.textContent = texto;
   const cr = document.createElement('div'); cr.className = 'copy-row';
-  cr.innerHTML = `<button class="copy-btn" id="social-copy-btn" onclick="copyResult('social-text','social-copy-btn')">📋 Copiar</button><button class="copy-btn" onclick="shareResult('social-text')">↗ Compartir</button>`;
+  cr.innerHTML = `<button class="copy-btn" id="social-copy-btn" onclick="copyResult('social-text','social-copy-btn')"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><rect x="5" y="5" width="8" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Copiar</button><button class="copy-btn" onclick="shareResult('social-text')"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="vertical-align:-2px"><circle cx="12" cy="4" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="4" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M5.7 7l4.6-2M5.7 9l4.6 2" stroke="currentColor" stroke-width="1.2"/></svg> Compartir</button>`;
   const fmt = document.createElement('div');
   fmt.style.cssText = 'display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px';
   fmt.innerHTML = `
@@ -8819,7 +8821,7 @@ window.showSheet = function(id) {
       <div style="flex:1">
         <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Aspecto</label>
         <select class="tinput" id="mkt-ratio">
-          <option value="9:16">9:16 — TikTok / Reels ⭐</option>
+ <option value="9:16">9:16 — TikTok / Reels </option>
           <option value="1:1">1:1 — Feed</option>
           <option value="16:9">16:9 — YouTube</option>
         </select>
@@ -8975,7 +8977,7 @@ window.showSheet = function(id) {
       <div style="flex:1">
         <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Voz TTS</label>
         <select class="tinput" id="ab-voice">
-          <option value="iDEmt5MnqUotdwCIVplo">🎤 Victor IA</option>
+ <option value="iDEmt5MnqUotdwCIVplo"> Victor IA</option>
           <option value="21m00Tcm4TlvDq8ikWAM">Rachel</option>
           <option value="AZnzlk1XvdvUeBnXmlld">Domi</option>
           <option value="ErXwobaYiN019PkySvjV">Antoni</option>
@@ -8988,29 +8990,29 @@ window.showSheet = function(id) {
       <div style="flex:1">
         <label style="font-size:13px;color:var(--t2);display:block;margin-bottom:6px">Modelo IA</label>
         <select class="tinput" id="ab-model">
-          <optgroup label="🟣 Claude">
-            <option value="claude-sonnet-4-6">Sonnet 4.6 ⭐</option>
+ <optgroup label="Claude">
+ <option value="claude-sonnet-4-6">Sonnet 4.6 </option>
             <option value="claude-opus-4-7">Opus 4.7</option>
             <option value="anthropic/claude-haiku-4-5">Haiku 4.5</option>
           </optgroup>
-          <optgroup label="🟢 OpenAI">
+ <optgroup label="OpenAI">
             <option value="openai/gpt-4o">GPT-4o</option>
             <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
             <option value="openai/o3">o3</option>
           </optgroup>
-          <optgroup label="🔵 Google">
+ <optgroup label="Google">
             <option value="google/gemini-2.5-pro">Gemini 2.5 Pro</option>
             <option value="google/gemini-2.5-flash">Gemini 2.5 Flash</option>
           </optgroup>
-          <optgroup label="🦙 Meta">
+ <optgroup label="Meta">
             <option value="meta-llama/llama-4-maverick">Llama 4 Maverick</option>
             <option value="meta-llama/llama-3.3-70b-instruct">Llama 3.3 70B</option>
           </optgroup>
-          <optgroup label="🐋 DeepSeek">
+ <optgroup label="DeepSeek">
             <option value="deepseek/deepseek-r1">DeepSeek R1</option>
             <option value="deepseek/deepseek-chat-v3-0324">DeepSeek V3</option>
           </optgroup>
-          <optgroup label="🆓 Gratis">
+ <optgroup label="Gratis">
             <option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B (free)</option>
             <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (free)</option>
           </optgroup>

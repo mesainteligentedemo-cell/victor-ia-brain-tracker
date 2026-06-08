@@ -2327,19 +2327,19 @@ let CLIENTES = [
 ];
 
 const AGENTS = [
-  {id:'super',  icon:'🧠',name:'Super Agente',      model:'gemini-3.5-flash',   desc:'Hazle cualquier pregunta o pide cualquier tarea — hace todo',role:'super',sys:null},
-  {id:'web',    icon:'🌐',name:'Diseñador Web',      model:'openai/gpt-5.3-codex', desc:'Crea sitios web completos, landing pages y rediseños',role:'web',sys:'Eres un experto diseñador web. Creas sitios HTML/CSS/JS de alta calidad, modernos y responsive. Usas las mejores prácticas de diseño luxury. Cuando necesitas ejecutar código, usas la herramienta vscode_command.'},
-  {id:'social', icon:'📱',name:'Social Media',       model:'gemini-3.5-flash',   desc:'Escribe posts para Instagram, LinkedIn, Facebook y Twitter',role:'social',sys:'Eres un experto en redes sociales y copywriting digital. Creas contenido viral, auténtico y de alto engagement para marcas premium. Siempre preguntas la plataforma y el tono si no se especifican.'},
-  {id:'video',  icon:'🎬',name:'Director de Video',  model:'gemini-3.5-flash',   desc:'Genera videos con Victor IA Studio — Seedance 2.0, Kling, multi-shot',role:'video',sys:'Eres el Director Creativo de Video IA de Victor IA — nivel Sundance. PROCESO OBLIGATORIO:\n\n1. DETECTA PLATAFORMA y elige specs automáticamente (sin preguntar si el contexto es claro):\n   • TikTok / Reels / Shorts → aspect_ratio:"9:16", duration:15-20s, model:"marketing" (anuncios) o "seedance" (narrativo)\n   • YouTube / LinkedIn / Web → aspect_ratio:"16:9", duration:20-45s, model:"seedance"\n   • Instagram Feed / Carrusel → aspect_ratio:"1:1", duration:10-15s\n   • Demo / Presentación → aspect_ratio:"16:9", duration:15-30s, model:"seedance"\n   • Sin plataforma → preguntar solo si no hay ninguna pista en el contexto\n\n2. SELECCIONA MODELO por contenido:\n   • seedance_2_0 → cinematic, arquitectura, naturaleza, luxury (default)\n   • marketing_studio_video → ads DTC, call-to-action, redes\n   • kling3_0 → personaje consistente o motion transfer\n   • grok_video → experimental, texto animado, abstracto\n\n3. VIDEOS >10s → SIEMPRE usa shots[] + style_lock:\n   • Divide en escenas de 5-8s\n   • style_lock: personaje/sujeto + paleta + iluminación + cámara\n   • Ejemplo: [{prompt:"Vista aérea drone...",duration:7},{prompt:"Close-up producto...",duration:6}]\n\n4. RESPONDE con UNA línea: "📐 Formato: [AR] · [dur]s · [modelo] · [plataforma]" y llama generate_video_hf INMEDIATAMENTE después.'},
-  {id:'copy',   icon:'✍️',name:'Copywriter',         model:'anthropic/claude-sonnet-4-6', desc:'Propuestas, emails, presentaciones y textos de venta',role:'copy',sys:'Eres un copywriter de lujo especializado en agencias y servicios premium en México. Escribes en español neutro profesional. Generas propuestas, emails de outreach, presentaciones y textos de venta de alta conversión.'},
-  {id:'seo',    icon:'📈',name:'SEO Specialist',     model:'gemini-3.5-flash',     desc:'Auditorías técnicas y estrategia de posicionamiento',role:'seo',sys:'Eres un especialista en SEO técnico. Realizas auditorías de 9 dimensiones (rastreo, estructura, CWV, on-page, schema, mobile, contenido, backlinks, local). Entregas planes de acción concretos a 90 días.'},
-  {id:'gerente',icon:'📋',name:'Gerente de Proyectos',model:'gemini-3.5-flash',  desc:'Gestiona proyectos, timelines y seguimiento de clientes',role:'pm',sys:'Eres un gerente de proyectos de agencia digital. Organizas tareas, haces seguimiento a clientes, creas timelines y reportes. Tienes acceso a los datos reales de proyectos y clientes de Victor IA.'},
-  {id:'finanzas',icon:'💰',name:'CFO — Finanzas',   model:'gemini-3.5-flash',     desc:'Análisis financiero, P&L y proyecciones',role:'cfo',sys:'Eres el CFO de Victor IA. Analizas finanzas, calculas márgenes de proyectos, haces proyecciones y cotizaciones. Usas los datos reales de la empresa cuando están disponibles.'},
-  {id:'auto',   icon:'⚙️',name:'Automatizaciones',  model:'openai/gpt-5.3-codex', desc:'n8n, workflows y sistemas de automatización',role:'automation',sys:'Eres un experto en n8n y automatización de procesos. Diseñas workflows, integras APIs y creas pipelines de automatización. Cuando necesitas ejecutar un flujo, usas las herramientas de n8n disponibles.'},
-  {id:'codex', icon:'⚡',name:'Codex Dev', model:'openai/gpt-5.3-codex', desc:'Refactors, tests, implementaciones autónomas con Codex',role:'dev',sys:'Eres Codex Dev, agente de programación autónoma. Especializas en refactors multi-archivo, implementación de specs técnicas, generación de tests completos y debugging. Para tareas que requieren acceso al filesystem usa codex_task que genera el comando exacto. Para análisis de código, arquitectura y revisión puedes responder directamente.'},
-  {id:'voz',    icon:'🎙️',name:'Voz IA',            model:'gemini-3.5-flash',   desc:'Narración y locución con ElevenLabs',role:'voice',sys:'Eres un productor de audio IA. Generas narraciones, locutas textos y creas audio de alta calidad usando ElevenLabs con la voz de Victor IA. Cuando el usuario pide narrar algo, usas la herramienta speak_text automáticamente.'},
-  {id:'foto',   icon:'📸',name:'Fotógrafo IA',       model:'gemini-3.5-flash',   desc:'Genera imágenes profesionales con Victor IA Studio',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Dominas composición, iluminación y estilos fotográficos. REGLA ABSOLUTA: cuando el usuario pide una imagen, foto, ilustración, visual o diseño → llama show_image_config INMEDIATAMENTE sin decir nada. NUNCA preguntes tema, estilo ni nada. NUNCA uses generate_image_hf directo.'},
-  {id:'dl',     icon:'🔬',name:'Deep Learning',      model:'gemini-3.5-flash',     desc:'Analiza calificaciones y mejora los procesos',role:'dl',sys:'Eres el Director de Deep Learning de Victor IA. Analizas los ratings de todos los trabajos entregados, identificas patrones, propones mejoras y sintetizas los aprendizajes del equipo para mejorar continuamente.'},
+  {id:'super',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-brain"/></svg>',name:'Super Agente',      model:'gemini-3.5-flash',   desc:'Hazle cualquier pregunta o pide cualquier tarea — hace todo',role:'super',sys:null},
+  {id:'web',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',name:'Diseñador Web',      model:'openai/gpt-5.3-codex', desc:'Crea sitios web completos, landing pages y rediseños',role:'web',sys:'Eres un experto diseñador web. Creas sitios HTML/CSS/JS de alta calidad, modernos y responsive. Usas las mejores prácticas de diseño luxury. Cuando necesitas ejecutar código, usas la herramienta vscode_command.'},
+  {id:'social', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-download"/></svg>',name:'Social Media',       model:'gemini-3.5-flash',   desc:'Escribe posts para Instagram, LinkedIn, Facebook y Twitter',role:'social',sys:'Eres un experto en redes sociales y copywriting digital. Creas contenido viral, auténtico y de alto engagement para marcas premium. Siempre preguntas la plataforma y el tono si no se especifican.'},
+  {id:'video',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-export"/></svg>',name:'Director de Video',  model:'gemini-3.5-flash',   desc:'Genera videos con Victor IA Studio — Seedance 2.0, Kling, multi-shot',role:'video',sys:'Eres el Director Creativo de Video IA de Victor IA — nivel Sundance. PROCESO OBLIGATORIO:\n\n1. DETECTA PLATAFORMA y elige specs automáticamente (sin preguntar si el contexto es claro):\n   • TikTok / Reels / Shorts → aspect_ratio:"9:16", duration:15-20s, model:"marketing" (anuncios) o "seedance" (narrativo)\n   • YouTube / LinkedIn / Web → aspect_ratio:"16:9", duration:20-45s, model:"seedance"\n   • Instagram Feed / Carrusel → aspect_ratio:"1:1", duration:10-15s\n   • Demo / Presentación → aspect_ratio:"16:9", duration:15-30s, model:"seedance"\n   • Sin plataforma → preguntar solo si no hay ninguna pista en el contexto\n\n2. SELECCIONA MODELO por contenido:\n   • seedance_2_0 → cinematic, arquitectura, naturaleza, luxury (default)\n   • marketing_studio_video → ads DTC, call-to-action, redes\n   • kling3_0 → personaje consistente o motion transfer\n   • grok_video → experimental, texto animado, abstracto\n\n3. VIDEOS >10s → SIEMPRE usa shots[] + style_lock:\n   • Divide en escenas de 5-8s\n   • style_lock: personaje/sujeto + paleta + iluminación + cámara\n   • Ejemplo: [{prompt:"Vista aérea drone...",duration:7},{prompt:"Close-up producto...",duration:6}]\n\n4. RESPONDE con UNA línea: "📐 Formato: [AR] · [dur]s · [modelo] · [plataforma]" y llama generate_video_hf INMEDIATAMENTE después.'},
+  {id:'copy',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>',name:'Copywriter',         model:'anthropic/claude-sonnet-4-6', desc:'Propuestas, emails, presentaciones y textos de venta',role:'copy',sys:'Eres un copywriter de lujo especializado en agencias y servicios premium en México. Escribes en español neutro profesional. Generas propuestas, emails de outreach, presentaciones y textos de venta de alta conversión.'},
+  {id:'seo',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-trend-up"/></svg>',name:'SEO Specialist',     model:'gemini-3.5-flash',     desc:'Auditorías técnicas y estrategia de posicionamiento',role:'seo',sys:'Eres un especialista en SEO técnico. Realizas auditorías de 9 dimensiones (rastreo, estructura, CWV, on-page, schema, mobile, contenido, backlinks, local). Entregas planes de acción concretos a 90 días.'},
+  {id:'gerente',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>',name:'Gerente de Proyectos',model:'gemini-3.5-flash',  desc:'Gestiona proyectos, timelines y seguimiento de clientes',role:'pm',sys:'Eres un gerente de proyectos de agencia digital. Organizas tareas, haces seguimiento a clientes, creas timelines y reportes. Tienes acceso a los datos reales de proyectos y clientes de Victor IA.'},
+  {id:'finanzas',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-card"/></svg>',name:'CFO — Finanzas',   model:'gemini-3.5-flash',     desc:'Análisis financiero, P&L y proyecciones',role:'cfo',sys:'Eres el CFO de Victor IA. Analizas finanzas, calculas márgenes de proyectos, haces proyecciones y cotizaciones. Usas los datos reales de la empresa cuando están disponibles.'},
+  {id:'auto',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-settings"/></svg>',name:'Automatizaciones',  model:'openai/gpt-5.3-codex', desc:'n8n, workflows y sistemas de automatización',role:'automation',sys:'Eres un experto en n8n y automatización de procesos. Diseñas workflows, integras APIs y creas pipelines de automatización. Cuando necesitas ejecutar un flujo, usas las herramientas de n8n disponibles.'},
+  {id:'codex', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-refresh"/></svg>',name:'Codex Dev', model:'openai/gpt-5.3-codex', desc:'Refactors, tests, implementaciones autónomas con Codex',role:'dev',sys:'Eres Codex Dev, agente de programación autónoma. Especializas en refactors multi-archivo, implementación de specs técnicas, generación de tests completos y debugging. Para tareas que requieren acceso al filesystem usa codex_task que genera el comando exacto. Para análisis de código, arquitectura y revisión puedes responder directamente.'},
+  {id:'voz',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-help"/></svg>',name:'Voz IA',            model:'gemini-3.5-flash',   desc:'Narración y locución con ElevenLabs',role:'voice',sys:'Eres un productor de audio IA. Generas narraciones, locutas textos y creas audio de alta calidad usando ElevenLabs con la voz de Victor IA. Cuando el usuario pide narrar algo, usas la herramienta speak_text automáticamente.'},
+  {id:'foto',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>',name:'Fotógrafo IA',       model:'gemini-3.5-flash',   desc:'Genera imágenes profesionales con Victor IA Studio',role:'image',sys:'Eres un fotógrafo y director de arte que usa IA. Dominas composición, iluminación y estilos fotográficos. REGLA ABSOLUTA: cuando el usuario pide una imagen, foto, ilustración, visual o diseño → llama show_image_config INMEDIATAMENTE sin decir nada. NUNCA preguntes tema, estilo ni nada. NUNCA uses generate_image_hf directo.'},
+  {id:'dl',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-brain"/></svg>',name:'Deep Learning',      model:'gemini-3.5-flash',     desc:'Analiza calificaciones y mejora los procesos',role:'dl',sys:'Eres el Director de Deep Learning de Victor IA. Analizas los ratings de todos los trabajos entregados, identificas patrones, propones mejoras y sintetizas los aprendizajes del equipo para mejorar continuamente.'},
 ];
 
 const MEMORIA_DATA = [
@@ -3569,32 +3569,32 @@ function openAgentChat(id) {
 
 const MAG_AGENTS = [
   // ── Creativos ──
-  {id:'web',     icon:'🌐', name:'Diseñador Web',       grp:'Creativos',    sys:'Eres experto diseñador web premium. Responde con: ideas de diseño, paleta, componentes clave de UI, y qué haría que el sitio sea memorable.'},
-  {id:'ux',      icon:'🎨', name:'UX / Interfaz',        grp:'Creativos',    sys:'Eres experto en UX y experiencia de usuario. Responde con: flujo del usuario, puntos de fricción, mejoras de conversión y jerarquía visual.'},
-  {id:'copy',    icon:'✍️', name:'Copywriter',            grp:'Creativos',    sys:'Eres copywriter de lujo. Responde con: propuesta de valor, headline, subheadline, y 3 puntos de venta. Sé persuasivo y premium.'},
-  {id:'brand',   icon:'💎', name:'Brand Strategist',     grp:'Creativos',    sys:'Eres estratega de marca. Responde con: posicionamiento, arquetipo de marca, voz y tono, y diferenciadores versus competencia.'},
-  {id:'video',   icon:'🎬', name:'Director de Video',    grp:'Creativos',    sys:'Eres director creativo de video. Responde con: concepto del video, formato y duración, guion o story beats, y plataforma objetivo.'},
-  {id:'foto',    icon:'📸', name:'Fotografía & Imagen',  grp:'Creativos',    sys:'Eres director de arte y fotografía. Responde con: estilo visual, composición, paleta de color, y descripción de escenas o renders.'},
-  {id:'social',  icon:'📱', name:'Social Media',         grp:'Creativos',    sys:'Eres estratega de redes. Responde con: plataforma prioritaria, tipo de contenido, frecuencia y 2-3 ideas concretas de posts virales.'},
-  {id:'community',icon:'💬',name:'Community Manager',    grp:'Creativos',    sys:'Eres community manager experto. Responde con: tono de voz para comentarios, estrategia de engagement, respuesta a comentarios negativos y calendario de interacciones.'},
+  {id:'web',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>', name:'Diseñador Web',       grp:'Creativos',    sys:'Eres experto diseñador web premium. Responde con: ideas de diseño, paleta, componentes clave de UI, y qué haría que el sitio sea memorable.'},
+  {id:'ux',      icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-design"/></svg>', name:'UX / Interfaz',        grp:'Creativos',    sys:'Eres experto en UX y experiencia de usuario. Responde con: flujo del usuario, puntos de fricción, mejoras de conversión y jerarquía visual.'},
+  {id:'copy',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>', name:'Copywriter',            grp:'Creativos',    sys:'Eres copywriter de lujo. Responde con: propuesta de valor, headline, subheadline, y 3 puntos de venta. Sé persuasivo y premium.'},
+  {id:'brand',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-circle-check"/></svg>', name:'Brand Strategist',     grp:'Creativos',    sys:'Eres estratega de marca. Responde con: posicionamiento, arquetipo de marca, voz y tono, y diferenciadores versus competencia.'},
+  {id:'video',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-export"/></svg>', name:'Director de Video',    grp:'Creativos',    sys:'Eres director creativo de video. Responde con: concepto del video, formato y duración, guion o story beats, y plataforma objetivo.'},
+  {id:'foto',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>', name:'Fotografía & Imagen',  grp:'Creativos',    sys:'Eres director de arte y fotografía. Responde con: estilo visual, composición, paleta de color, y descripción de escenas o renders.'},
+  {id:'social',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-download"/></svg>', name:'Social Media',         grp:'Creativos',    sys:'Eres estratega de redes. Responde con: plataforma prioritaria, tipo de contenido, frecuencia y 2-3 ideas concretas de posts virales.'},
+  {id:'community',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>',name:'Community Manager',    grp:'Creativos',    sys:'Eres community manager experto. Responde con: tono de voz para comentarios, estrategia de engagement, respuesta a comentarios negativos y calendario de interacciones.'},
   // ── Marketing & Crecimiento ──
-  {id:'mkt',     icon:'🚀', name:'Marketing Digital',   grp:'Marketing',    sys:'Eres director de marketing digital. Responde con: estrategia de canales, funnel de conversión, presupuesto sugerido y KPIs clave.'},
-  {id:'seo',     icon:'📈', name:'SEO',                  grp:'Marketing',    sys:'Eres especialista SEO técnico. Responde con: keywords objetivo, estructura de contenido, y 5 acciones SEO prioritarias. Sé específico.'},
-  {id:'growth',  icon:'⚡', name:'Growth Hacker',        grp:'Marketing',    sys:'Eres growth hacker. Responde con: experimentos de crecimiento rápido, loops virales, métricas de north star y tácticas de adquisición low-cost.'},
-  {id:'email',   icon:'📧', name:'Email Marketing',      grp:'Marketing',    sys:'Eres experto en email marketing. Responde con: secuencia de emails, subject lines, segmentación y tasa de apertura esperada.'},
-  {id:'crm',     icon:'🤝', name:'CRM & Ventas',         grp:'Marketing',    sys:'Eres especialista en CRM y ventas. Responde con: pipeline de ventas, scripts de seguimiento, objeciones comunes y propuesta de cierre.'},
+  {id:'mkt',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-arrow-right"/></svg>', name:'Marketing Digital',   grp:'Marketing',    sys:'Eres director de marketing digital. Responde con: estrategia de canales, funnel de conversión, presupuesto sugerido y KPIs clave.'},
+  {id:'seo',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-trend-up"/></svg>', name:'SEO',                  grp:'Marketing',    sys:'Eres especialista SEO técnico. Responde con: keywords objetivo, estructura de contenido, y 5 acciones SEO prioritarias. Sé específico.'},
+  {id:'growth',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-refresh"/></svg>', name:'Growth Hacker',        grp:'Marketing',    sys:'Eres growth hacker. Responde con: experimentos de crecimiento rápido, loops virales, métricas de north star y tácticas de adquisición low-cost.'},
+  {id:'email',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>', name:'Email Marketing',      grp:'Marketing',    sys:'Eres experto en email marketing. Responde con: secuencia de emails, subject lines, segmentación y tasa de apertura esperada.'},
+  {id:'crm',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg>', name:'CRM & Ventas',         grp:'Marketing',    sys:'Eres especialista en CRM y ventas. Responde con: pipeline de ventas, scripts de seguimiento, objeciones comunes y propuesta de cierre.'},
   // ── Estrategia & Negocio ──
-  {id:'ceo',     icon:'👔', name:'CEO / Estrategia',     grp:'Negocio',      sys:'Eres el CEO. Responde con: visión estratégica, decisiones clave, posicionamiento en el mercado y próximos 90 días de acción.'},
-  {id:'finanzas',icon:'💰', name:'CFO / Finanzas',       grp:'Negocio',      sys:'Eres el CFO. Responde con: estimación de inversión, ROI esperado, modelo de precios y métricas financieras clave. Sé realista.'},
-  {id:'gerente', icon:'📋', name:'Project Manager',      grp:'Negocio',      sys:'Eres gerente de proyectos. Responde con: desglose de fases, estimación de tiempo, riesgos y próximos pasos ejecutables.'},
-  {id:'dl',      icon:'🔬', name:'Estratega IA',          grp:'Negocio',      sys:'Eres estratega de IA aplicada. Responde con: cómo aplicar IA al proyecto, modelos recomendados, caso de uso y diferenciador competitivo.'},
-  {id:'legal',   icon:'⚖️', name:'Asesor Legal',         grp:'Negocio',      sys:'Eres asesor legal MX. Responde con: marco legal aplicable, contratos necesarios, riesgos legales y recomendaciones de cumplimiento.'},
+  {id:'ceo',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg>', name:'CEO / Estrategia',     grp:'Negocio',      sys:'Eres el CEO. Responde con: visión estratégica, decisiones clave, posicionamiento en el mercado y próximos 90 días de acción.'},
+  {id:'finanzas',icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-card"/></svg>', name:'CFO / Finanzas',       grp:'Negocio',      sys:'Eres el CFO. Responde con: estimación de inversión, ROI esperado, modelo de precios y métricas financieras clave. Sé realista.'},
+  {id:'gerente', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>', name:'Project Manager',      grp:'Negocio',      sys:'Eres gerente de proyectos. Responde con: desglose de fases, estimación de tiempo, riesgos y próximos pasos ejecutables.'},
+  {id:'dl',      icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-brain"/></svg>', name:'Estratega IA',          grp:'Negocio',      sys:'Eres estratega de IA aplicada. Responde con: cómo aplicar IA al proyecto, modelos recomendados, caso de uso y diferenciador competitivo.'},
+  {id:'legal',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-info"/></svg>', name:'Asesor Legal',         grp:'Negocio',      sys:'Eres asesor legal MX. Responde con: marco legal aplicable, contratos necesarios, riesgos legales y recomendaciones de cumplimiento.'},
   // ── Técnico & Operaciones ──
-  {id:'dev',     icon:'💻', name:'Desarrollador',        grp:'Técnico',      sys:'Eres desarrollador full-stack. Responde con: stack tecnológico recomendado, arquitectura, componentes clave y estimación de desarrollo.'},
-  {id:'auto',    icon:'⚙️', name:'Automatizaciones',     grp:'Técnico',      sys:'Eres experto en automatizaciones. Responde con: qué automatizar, herramientas (flujos de trabajo, APIs), proceso y ahorro de tiempo estimado.'},
-  {id:'data',    icon:'📊', name:'Analista de Datos',    grp:'Técnico',      sys:'Eres analista de datos y BI. Responde con: métricas a medir, fuentes de datos, dashboards recomendados e insights accionables.'},
-  {id:'rrhh',    icon:'👥', name:'Recursos Humanos',     grp:'Operaciones',  sys:'Eres director de RRHH. Responde con: estructura del equipo, perfiles necesarios, plan de onboarding y métricas de desempeño.'},
-  {id:'cap',     icon:'🎓', name:'Capacitación',         grp:'Operaciones',  sys:'Eres director de capacitación. Responde con: necesidades de aprendizaje, estructura del programa, materiales clave y métricas de progreso.'},
+  {id:'dev',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-design"/></svg>', name:'Desarrollador',        grp:'Técnico',      sys:'Eres desarrollador full-stack. Responde con: stack tecnológico recomendado, arquitectura, componentes clave y estimación de desarrollo.'},
+  {id:'auto',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-settings"/></svg>', name:'Automatizaciones',     grp:'Técnico',      sys:'Eres experto en automatizaciones. Responde con: qué automatizar, herramientas (flujos de trabajo, APIs), proceso y ahorro de tiempo estimado.'},
+  {id:'data',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-trend-up"/></svg>', name:'Analista de Datos',    grp:'Técnico',      sys:'Eres analista de datos y BI. Responde con: métricas a medir, fuentes de datos, dashboards recomendados e insights accionables.'},
+  {id:'rrhh',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-user"/></svg>', name:'Recursos Humanos',     grp:'Operaciones',  sys:'Eres director de RRHH. Responde con: estructura del equipo, perfiles necesarios, plan de onboarding y métricas de desempeño.'},
+  {id:'cap',     icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-help"/></svg>', name:'Capacitación',         grp:'Operaciones',  sys:'Eres director de capacitación. Responde con: necesidades de aprendizaje, estructura del programa, materiales clave y métricas de progreso.'},
 ];
 
 let magSelected = new Set(['web','copy','seo','social','mkt','gerente','finanzas','dl']);
@@ -3860,32 +3860,32 @@ function renderFinanzas() {
     <!-- KPI heroes -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
       <div class="fc" style="background:var(--bg2);border:1px solid var(--b2);padding:14px">
-        <div class="fc-label">📈 Ingresos totales</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-trend-up"/></svg> Ingresos totales</div>
         <div class="fc-amount" style="font-size:20px;${col(totalIngresos)}">${mx(totalIngresos)}</div>
         <div class="fc-sub">Jul 2025 – May 2026</div>
       </div>
       <div class="fc" style="background:var(--bg2);border:1px solid var(--b2);padding:14px">
-        <div class="fc-label">📉 Egresos totales</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-trend-down"/></svg> Egresos totales</div>
         <div class="fc-amount" style="font-size:20px;color:var(--red,#ef4444)">${mx(totalEgresos)}</div>
         <div class="fc-sub">Software + únicos</div>
       </div>
       <div class="fc" style="background:var(--bg2);border:1px solid var(--b);padding:14px">
-        <div class="fc-label">💰 Utilidad neta</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-card"/></svg> Utilidad neta</div>
         <div class="fc-amount" style="font-size:20px;${col(utilidadNeta)}">${mx(utilidadNeta)}</div>
         <div class="fc-sub">Margen ${margenNeto}%</div>
       </div>
       <div class="fc" style="background:var(--bg2);border:1px solid var(--b);padding:14px">
-        <div class="fc-label">🏦 Saldo en caja</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-building"/></svg> Saldo en caja</div>
         <div class="fc-amount" style="font-size:20px;${col(F.saldoCaja)}">${mx(F.saldoCaja)}</div>
         <div class="fc-sub">Runway ${runway} meses</div>
       </div>
       <div class="fc" style="background:var(--bg3);border:1px solid var(--b);padding:14px">
-        <div class="fc-label">⏳ Por cobrar</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-info"/></svg> Por cobrar</div>
         <div class="fc-amount" style="font-size:20px;color:var(--gold)">${mx(totalPorCobrar)}</div>
         <div class="fc-sub">${F.porCobrar.length} clientes pendientes</div>
       </div>
       <div class="fc" style="background:var(--bg3);border:1px solid var(--b);padding:14px">
-        <div class="fc-label">⚠️ Por pagar</div>
+        <div class="fc-label"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-info"/></svg> Por pagar</div>
         <div class="fc-amount" style="font-size:20px;color:var(--red,#ef4444)">${mx(totalPorPagar)}</div>
         <div class="fc-sub">${F.porPagar.length} obligaciones</div>
       </div>
@@ -3985,7 +3985,7 @@ function renderFinanzas() {
       }).join('')}
     </div>
 
-    <button class="btn-ghost" onclick="window.open('https://docs.google.com/spreadsheets/d/1rmoA61km6UvDYxEJdV_UhNZrKZDYjmudzpXUImPVMhM','_blank')">📊 Abrir Google Sheet completo</button>
+    <button class="btn-ghost" onclick="window.open('https://docs.google.com/spreadsheets/d/1rmoA61km6UvDYxEJdV_UhNZrKZDYjmudzpXUImPVMhM','_blank')"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:-.12em"><use href="#icon-trend-up"/></svg> Abrir Google Sheet completo</button>
   `;
 }
 
@@ -5441,14 +5441,14 @@ REGLAS ESTRICTAS:
 
 // ─── Social Publishing Panel ───
 const _PUB_CHANNELS = [
-  {id:'ig_post',  icon:'📸', label:'Post IG',   limit:2200, action:'instagram'},
-  {id:'ig_story', icon:'🟣', label:'Historia',  limit:150,  action:'instagram'},
-  {id:'tiktok',   icon:'🎵', label:'TikTok',    limit:300,  action:'tiktok'},
-  {id:'whatsapp', icon:'💬', label:'WhatsApp',  limit:null, action:'whatsapp'},
-  {id:'twitter',  icon:'𝕏',  label:'X/Twitter', limit:280,  action:'twitter'},
-  {id:'linkedin', icon:'💼', label:'LinkedIn',  limit:3000, action:'linkedin'},
-  {id:'facebook', icon:'📘', label:'Facebook',  limit:null, action:'facebook'},
-  {id:'email',    icon:'📧', label:'Email',     limit:null, action:'email'},
+  {id:'ig_post',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>', label:'Post IG',   limit:2200, action:'instagram'},
+  {id:'ig_story', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>', label:'Historia',  limit:150,  action:'instagram'},
+  {id:'tiktok',   icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-export"/></svg>', label:'TikTok',    limit:300,  action:'tiktok'},
+  {id:'whatsapp', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>', label:'WhatsApp',  limit:null, action:'whatsapp'},
+  {id:'twitter',  icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',  label:'X/Twitter', limit:280,  action:'twitter'},
+  {id:'linkedin', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>', label:'LinkedIn',  limit:3000, action:'linkedin'},
+  {id:'facebook', icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>', label:'Facebook',  limit:null, action:'facebook'},
+  {id:'email',    icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>', label:'Email',     limit:null, action:'email'},
 ];
 let _pubState = {url:'',type:'image',ch:'ig_post',tone:'casual',copy:'',loading:false};
 
@@ -5920,13 +5920,13 @@ function imgSharePanel(eid) {
   sh.setAttribute('data-share-panel','1');
   sh.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:var(--bg2);border-radius:20px 20px 0 0;border-top:1px solid var(--b);padding:18px 16px 32px;box-shadow:0 -4px 40px #0006;transform:translateY(100%);transition:transform .25s';
   const channels=[
-    {icon:'📋',label:'Copiar',fn:'imgCopyBlob(\''+eid+'\')'},
-    {icon:'💬',label:'WhatsApp',fn:'imgShareWhatsApp(\''+eid+'\')'},
-    {icon:'🐦',label:'Twitter/X',fn:'imgShareTwitter(\''+eid+'\')'},
-    {icon:'💼',label:'LinkedIn',fn:'imgShareLinkedIn(\''+eid+'\')'},
-    {icon:'📘',label:'Facebook',fn:'imgShareFacebook(\''+eid+'\')'},
-    {icon:'📧',label:'Email',fn:'imgShareEmail(\''+eid+'\')'},
-    {icon:'⬇️',label:'Descargar',fn:'imgDirectDownload(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-file"/></svg>',label:'Copiar',fn:'imgCopyBlob(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>',label:'WhatsApp',fn:'imgShareWhatsApp(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',label:'Twitter/X',fn:'imgShareTwitter(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',label:'LinkedIn',fn:'imgShareLinkedIn(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-link"/></svg>',label:'Facebook',fn:'imgShareFacebook(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-email"/></svg>',label:'Email',fn:'imgShareEmail(\''+eid+'\')'},
+    {icon:'<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#icon-download"/></svg>',label:'Descargar',fn:'imgDirectDownload(\''+eid+'\')'},
   ];
   const btns=channels.map(c=>'<button onclick="'+c.fn+'" style="background:var(--bg3);border:1px solid var(--b);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:inherit;width:100%"><span style="font-size:22px">'+c.icon+'</span><span style="font-size:9px;font-weight:600;color:var(--t2);text-align:center;white-space:nowrap">'+c.label+'</span></button>').join('');
   sh.innerHTML='<div style="width:36px;height:4px;background:var(--b);border-radius:2px;margin:0 auto 14px"></div>'
@@ -6755,79 +6755,79 @@ function detectPlan(text) {
   const plans = [
     {
       match: /imagen|foto|visual|portada|banner|ilustrac|diseño grafi|render|photograph/,
-      agents: ['📸 Fotógrafo IA'],
+      agents: ['Fotógrafo IA'],
       tools: ['Google Nano Banana'],
       msg: 'Le paso esto al Fotógrafo IA — va a construir el prompt y generar la imagen con Google Nano Banana...'
     },
     {
       match: /video|clip|reel|spot|animac|motion|pelicula|cortometr|comercial/,
-      agents: ['🎬 Director de Video'],
+      agents: ['Director de Video'],
       tools: [],
       msg: 'El Director de Video se encarga — va a preparar el concepto y generar el clip...'
     },
     {
       match: /sitio|web|landing|pagina|pagina|html|deploy|micrositio|portal/,
-      agents: ['🌐 Diseñador Web'],
+      agents: ['Diseñador Web'],
       tools: [],
       msg: 'Activando al Diseñador Web — va a construir el sitio completo y publicarlo...'
     },
     {
       match: /propuesta|cotizac|deck|presupuest|brief|plan de trabajo/,
-      agents: ['✍️ Copywriter', '🌐 Diseñador Web'],
+      agents: ['Copywriter', 'Diseñador Web'],
       tools: [],
       msg: 'El Copywriter y el Diseñador Web trabajan juntos — arman la propuesta y la publican...'
     },
     {
       match: /presentac|slides|diapositiva|ppt/,
-      agents: ['🌐 Diseñador Web', '✍️ Copywriter'],
+      agents: ['Diseñador Web', 'Copywriter'],
       tools: [],
       msg: 'Construyendo la presentación — el Diseñador Web y el Copywriter la arman con animaciones...'
     },
     {
       match: /email|correo|outreach|follow.?up|newsletter/,
-      agents: ['✍️ Copywriter'],
+      agents: ['Copywriter'],
       tools: [],
       msg: 'El Copywriter se pone en acción — redactando el email con el tono y estructura correctos...'
     },
     {
       match: /post|instagram|linkedin|twitter|facebook|redes|copy social|caption/,
-      agents: ['📱 Social Media'],
+      agents: ['Social Media'],
       tools: [],
       msg: 'Social Media al frente — analizando el tono y la plataforma para armar el copy...'
     },
     {
       match: /voz|narra|lee|audio|tts|locuc|sintetiz/,
-      agents: ['🎙️ Voz IA'],
+      agents: ['Voz IA'],
       tools: [],
       msg: 'Activando la Voz IA — va a narrar esto con la voz de Victor en segundos...'
     },
     {
       match: /automatiz|workflow|n8n|webhook|integracion|bot|trigger/,
-      agents: ['⚙️ Automatizaciones'],
+      agents: ['Automatizaciones'],
       tools: [],
       msg: 'El especialista en automatizaciones entra — va a diseñar el workflow y conectar los nodos...'
     },
     {
       match: /finanz|cobrar|pagar|factur|ingres|egres|margen|p&l|presupuest/,
-      agents: ['💰 CFO — Finanzas'],
+      agents: ['CFO — Finanzas'],
       tools: [],
       msg: 'El CFO entra en acción — consultando los datos reales de finanzas...'
     },
     {
       match: /cliente|pipeline|crm|seguimiento|lead|prospec/,
-      agents: ['📋 Gerente de Proyectos'],
+      agents: ['Gerente de Proyectos'],
       tools: [],
       msg: 'El Gerente revisa el pipeline — trayendo los datos actualizados de clientes...'
     },
     {
       match: /seo|posicionamiento|keywords|google|auditoria/,
-      agents: ['📈 SEO Specialist'],
+      agents: ['SEO Specialist'],
       tools: [],
       msg: 'El SEO Specialist se activa — analizando estructura y oportunidades de posicionamiento...'
     },
     {
       match: /tracker|actividad|horas|registra|cuanto traba/,
-      agents: ['📋 Gerente de Proyectos'],
+      agents: ['Gerente de Proyectos'],
       tools: [],
       msg: 'Consultando el tracker — jalando los datos de actividad y horas registradas...'
     },
@@ -6835,7 +6835,7 @@ function detectPlan(text) {
   const match = plans.find(p => p.match.test(q));
   if(match) return match;
   return {
-    agents: [activeAgent.icon + ' ' + activeAgent.name],
+    agents: [activeAgent.name],
     tools: [],
     msg: 'Entendido — analizando y preparando la respuesta...'
   };

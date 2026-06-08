@@ -84,6 +84,40 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script defer src="https://victor-ia-brain-tracker.vercel.app/vi-track.js" data-site="victor-ia-brain-tracker"></script>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="icon-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.25" fill="currentColor" stroke="none"/><path d="M9.5 17.5h5"/><path d="M4 12H2M22 12h-2"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.94 5.33"/><path d="M4 12a8 8 0 0 1 13.94-5.33"/><path d="M20 8V4M20 4l-3.5 3.5"/><path d="M4 16v4M4 20l3.5-3.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+    <symbol id="icon-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5C2 8.36 5.36 5 9.5 5c2 0 3.5 1 3.5 3 0 2.5-3 3-3 6h4"/><path d="M14 14h6M14 18h6"/><path d="M17 14v4"/><circle cx="9.5" cy="14" r=".75" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C12 5 9 3.5 6.5 5S3 9 4 11c-1.5 1-2 3-.5 4.5S7 17 8 16.5c.5 1.5 2 3 4 3s3.5-1.5 4-3c1 .5 3 .5 4.5-1s1-3.5-.5-4.5c1-2 .5-4.5-2-5.5S12 5 12 5z"/><path d="M12 5v14"/><path d="M9 10c0 0 1-1 3-1"/><path d="M15 10c0 0-1-1-3-1"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3.586a1 1 0 0 1 .707.293L10.707 7.7A1 1 0 0 0 11.414 8H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></symbol>
+    <symbol id="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 8l10 6 10-6"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
+    <symbol id="icon-trend-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="icon-trend-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l5.5 5.5 4-4L21 17"/><path d="M15 17h6v-6"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 21h18"/></symbol>
+    <symbol id="icon-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M14 3h7v7"/><path d="M10.5 13.5L21 3"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9c.32-1.5 1.5-2.5 2.5-2.5 1.38 0 2.5 1.12 2.5 2.5 0 2-2.5 2.5-2.5 4"/><circle cx="12" cy="17.5" r=".75" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r=".75" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-plus-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="icon-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6"/></symbol>
+    <symbol id="icon-waves" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c1.5 0 3-1 4.5-1S9 9 10.5 9 13 8 14.5 8 17 9 18.5 9 21 8 22 8"/><path d="M2 13c1.5 0 3-1 4.5-1S9 13 10.5 13 13 12 14.5 12 17 13 18.5 13 21 12 22 12"/><path d="M2 17c1.5 0 3-1 4.5-1S9 17 10.5 17 13 16 14.5 16 17 17 18.5 17 21 16 22 16"/></symbol>
+    <symbol id="icon-hotel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 22h18"/><rect x="9" y="14" width="6" height="8"/><rect x="5.5" y="10" width="2.5" height="2.5"/><rect x="16" y="10" width="2.5" height="2.5"/><path d="M12 3v3"/><path d="M10 3h4"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="19" rx="1"/><path d="M3 8h18"/><path d="M8 8v13M16 8v13"/><rect x="6" y="11" width="2" height="2"/><rect x="11" y="11" width="2" height="2"/><rect x="16" y="11" width="2" height="2"/><rect x="6" y="15" width="2" height="2"/><rect x="11" y="15" width="2" height="2"/><rect x="16" y="15" width="2" height="2"/></symbol>
+    <symbol id="icon-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M7 15c0-1 .67-2 2-2s2 .5 2 1.5S10 16 9 16H7v2h4"/><path d="M14 13h1.5a1.5 1.5 0 0 1 0 3H14v-3zM14 16v2"/></symbol>
+    <symbol id="icon-csv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 15.5c0-1.38.5-2.5 2-2.5s2 1 2 1.5"/><path d="M13.5 13l1.5 5 1.5-5"/><path d="M18 13c.5 0 1 .5 1 1s-.5 1-1 1-.5.5-.5 1 .5 1 1 1"/></symbol>
+  </defs>
+</svg>
 </head>
 <body role="application">
 
@@ -2540,6 +2574,145 @@ function showSheet(id) {
 }
 function closeSheet(el) {
   el.classList.remove('open');
+}
+
+// ═══════════════════════════ RRHH & CAPACITACION & ORGANIGRAMA ═══════════════════════════
+
+// Initialize data from localStorage or use defaults
+let RRHH = JSON.parse(localStorage.getItem('vib-rrhh') || '[]') || [];
+let CAPACITACION = JSON.parse(localStorage.getItem('vib-capacitacion') || '[]') || [];
+let ORGANIGRAMA = JSON.parse(localStorage.getItem('vib-organigrama') || '[]') || [];
+
+// Initialize with sample data if empty
+if (RRHH.length === 0) {
+  RRHH = [
+    {id:'r1', nombre:'Claudia García', rol:'Directora Ejecutiva', dept:'Dirección', avatar:'👩‍💼', estado:'activo', desde:'2024-01-01'},
+    {id:'r2', nombre:'Marco López', rol:'Director Técnico', dept:'Ingeniería', avatar:'👨‍💻', estado:'activo', desde:'2024-02-15'},
+    {id:'r3', nombre:'Sofía Martínez', rol:'Diseñadora UI/UX', dept:'Diseño', avatar:'👩‍🎨', estado:'activo', desde:'2024-03-01'},
+    {id:'r4', nombre:'David Chen', rol:'Analista de Datos', dept:'Analytics', avatar:'👨‍📊', estado:'activo', desde:'2024-03-15'},
+    {id:'r5', nombre:'Laura Ruiz', rol:'Especialista SEO', dept:'Marketing', avatar:'👩‍💻', estado:'activo', desde:'2024-04-01'},
+  ];
+}
+
+if (CAPACITACION.length === 0) {
+  CAPACITACION = [
+    {id:'c1', titulo:'Prompt Engineering Avanzado', area:'IA & Agentes', modulos:8, estado:'Completado', progreso:100},
+    {id:'c2', titulo:'Diseño de interfaces con Figma', area:'Diseño', modulos:6, estado:'En progreso', progreso:65},
+    {id:'c3', titulo:'SQL para Analytics', area:'Datos', modulos:7, estado:'Pendiente', progreso:0},
+  ];
+}
+
+if (ORGANIGRAMA.length === 0) {
+  ORGANIGRAMA = [
+    {id:'org1', titulo:'Dirección', color:'#8B5CF6', miembros:1, subequipos:['Ingeniería','Diseño','Marketing']},
+    {id:'org2', titulo:'Ingeniería', color:'#06B6D4', miembros:3, subequipos:[]},
+    {id:'org3', titulo:'Diseño', color:'#EC4899', miembros:2, subequipos:[]},
+    {id:'org4', titulo:'Marketing', color:'#F59E0B', miembros:2, subequipos:[]},
+    {id:'org5', titulo:'Analytics', color:'#10B981', miembros:1, subequipos:[]},
+  ];
+}
+
+function saveRRHH() { localStorage.setItem('vib-rrhh', JSON.stringify(RRHH)); }
+function saveCapacitacion() { localStorage.setItem('vib-capacitacion', JSON.stringify(CAPACITACION)); }
+function saveOrganigrama() { localStorage.setItem('vib-organigrama', JSON.stringify(ORGANIGRAMA)); }
+
+function renderRrhh() {
+  const el = document.getElementById('rrhh-body');
+  if (!el) return;
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr;gap:12px;padding:0">
+      ${RRHH.map(r => `
+        <div class="card" style="padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
+          <div style="font-size:32px;flex-shrink:0">${r.avatar}</div>
+          <div style="flex:1">
+            <div style="font-weight:600;color:var(--t1)">${r.nombre}</div>
+            <div style="font-size:12px;color:var(--t2);margin-top:2px">${r.rol}</div>
+            <div style="font-size:11px;color:var(--t3);margin-top:3px">${r.dept}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge ${r.estado==='activo'?'b-green':'b-gray'}">${r.estado}</span>
+            <svg width="6" height="10" fill="none" class="chev"><path d="M1 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="height:16px"></div>
+    <button class="btn-full" onclick="showSheet('m-rrhh-new')" style="margin:0 -16px">➕ Agregar miembro</button>
+  `;
+}
+
+function renderCapacitacion() {
+  const el = document.getElementById('capacitacion-body');
+  if (!el) return;
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr;gap:12px;padding:0">
+      ${CAPACITACION.map(c => `
+        <div class="card" style="padding:14px;cursor:pointer" onclick="openCapacitacionDetail('${c.id}')">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="font-weight:600">${c.titulo}</div>
+            <span class="badge ${c.estado==='Completado'?'b-green':c.estado==='En progreso'?'b-gold':'b-gray'}">${c.estado}</span>
+          </div>
+          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">${c.area} · ${c.modulos} módulos</div>
+          <div style="background:var(--bg1);border-radius:4px;height:6px;overflow:hidden">
+            <div style="background:linear-gradient(90deg,#00D9FF,#8B5CF6);height:100%;width:${c.progreso}%;transition:width 0.3s"></div>
+          </div>
+          <div style="font-size:11px;color:var(--t3);margin-top:6px">${c.progreso}% completado</div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="height:16px"></div>
+    <button class="btn-full" onclick="showSheet('m-cap-new')" style="margin:0 -16px">➕ Nuevo curso</button>
+  `;
+}
+
+function renderOrganigrama() {
+  const el = document.getElementById('org-body');
+  if (!el) return;
+
+  const html = `
+    <div style="padding:16px 0">
+      <div style="text-align:center;margin-bottom:24px">
+        <div style="font-size:14px;color:var(--t2);margin-bottom:16px">Estructura Organizacional</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${ORGANIGRAMA.map((dept, idx) => `
+          <div style="border:1px solid var(--b);border-radius:12px;overflow:hidden">
+            <div style="background:${dept.color}15;border-bottom:1px solid var(--b);padding:12px;display:flex;align-items:center;gap:10px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${dept.color}" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg>
+              <div style="flex:1">
+                <div style="font-weight:600;color:${dept.color}">${dept.titulo}</div>
+                <div style="font-size:11px;color:var(--t3);margin-top:1px">${dept.miembros} miembro${dept.miembros!==1?'s':''}</div>
+              </div>
+            </div>
+
+            <div style="padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px">
+              ${RRHH.filter(r => r.dept === dept.titulo).map(r => `
+                <div style="background:var(--bg2);border:1px solid var(--b);border-radius:8px;padding:10px;text-align:center;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
+                  <div style="font-size:24px;margin-bottom:4px">${r.avatar}</div>
+                  <div style="font-size:11px;font-weight:500;color:var(--t1)">${r.nombre.split(' ')[0]}</div>
+                  <div style="font-size:10px;color:var(--t3);margin-top:2px">${r.rol}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  el.innerHTML = html;
+}
+
+function openRrhhDetail(id) {
+  const r = RRHH.find(x => x.id === id);
+  if (!r) return;
+  alert(`${r.nombre}\n${r.rol}\n${r.dept}\n\nEstado: ${r.estado}`);
+}
+
+function openCapacitacionDetail(id) {
+  const c = CAPACITACION.find(x => x.id === id);
+  if (!c) return;
+  alert(`${c.titulo}\n${c.area}\n${c.progreso}% completado`);
 }
 
 // ═══════════════════════════ SPLASH ═══════════════════════════

@@ -2617,52 +2617,64 @@ function saveCapacitacion() { localStorage.setItem('vib-capacitacion', JSON.stri
 function saveOrganigrama() { localStorage.setItem('vib-organigrama', JSON.stringify(ORGANIGRAMA)); }
 
 function renderRrhh() {
-  const el = document.getElementById('rrhh-body');
-  if (!el) return;
-  el.innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr;gap:12px;padding:0">
-      ${RRHH.map(r => `
-        <div class="card" style="padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
-          <div style="font-size:32px;flex-shrink:0">${r.avatar}</div>
-          <div style="flex:1">
-            <div style="font-weight:600;color:var(--t1)">${r.nombre}</div>
-            <div style="font-size:12px;color:var(--t2);margin-top:2px">${r.rol}</div>
-            <div style="font-size:11px;color:var(--t3);margin-top:3px">${r.dept}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="badge ${r.estado==='activo'?'b-green':'b-gray'}">${r.estado}</span>
-            <svg width="6" height="10" fill="none" class="chev"><path d="M1 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
+  // Populate the dynamic sub-containers inside the static premium shell (do NOT wipe rrhh-body)
+  const activos = RRHH.filter(r => r.estado === 'activo').length;
+  const vacantes = RRHH.filter(r => r.estado === 'vacante').length;
+
+  const setTxt = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+  setTxt('rrhh-total', RRHH.length);
+  setTxt('rrhh-activos', activos);
+  setTxt('rrhh-vacantes', vacantes);
+
+  const list = document.getElementById('rrhh-team-list');
+  if (list) {
+    list.innerHTML = RRHH.map(r => `
+      <div class="card card-tap" style="padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00D9FF,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${r.avatar || '👤'}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;color:var(--t1)">${r.nombre}</div>
+          <div style="font-size:11px;color:var(--t3)">${r.rol}${r.dept ? ' · ' + r.dept : ''}</div>
         </div>
-      `).join('')}
-    </div>
-    <div style="height:16px"></div>
-    <button class="btn-full" onclick="showSheet('m-rrhh-new')" style="margin:0 -16px">➕ Agregar miembro</button>
-  `;
+        <span class="badge ${r.estado==='activo'?'b-green':'b-gray'}" style="flex-shrink:0">${r.estado}</span>
+        <svg width="6" height="10" fill="none" class="chev" style="flex-shrink:0"><path d="M1 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+    `).join('') + `
+      <div class="card-tap" style="background:var(--bg2);border:1px dashed var(--b);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;opacity:.6;cursor:pointer" onclick="showSheet('m-rrhh-new')">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px dashed var(--b);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">+</div>
+        <div style="flex:1">
+          <div style="font-size:13px;color:var(--t2)">Agregar persona al equipo</div>
+          <div style="font-size:11px;color:var(--t3)">Diseñador · Desarrollador · Freelancer</div>
+        </div>
+      </div>`;
+  }
 }
 
 function renderCapacitacion() {
-  const el = document.getElementById('capacitacion-body');
-  if (!el) return;
-  el.innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr;gap:12px;padding:0">
-      ${CAPACITACION.map(c => `
-        <div class="card" style="padding:14px;cursor:pointer" onclick="openCapacitacionDetail('${c.id}')">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <div style="font-weight:600">${c.titulo}</div>
-            <span class="badge ${c.estado==='Completado'?'b-green':c.estado==='En progreso'?'b-gold':'b-gray'}">${c.estado}</span>
-          </div>
-          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">${c.area} · ${c.modulos} módulos</div>
-          <div style="background:var(--bg1);border-radius:4px;height:6px;overflow:hidden">
-            <div style="background:linear-gradient(90deg,#00D9FF,#8B5CF6);height:100%;width:${c.progreso}%;transition:width 0.3s"></div>
-          </div>
-          <div style="font-size:11px;color:var(--t3);margin-top:6px">${c.progreso}% completado</div>
+  // Populate the dynamic sub-containers inside the static premium shell (do NOT wipe cap-body)
+  const enProgreso = CAPACITACION.filter(c => c.estado === 'En progreso').length;
+  const completados = CAPACITACION.filter(c => c.estado === 'Completado').length;
+
+  const setTxt = (id, val) => { const n = document.getElementById(id); if (n) n.textContent = val; };
+  setTxt('cap-total-cursos', CAPACITACION.length);
+  setTxt('cap-en-progreso', enProgreso);
+  setTxt('cap-completados', completados);
+
+  const list = document.getElementById('cap-cursos-list');
+  if (list) {
+    list.innerHTML = CAPACITACION.map(c => `
+      <div class="card card-tap" style="padding:16px;margin-bottom:10px;cursor:pointer" onclick="openCapacitacionDetail('${c.id}')">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:14px;font-weight:600;color:var(--t1)">${c.titulo}</div>
+          <span class="badge ${c.estado==='Completado'?'b-green':c.estado==='En progreso'?'b-gold':'b-gray'}">${c.estado}</span>
         </div>
-      `).join('')}
-    </div>
-    <div style="height:16px"></div>
-    <button class="btn-full" onclick="showSheet('m-cap-new')" style="margin:0 -16px">➕ Nuevo curso</button>
-  `;
+        <div style="font-size:12px;color:var(--t2);margin-bottom:8px">${c.area} · ${c.modulos} módulos</div>
+        <div style="background:var(--bg1);border-radius:4px;height:6px;overflow:hidden">
+          <div style="background:linear-gradient(90deg,#00D9FF,#8B5CF6);height:100%;width:${c.progreso}%;transition:width 0.3s"></div>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:6px">${c.progreso}% completado</div>
+      </div>
+    `).join('');
+  }
 }
 
 function renderOrganigrama() {
@@ -2713,6 +2725,80 @@ function openCapacitacionDetail(id) {
   const c = CAPACITACION.find(x => x.id === id);
   if (!c) return;
   alert(`${c.titulo}\n${c.area}\n${c.progreso}% completado`);
+}
+
+// ── Capacitación / RRHH: open & save (sheets m-cap-new / m-rrhh-new) ──
+let _editingCursoId = null;
+let _editingRrhhId = null;
+
+function newCursoOpen() {
+  _editingCursoId = null;
+  const sh = document.getElementById('m-cap-new');
+  if (sh) {
+    const t = sh.querySelector('.sheet-title'); if (t) t.textContent = 'Nuevo curso';
+    const b = document.getElementById('cap-save-btn'); if (b) b.textContent = 'Agregar curso';
+    const tit = document.getElementById('cap-new-titulo'); if (tit) tit.value = '';
+    const area = document.getElementById('cap-new-area'); if (area) area.value = '';
+    const mod = document.getElementById('cap-new-modulos'); if (mod) mod.value = '6';
+    const est = document.getElementById('cap-new-estado'); if (est) est.value = 'Pendiente';
+  }
+  showSheet('m-cap-new');
+}
+
+function capAddCurso() {
+  const titulo = (document.getElementById('cap-new-titulo')?.value || '').trim();
+  if (!titulo) { alert('Ponle un nombre al curso.'); return; }
+  const area = (document.getElementById('cap-new-area')?.value || '').trim() || 'General';
+  const modulos = parseInt(document.getElementById('cap-new-modulos')?.value || '1', 10) || 1;
+  const estado = document.getElementById('cap-new-estado')?.value || 'Pendiente';
+  const progreso = estado === 'Completado' ? 100 : (estado === 'En progreso' ? 50 : 0);
+
+  if (_editingCursoId) {
+    const c = CAPACITACION.find(x => x.id === _editingCursoId);
+    if (c) { c.titulo = titulo; c.area = area; c.modulos = modulos; c.estado = estado; c.progreso = progreso; }
+  } else {
+    CAPACITACION.push({ id: 'c' + Date.now(), titulo, area, modulos, estado, progreso });
+  }
+  saveCapacitacion();
+  renderCapacitacion();
+  _editingCursoId = null;
+  const sh = document.getElementById('m-cap-new');
+  if (sh) closeSheet(sh);
+}
+
+function newRrhhOpen() {
+  _editingRrhhId = null;
+  const sh = document.getElementById('m-rrhh-new');
+  if (sh) {
+    const t = sh.querySelector('.sheet-title'); if (t) t.textContent = '¿Quién se une al equipo?';
+    const b = document.getElementById('rrhh-save-btn'); if (b) b.textContent = 'Agregar';
+    const nom = document.getElementById('rrhh-new-nombre'); if (nom) nom.value = '';
+    const rol = document.getElementById('rrhh-new-rol'); if (rol) rol.value = '';
+    const dep = document.getElementById('rrhh-new-dept'); if (dep) dep.value = '';
+    const est = document.getElementById('rrhh-new-estado'); if (est) est.value = 'Activo';
+  }
+  showSheet('m-rrhh-new');
+}
+
+function rrhhAddPersona() {
+  const nombre = (document.getElementById('rrhh-new-nombre')?.value || '').trim();
+  if (!nombre) { alert('Ponle un nombre a la persona.'); return; }
+  const rol = (document.getElementById('rrhh-new-rol')?.value || '').trim() || 'Sin rol';
+  const dept = (document.getElementById('rrhh-new-dept')?.value || '').trim() || 'General';
+  const estadoRaw = document.getElementById('rrhh-new-estado')?.value || 'Activo';
+  const estado = estadoRaw === 'Activo' ? 'activo' : estadoRaw.toLowerCase();
+
+  if (_editingRrhhId) {
+    const r = RRHH.find(x => x.id === _editingRrhhId);
+    if (r) { r.nombre = nombre; r.rol = rol; r.dept = dept; r.estado = estado; }
+  } else {
+    RRHH.push({ id: 'r' + Date.now(), nombre, rol, dept, avatar: '👤', estado, desde: new Date().toISOString().slice(0, 10) });
+  }
+  saveRRHH();
+  renderRrhh();
+  _editingRrhhId = null;
+  const sh = document.getElementById('m-rrhh-new');
+  if (sh) closeSheet(sh);
 }
 
 // ═══════════════════════════ SPLASH ═══════════════════════════

@@ -635,7 +635,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </section>
 
   <!-- ==== PUSH: TAREAS PROGRAMADAS ════ -->
-  <div class="screen" id="s-tareas" style="display:flex;flex-direction:column;overflow:hidden">
+  <section class="screen" id="s-tareas" style="display:flex;flex-direction:column;overflow:hidden">
     <div class="sb"><span class="screen-clk">9:41</span></div>
     <div class="nh">
       <div class="nb" onclick="goBack()"><svg width="10" height="16" fill="none"><path d="M8 2L2 8L8 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -650,9 +650,9 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="pills" id="tarea-filters" style="padding:8px 16px 0;display:flex;gap:6px;flex-wrap:wrap">
       <div class="pill on" onclick="_tSetFilter('todos',this)" id="tf-todos">Todas</div>
-      <div class="pill" onclick="_tSetFilter('alta',this)" id="tf-alta">🔴 Alta</div>
+      <div class="pill" onclick="_tSetFilter('alta',this)" id="tf-alta"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:middle"></span>Alta</div>
       <div class="pill" onclick="_tSetFilter('pendiente',this)" id="tf-pend">Pendientes</div>
-      <div class="pill" onclick="_tSetFilter('vence',this)" id="tf-vence">📅 Con fecha</div>
+      <div class="pill" onclick="_tSetFilter('vence',this)" id="tf-vence"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:6px"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Con fecha</div>
     </div>
     <div class="sb-body" id="tareas-body" style="display:block"></div>
     <div class="sb-body" id="recur-body" style="display:none;padding:12px 16px 24px"></div>
@@ -1254,6 +1254,16 @@ document.addEventListener('DOMContentLoaded', function() {
       <button class="btn-ghost" onclick="_editingRrhhId=null;const _sh=document.getElementById('m-rrhh-new');if(_sh){_sh.querySelector('.sheet-title').textContent='\u00bfQui\u00e9n se une al equipo?';const _sb=document.getElementById('rrhh-save-btn');if(_sb)_sb.textContent='Agregar';}closeSheet(_sh)">Cancelar</button>
       <button id="rrhh-save-btn" style="flex:1;background:linear-gradient(135deg,#00D9FF,#8B5CF6);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" onclick="rrhhAddPersona()">Agregar</button>
     </div>
+  </div>
+</div>
+
+<!-- DETALLE — Vista premium (reemplaza alert nativo) -->
+<div class="overlay" id="m-detail-preview" onclick="closeSheet(this)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <div id="dp-head" style="display:flex;align-items:center;gap:14px;margin-bottom:18px"></div>
+    <div id="dp-body" style="display:flex;flex-direction:column;gap:2px"></div>
+    <button class="btn-ghost" style="margin-top:20px" onclick="closeSheet(document.getElementById('m-detail-preview'))">Cerrar</button>
   </div>
 </div>
 
@@ -2586,11 +2596,11 @@ let ORGANIGRAMA = JSON.parse(localStorage.getItem('vib-organigrama') || '[]') ||
 // Initialize with sample data if empty
 if (RRHH.length === 0) {
   RRHH = [
-    {id:'r1', nombre:'Claudia García', rol:'Directora Ejecutiva', dept:'Dirección', avatar:'👩‍💼', estado:'activo', desde:'2024-01-01'},
-    {id:'r2', nombre:'Marco López', rol:'Director Técnico', dept:'Ingeniería', avatar:'👨‍💻', estado:'activo', desde:'2024-02-15'},
-    {id:'r3', nombre:'Sofía Martínez', rol:'Diseñadora UI/UX', dept:'Diseño', avatar:'👩‍🎨', estado:'activo', desde:'2024-03-01'},
-    {id:'r4', nombre:'David Chen', rol:'Analista de Datos', dept:'Analytics', avatar:'👨‍📊', estado:'activo', desde:'2024-03-15'},
-    {id:'r5', nombre:'Laura Ruiz', rol:'Especialista SEO', dept:'Marketing', avatar:'👩‍💻', estado:'activo', desde:'2024-04-01'},
+    {id:'r1', nombre:'Claudia García', rol:'Directora Ejecutiva', dept:'Dirección', estado:'activo', desde:'2024-01-01'},
+    {id:'r2', nombre:'Marco López', rol:'Director Técnico', dept:'Ingeniería', estado:'activo', desde:'2024-02-15'},
+    {id:'r3', nombre:'Sofía Martínez', rol:'Diseñadora UI/UX', dept:'Diseño', estado:'activo', desde:'2024-03-01'},
+    {id:'r4', nombre:'David Chen', rol:'Analista de Datos', dept:'Analytics', estado:'activo', desde:'2024-03-15'},
+    {id:'r5', nombre:'Laura Ruiz', rol:'Especialista SEO', dept:'Marketing', estado:'activo', desde:'2024-04-01'},
   ];
 }
 
@@ -2616,6 +2626,30 @@ function saveRRHH() { localStorage.setItem('vib-rrhh', JSON.stringify(RRHH)); }
 function saveCapacitacion() { localStorage.setItem('vib-capacitacion', JSON.stringify(CAPACITACION)); }
 function saveOrganigrama() { localStorage.setItem('vib-organigrama', JSON.stringify(ORGANIGRAMA)); }
 
+// Premium avatar: initials on a deterministic gradient (replaces emoji avatars — WCAG-safe, consistent)
+function _avatarInitials(nombre) {
+  if (!nombre) return '?';
+  const parts = String(nombre).trim().split(/\s+/);
+  const a = parts[0] ? parts[0][0] : '';
+  const b = parts.length > 1 ? parts[parts.length - 1][0] : '';
+  return (a + b).toUpperCase();
+}
+function _avatarGradient(nombre) {
+  const palette = [
+    ['#00D9FF','#8b5cf6'], ['#8b5cf6','#EC4899'], ['#06B6D4','#3b82f6'],
+    ['#10B981','#06B6D4'], ['#F59E0B','#EC4899'], ['#6366F1','#06B6D4'],
+  ];
+  let h = 0; const s = String(nombre || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const [c1, c2] = palette[h % palette.length];
+  return `linear-gradient(135deg,${c1},${c2})`;
+}
+function _avatarHtml(nombre, size) {
+  const px = size || 40;
+  const fs = Math.round(px * 0.4);
+  return `<div aria-hidden="true" style="width:${px}px;height:${px}px;border-radius:50%;background:${_avatarGradient(nombre)};display:flex;align-items:center;justify-content:center;font-size:${fs}px;font-weight:700;color:#fff;letter-spacing:.5px;flex-shrink:0">${_avatarInitials(nombre)}</div>`;
+}
+
 function renderRrhh() {
   // Populate the dynamic sub-containers inside the static premium shell (do NOT wipe rrhh-body)
   const activos = RRHH.filter(r => r.estado === 'activo').length;
@@ -2630,7 +2664,7 @@ function renderRrhh() {
   if (list) {
     list.innerHTML = RRHH.map(r => `
       <div class="card card-tap" style="padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
-        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#00D9FF,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${r.avatar || '👤'}</div>
+        ${_avatarHtml(r.nombre, 40)}
         <div style="flex:1;min-width:0">
           <div style="font-size:13px;font-weight:600;color:var(--t1)">${r.nombre}</div>
           <div style="font-size:11px;color:var(--t3)">${r.rol}${r.dept ? ' · ' + r.dept : ''}</div>
@@ -2701,7 +2735,7 @@ function renderOrganigrama() {
             <div style="padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px">
               ${RRHH.filter(r => r.dept === dept.titulo).map(r => `
                 <div style="background:var(--bg2);border:1px solid var(--b);border-radius:8px;padding:10px;text-align:center;cursor:pointer" onclick="openRrhhDetail('${r.id}')">
-                  <div style="font-size:24px;margin-bottom:4px">${r.avatar}</div>
+                  <div style="display:flex;justify-content:center;margin-bottom:6px">${_avatarHtml(r.nombre, 36)}</div>
                   <div style="font-size:11px;font-weight:500;color:var(--t1)">${r.nombre.split(' ')[0]}</div>
                   <div style="font-size:10px;color:var(--t3);margin-top:2px">${r.rol}</div>
                 </div>
@@ -2715,16 +2749,56 @@ function renderOrganigrama() {
   el.innerHTML = html;
 }
 
+// Premium detail preview — fills #m-detail-preview and shows it (replaces native alert)
+function _dpRow(label, value) {
+  if (value === undefined || value === null || value === '') return '';
+  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--b)">
+    <span style="font-size:12px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em">${label}</span>
+    <span style="font-size:14px;color:var(--t1);font-weight:600;text-align:right">${value}</span>
+  </div>`;
+}
+function _showDetailPreview(headHtml, rows) {
+  const head = document.getElementById('dp-head');
+  const body = document.getElementById('dp-body');
+  if (head) head.innerHTML = headHtml;
+  if (body) body.innerHTML = rows.join('');
+  showSheet('m-detail-preview');
+}
+
 function openRrhhDetail(id) {
   const r = RRHH.find(x => x.id === id);
   if (!r) return;
-  alert(`${r.nombre}\n${r.rol}\n${r.dept}\n\nEstado: ${r.estado}`);
+  const head = `${_avatarHtml(r.nombre, 52)}
+    <div style="min-width:0">
+      <div style="font-size:17px;font-weight:700;color:var(--t1)">${r.nombre}</div>
+      <div style="font-size:13px;color:var(--t3)">${r.rol || ''}</div>
+    </div>`;
+  _showDetailPreview(head, [
+    _dpRow('Departamento', r.dept),
+    _dpRow('Estado', r.estado),
+    _dpRow('Desde', r.desde),
+  ]);
 }
 
 function openCapacitacionDetail(id) {
   const c = CAPACITACION.find(x => x.id === id);
   if (!c) return;
-  alert(`${c.titulo}\n${c.area}\n${c.progreso}% completado`);
+  const head = `<div style="flex:1;min-width:0">
+      <div style="font-size:17px;font-weight:700;color:var(--t1)">${c.titulo}</div>
+      <div style="font-size:13px;color:var(--t3)">${c.area || ''}</div>
+    </div>`;
+  const bar = `<div style="margin-top:14px">
+    <div style="background:var(--bg1);border-radius:4px;height:6px;overflow:hidden">
+      <div style="background:linear-gradient(90deg,#00D9FF,#8B5CF6);height:100%;width:${c.progreso}%"></div>
+    </div>
+  </div>`;
+  _showDetailPreview(head, [
+    _dpRow('Área', c.area),
+    _dpRow('Módulos', c.modulos),
+    _dpRow('Estado', c.estado),
+    _dpRow('Progreso', `${c.progreso}% completado`),
+    bar,
+  ]);
 }
 
 // ── Capacitación / RRHH: open & save (sheets m-cap-new / m-rrhh-new) ──
@@ -2792,7 +2866,7 @@ function rrhhAddPersona() {
     const r = RRHH.find(x => x.id === _editingRrhhId);
     if (r) { r.nombre = nombre; r.rol = rol; r.dept = dept; r.estado = estado; }
   } else {
-    RRHH.push({ id: 'r' + Date.now(), nombre, rol, dept, avatar: '👤', estado, desde: new Date().toISOString().slice(0, 10) });
+    RRHH.push({ id: 'r' + Date.now(), nombre, rol, dept, estado, desde: new Date().toISOString().slice(0, 10) });
   }
   saveRRHH();
   renderRrhh();

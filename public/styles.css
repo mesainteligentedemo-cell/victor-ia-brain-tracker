@@ -29,14 +29,14 @@
   /* ══════════════════════════════════════════════════════════════ */
   --text-primary: #f5f5f7;        /* Cuerpo de texto, encabezados */
   --text-secondary: #b4b4b8;      /* Subtítulos, metadata */
-  --text-tertiary: #76767d;       /* Labels desactivados, hints */
-  --text-quaternary: #5a5a64;     /* Máximo desenfasis (raro) */
+  --text-tertiary: #9a9aa2;       /* Labels desactivados, hints (WCAG AAA ~7:1) */
+  --text-quaternary: #84848d;     /* Máximo desenfasis (WCAG AA+ ~5.3:1) */
 
   /* Legacy compatibility (t1-t4) */
   --t1: #f5f5f7;
   --t2: #b4b4b8;
-  --t3: #76767d;
-  --t4: #5a5a64;
+  --t3: #9a9aa2;   /* WCAG AAA: ~7.0:1 on --bg #0a0b0f (was #76767d ~4.2:1) */
+  --t4: #84848d;   /* WCAG AA+: ~5.3:1 on --bg #0a0b0f (was #5a5a64 ~2.5:1) */
 
   /* Legacy para algunos contextos */
   --p: #f5f5f7;
@@ -144,7 +144,7 @@ body.light-mode{
   --b:rgba(14,15,18,.08);--b2:rgba(14,15,18,.15);
   --p:#0E0F12;--p2:#1a1b1f;--pd:rgba(14,15,18,.04);
   --g:rgba(14,15,18,.42);--gd:rgba(0,217,255,.06);
-  --t1:#0E0F12;--t2:rgba(14,15,18,.52);--t3:rgba(14,15,18,.30);--t4:rgba(14,15,18,.08);
+  --t1:#0E0F12;--t2:rgba(14,15,18,.68);--t3:rgba(14,15,18,.62);--t4:rgba(14,15,18,.08);
   --green:#16a34a;--red:#dc2626;--blue:#00D9FF;--orange:#eec04e;--gold:#FFD60A;
   --accent:#00D9FF;--accent2:#FFD60A;
   --shadow-card:0 1px 3px rgba(14,15,18,.06),0 0 0 1px rgba(14,15,18,.04);
